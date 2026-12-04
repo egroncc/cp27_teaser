@@ -16,14 +16,14 @@ Wire は```《線》```や```《網》```などを意味します。
 ## 📌 Require
 
 - Windows or Mac or Linux ( Verified )
-- Node.js v24.14.1 over, less than v25
-- npm v11.11.0 over
+- Node.js v24.22.3 over, less than v25
+- npm v11.19.1 over
 - Corepack
 - Yarn v4.16.0（packageManager で固定）
 
 ## 🔰 Usage
 
-1. [NodeJS](https://nodejs.org/en/) をダウンロードしインストールする（v24.14.1 以上、v25 未満）
+1. [NodeJS](https://nodejs.org/en/) をダウンロードしインストールする（v24.22.3 以上、v25 未満）
 
 2. ```ターミナル```または```コマンドプロンプト```で Node.js のバージョンを確認する
 

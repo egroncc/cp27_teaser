@@ -13,17 +13,18 @@
   @return $number;
 }
 
+// ※ 値は cp26（CP+2026）の _config.scss に合わせている
 $BASE_COLOR: #fff;
 $FONT_FAMILY: "Noto Sans JP", sans-serif;
 $FONT_SIZE: 16px;
-$LINE_HEIGHT: normal;
+$LINE_HEIGHT: 2;
 $FONT_COLOR: #000;
 $LINK_COLOR: $FONT_COLOR;
 
-// $PSD_SIZE: 1600;//pxは入れない 1365//cp+
-$PSD_SIZE: 1440;//pxは入れない 1365//z6_3//cp+とPSDサイズは異なる
-$SP_PSD_SIZE: 375;
-$MIN_WIDTH: 960px;
+$PSD_SIZE: 1600;//pxは入れない
+// $SP_PSD_SIZE: 375;
+$SP_PSD_SIZE: 750;
+$MIN_WIDTH: 820px;
 $MAX_WIDTH: 1280px;
 $SCALE_WIDTH: 1920px;//どこまで拡大するか？
 

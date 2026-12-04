@@ -1,63 +1,79 @@
 <!doctype html>
-<html lang="{{ LANGUAGE }}">
+<html lang="ja">
 <head>
-
+<!--#include virtual="/common2/include/gtag.txt"-->
 <meta charset="{{ META_CHARSET }}">
 
 <!-- Viewportの設定 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="format-detection" content="email=no">
 <meta name="format-detection" content="telephone=no">
 
 <title>{{ META_TITLE }}</title>
 
-{{#if META_KEYWORDS.length}}
-<meta name="keywords" content="{{ META_KEYWORDS }}">
-{{/if}}
 {{#if META_DESCRIPTION.length}}
 <meta name="description" content="{{ META_DESCRIPTION }}">
 {{/if}}
-
-<link rel="canonical" href="{{ PAGE_URL }}">
 
 <!-- ogpの設定 -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ META_TITLE }}">
 <meta property="og:description" content="{{ META_DESCRIPTION }}">
-<meta property="og:url" content="{{ WEB_SITE_URL }}">
-<meta property="og:site_name" content="{{ WEB_SITE_NAME }}">
-<meta property="og:image" content="https://xxxxxxxxxx/img/ogp.jpg">
+<meta property="og:url" content="https://nij.nikon.com/event/cpplus2026/">
+<meta property="og:site_name" content="ニコンイメージングジャパン">
+<meta property="og:image" content="https://nij.nikon.com/event/cpplus2026/img/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ META_TITLE }}">
-<meta name="twitter:description" content="{{ META_DESCRIPTION }}">
+<meta name="twitter:description" content="{{ META_DESCRIPTION }} #ニコンCPプラス2026 #ニコンイベント">
 
-<meta name="robots" content="max-image-preview:large">
+
+<link rel="icon" href="https://nij.nikon.com/favicon.ico">
+
+<meta name='robots' content='max-image-preview:large'>
 
 <!-- スタイルシート指定 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+{{!-- <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet"> --}}
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="{{#if ABSOLUTE_DIR}}/{{else}}{{ RELATIVE_PATH }}{{/if}}{{ ASSETS_DIR.MAIN }}css/app.css{{#if CACHE_VERSION.length}}?v={{ CACHE_VERSION }}{{/if}}">
+<link rel="stylesheet" href="/event/cpplus2026/css/app.css?202601210001">
 {{#if ADD_STYLES.length}}
 {{#each ADD_STYLES}}
 <link rel="stylesheet" href="{{ this }}">
 {{/each}}
 {{/if}}
 
+
 </head>
 
 <body class="page-{{ BODY_CLASS }}">
 
+<div id="section-wrapper">
 {{> partials/header }}
 
 {{ body }}
 
-{{> partials/footer }}
+{{#if IS_SIDE}}
+<div class="side__wrapper">
+  <div class="side__list">
+    <button class="side__open"></button>
+    <button class="side__close"><img src="/event/cpplus2026/img/icon/ico-close.webp" alt="閉じる"></button>
+      {{!-- <a href="https://shop.nikon-image.com/campaign/springsale2024/index.html?cid=JDCNS202651" target="_blank" class="side__item side__item--1"><img src="/event/cpplus2026/img/float-bnr-sale.webp" alt="ニコンダイレクト限定 SPRING SALE"></a> --}}
+      {{!-- <a href="https://twitter.com/nikon_chan" target="_blank" class="side__item"><img src="/event/cpplus2026/img/float-bnr-x.webp" alt="X キャンペーン開催中！"></a> --}}
+      {{!-- <a href="https://www.instagram.com/nikonjp/" target="_blank" class="side__item"><img src="/event/cpplus2026/img/float-bnr-insta.webp" alt="インスタグラム キャンペーン開催中！"></a> --}}
+      <a href="https://lin.ee/4f9gdJBR" target="_blank" class="side__item"><img src="/event/cpplus2026/img/float-bnr-line.webp" alt="LINE 友だち追加"></a>
+  </div>
+</div>
+{{/if}}
 
-<!-- JavaScript指定 -->
-<script src="{{#if ABSOLUTE_DIR}}/{{else}}{{ RELATIVE_PATH }}{{/if}}{{ ASSETS_DIR.MAIN }}js/app.js{{#if CACHE_VERSION.length}}?v={{ CACHE_VERSION }}{{/if}}"></script>
+{{> partials/footer }}
+{{!-- {{> partials/modal }} --}}
+
+</div>
+
+<script src="/event/cpplus2026/js/lib/lib.js"></script>
+<script src="/event/cpplus2026/js/app.js?202601210001"></script>
 
 </body>
 </html>

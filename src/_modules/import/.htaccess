@@ -1,0 +1,18 @@
+
+AuthUserFile "/home/xs859153/pre-view.space/htpasswd/nikon-image-teaser/.htpasswd"
+AuthName "Member Site"
+AuthType BASIC
+require valid-user
+
+AddOutputFilter INCLUDES .html
+
+Order Deny,Allow
+Deny from all
+Allow from 150.249.199.40
+Allow from 58.80.27.202
+Allow from 59.158.147.194
+Allow from 133.200.160.224
+Allow from 202.241.136.204
+Allow from 103.203.222.49
+Allow from 140.82.207.99
+Allow from 126.214.173.135

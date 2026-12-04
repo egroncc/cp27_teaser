@@ -10,3 +10,22 @@
 //     "OUTPUT": "出力先のパス"
 //   }
 // ]
+
+// cp26 の htdocs 直下に手動で置いていたファイル（SSI 用のダミー include と .htaccess）
+[
+  {
+    "TYPE": "dir",
+    "DATA": "common",
+    "OUTPUT": "common/"
+  },
+  {
+    "TYPE": "dir",
+    "DATA": "common2",
+    "OUTPUT": "common2/"
+  },
+  {
+    "TYPE": "file",
+    "DATA": ".htaccess",
+    "OUTPUT": "./"
+  }
+]

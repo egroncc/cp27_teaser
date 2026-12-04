@@ -111,7 +111,9 @@ const paths = {
   common: {
     libraryCopy: {
       lib: `${rootDir.src}/common/scripts/lib/**/!(_)*.js`,
-      dest: `${rootDir.htdocs}/${rootDir.assets.common}common/js/lib/`
+      // cp26 と同じ出力先（/event/cpplus2026/js/lib/）に合わせる
+      // dest: `${rootDir.htdocs}/${rootDir.assets.common}common/js/lib/`
+      dest: `${rootDir.htdocs}/${rootDir.assets.common}js/lib/`
     }
   },
   templates: {

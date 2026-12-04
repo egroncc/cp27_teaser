@@ -102,6 +102,39 @@
     height: element_get_vw_pc($elementSizeW, $PSD_SIZE);
   }
 }
+// ---- cp26 から移植（grid / gap 系） ----
+// grid-template-columns: [px] [fr]
+@mixin s_grid_template_columns($px, $fr: 1fr) {
+  grid-template-columns: $px * $SCALE + 0px $fr;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    grid-template-columns: element_get_vw_pc($px, $PSD_SIZE) $fr;
+  }
+}
+@mixin s_gap($elementSizeW) {
+  gap: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    gap: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_column_gap($elementSizeW) {
+  column-gap: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    column-gap: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_row_gap($elementSizeW) {
+  row-gap: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    row-gap: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_gapHW($elementSizeH, $elementSizeW) {
+  gap: $elementSizeH * $SCALE + 0px $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    gap: element_get_vw_pc($elementSizeH, $PSD_SIZE) element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+// ---- ここまで ----
 @mixin s_minheight($elementSizeW) {
   min-height: $elementSizeW * $SCALE + 0px;
   @include RESPONSIVE("SCALE", $MIN_WIDTH) {

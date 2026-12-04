@@ -1,17 +1,17 @@
 {
-  "WEB_SITE_NAME": "これはサイト名です",
-  "WEB_AUTHOR": "これは作成者です",
-  "WEB_MODIFIER": "これは編集者です",
+  "WEB_SITE_NAME": "NIKON CP+2026",
+  "WEB_AUTHOR": "NIKON CP+2026",
+  "WEB_MODIFIER": "NIKON CP+2026",
   "SITE_URL": {
-    "DEV": "http://dev.hoge.com/",
-    "STG": "http://stg.hoge.com/",
-    "PROD": "http://prod.hoge.com/"
+    "DEV": "https://nij.nikon.com/event/cpplus2026/",
+    "STG": "https://nij.nikon.com/event/cpplus2026/",
+    "PROD": "https://nij.nikon.com/event/cpplus2026/"
   },
-  "CURRENT_DIR": "",
+  "CURRENT_DIR": "event/cpplus2026/",
   "ABSOLUTE_DIR": false,
   "ASSETS_DIR": {
-    "COMMON": "assets/",
-    "MAIN": "assets/"
+    "COMMON": "event/cpplus2026/",
+    "MAIN": "event/cpplus2026/"
   },
   "LOCAL_SERVER": {
     "API": false,

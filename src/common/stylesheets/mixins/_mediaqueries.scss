@@ -5,10 +5,13 @@
 
 // Screen Size
 $screen-xs: 480px !default; // Extra small screen(xs)->smartphone
-// $screen-sm: 821px !default; // Small screen(sm) ->tablet
-$screen-sm: 961px !default; // Small screen(sm) ->tablet
-$screen-md: 1180px !default; // Medium screen(md) ->desktop
-$screen-lg: 1200px !default; // Large screen(lg） ->wide desktop
+// ※ 値は cp26（CP+2026）に合わせている
+$screen-sm: 821px !default; // Small screen(sm) ->tablet
+// $screen-sm: 961px !default; // Small screen(sm) ->tablet
+// $screen-md: 1180px !default; // Medium screen(md) ->desktop
+$screen-md: 1300px !default; // Medium screen(md) ->desktop
+// $screen-lg: 1200px !default; // Large screen(lg） ->wide desktop
+$screen-lg: 1350px !default; // Large screen(lg） ->wide desktop
 // $screen-no-scale: 1920px !default; // Large screen(lg） ->wide desktop //max psd size(1400px)
 $screen-no-scale: 1920px !default; // Large screen(lg） ->wide desktop //max psd size(1400px)
 $screen-scale: 1920px !default; // Large screen(lg） ->wide desktop

@@ -1,14 +1,235 @@
 @use "sass:math";
 @use "../../common/stylesheets/_config" as *;
+@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin・$scale-factor を参照
 
-/* ------------------------------------------- SASS Information
- Name:      partials/_header.scss
------------------------------------------------------------ */
-#section-header {
-  @include RESPONSIVE('PC', $MIN_WIDTH) {
+.header {
+  width: 100%;
+  // &.is-fixed {
+  //   position: fixed;
+  //   z-index: 1000;
+  // }
+}
 
+.header__content {
+  display: flex;
+  width: 100%;
+  height: 120px;
+  background-color: #FFF;
+  @include s_padding_left(45);
+  @include s_padding_right(50);
+  
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    height: 75px;
+    padding-left: element_get_vmin(40);
+    padding-right: 0;
+    
+  }
+}
+
+.header__logo {
+  flex-shrink: 0;
+  display: block;
+  width: 68px;
+  height: 68px;
+  transition: opacity 200ms 0s ease-out;
+  img {
+    width: 100%;
+    height: auto;
   }
   @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 40px;
+    height: 40px;
+  }
+}
 
+
+.header__title {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  @include s_margin_left(39);
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    margin-left: element_get_vw(28);
+  }
+}
+.header__copy {
+  flex-shrink: 0;
+  width: 501px;
+  // height: 35px;
+  @include mq('sm') {
+    @include s_width(501*0.85);
+    // @include s_height(35*0.85);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 501px * 0.44;
+    // height: 35px * 0.44;
+  }
+}
+
+.header__date {
+  flex-shrink: 0;
+  width: 288px;
+  // height: 19px;
+  @include s_margin_top(15);
+  @include mq('sm') {
+    @include s_width(288*0.85);
+    
+    // @include s_height(19*0.85);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 288px * 0.44 * 1.25;
+    // height: 19px * 0.44 * 1.25;
+    margin-top: 9px;
+  
+  }
+}
+
+.header__nav {
+  margin-left: auto;
+  ul {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;  
+  }
+  li {
+    // @include s_margin_left(35);
+    @include s_margin_left(30);
+    @include mq('sm') {
+      @include s_margin_left(27);
+    }
+    will-change: transform, opacity;
+  }
+  li:first-child {
+    margin-left: 0;
+  }
+  li a {
+    display: block;
+    // font-size: 14px;
+    font-size: 15px;
+    will-change: transform, opacity;
+    @include mq('sm') {
+      // font-size: 12px;
+      @include s_font_size(15);
+    }
+    // letter-spacing: 3px;
+    letter-spacing: 2px;
+    @include fontNotoMedium;
+    text-decoration: none;
+    transition: opacity 200ms 0s ease-out;
+
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+  }
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    display: none;
+  }
+}
+
+
+.hamburger {
+  // position: absolute;
+  position: fixed;
+
+  // mix-blend-mode: difference;
+  background-color: #FFF;
+  
+  transition: opacity 200ms 0s ease-out;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  
+  top: 0;
+  right: 0;
+  z-index: 51;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    display: flex;
+    width: 46px;
+    // width: 40px;
+    height: 40px;
+    // right: 25px;
+    // right: 18px;
+    right: 17px;
+    
+    // top: 20px;
+    top: 18px;
+    
+    @media (orientation: landscape) {
+      right: 28px;
+    }
+  }
+}
+
+.hamburger-line {
+  
+  position: absolute;
+  
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+
+
+  height: 1px;
+  background-color: #292F4A;
+  transition: transform 200ms 0s ease-out;
+  will-change: transform;
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 30px;
+    height: 2px;
+  }
+}
+// .hamburger-line--1 {
+.hamburger-line:nth-child(1) {
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    top: 10px;
+    .is-active &{
+      top: 18px;
+      transform: rotate(45deg);
+    }
+  }
+}
+// .hamburger-line--2 {
+.hamburger-line:nth-child(2) {
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    top: 18px;
+    .is-active &{
+      display: none;
+    }
+  }
+}
+// .hamburger-line--3 {
+.hamburger-line:nth-child(3) {
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    top: 26px;
+    .is-active &{
+      top: 18px;
+      transform: rotate(-45deg);
+    }
   }
 }
