@@ -1,0 +1,138 @@
+@use "sass:math";
+@use "../../common/stylesheets/_config" as *;
+
+/* ------------------------------------------- SASS Information
+ Name:      layouts/_default.scss
+----------------------------------------------------------- */
+
+// body {
+//   background: $BASE_COLOR;
+//   color: $FONT_COLOR;
+//   font-size: $FONT_SIZE;
+//   font-family: $FONT_FAMILY;
+
+//   display: flex;
+//   flex-direction: column;
+//   min-height: 100vh;
+//   min-height: 100dvh;
+
+//   overflow-wrap: anywhere; // 収まらない場合に折り返す
+//   word-break: normal; // 単語の分割はデフォルトに依存
+//   line-break: strict; // 禁則処理を厳格に適用
+
+// }
+
+html {
+  // letter-spacing: 0.05em;
+}
+
+body {
+  background: $BASE_COLOR;
+  color: $FONT_COLOR;
+  font-size: $FONT_SIZE;
+  text-size-adjust: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-feature-settings: "palt";
+
+  //for variable font
+  font-family: $FONT_FAMILY;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+
+  &.is-modal {
+    overflow: hidden;
+  }
+
+  opacity: 0;
+  transition: opacity 800ms 0s ease-out;
+
+  &.is-view {
+    opacity: 1;
+  }
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {}
+
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: $LINK_COLOR;
+  line-height: $LINE_HEIGHT;
+  text-decoration: none;
+}
+
+button {
+  user-select: none;
+}
+
+img {
+  vertical-align: top;
+}
+
+span, h1, h2, h3, h4, h5, h6, p {
+  line-height: $LINE_HEIGHT;
+}
+
+
+
+
+@include RESPONSIVE("PC", $MIN_WIDTH) {
+  .u-sp {
+    display: none !important;
+  }
+}
+
+@include RESPONSIVE("SP", $MIN_WIDTH) {
+  .u-pc {
+    display: none !important;
+  }
+}
+
+@media (orientation: portrait) {
+  .m-pc {
+    display: none !important;
+  }
+}
+
+@media (orientation: landscape) {
+  .m-sp {
+    display: none !important;
+  }
+}
+
+//タッチデバイスのみ有効なクラス .u-touch <br class="u-touch">
+@media (hover: hover) and (pointer: fine) {
+  .u-touch {
+    display: none !important;
+  }
+}
+
+
+
+
+
+@mixin fontCormorantRegular() {
+  // font-family: "Cormorant", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@mixin fontCormorantMedium() {
+  // font-family: "Cormorant", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@mixin fontCormorantBold() {
+  // font-family: "Cormorant", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}

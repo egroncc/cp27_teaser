@@ -1,0 +1,334 @@
+@use "sass:math";
+@use "sass:meta";
+@use "../vars/variable" as *;
+@use "mediaqueries" as *;
+
+// ------------------------------------------- SASS Information
+//  Name:      mixins/_elementSize.scss
+//  Author:    GlitchWorker
+// -----------------------------------------------------------
+@function x-strip-unit ($number) {
+  @if meta.type-of($number) != number {
+    @warn '#{ $number } is not a number.';
+    @return $number;
+  }
+  @return math.div($number, $number * 0 + 1);
+}
+
+@function get_vw($size, $viewport: 750) {
+  @return math.div($size, $viewport) * 100 + vw;
+}
+
+//@function element_get_vw($size, $viewport: 750) {
+// @function element_get_vw($size, $viewport: 375) {
+@function element_get_vw($size, $viewport: $SP_PSD_SIZE) {
+  @return math.div($size, $viewport) * 100 + vw;
+}
+@function element_get_svw($size, $viewport: $SP_PSD_SIZE) {
+  @return math.div($size, $viewport) * 100 + svw;
+}
+// @function element_get_vw($size, $viewport: $SP_PSD_SIZE) {
+//   @return round($size / $viewport * 100) + vw;
+// }
+@function element_get_vmin($size, $viewport: $SP_PSD_SIZE) {
+  @return math.div($size, $viewport) * 100 + vmin;
+}
+@function element_get_vh($size, $viewport: $SP_PSD_SIZE) {
+  @return math.div($size * 0.55, $viewport) * 100 + vh;
+}
+@function element_get_vw_pc($size, $viewport: $PSD_SIZE) {
+  @return math.div($size, $viewport) * 100 + vw;
+}
+// @function element_get_vw_pc($size, $viewport: $PSD_SIZE) {
+//   @return round($size / $viewport * 100) + vw;
+// }
+
+@function element_get_vmin_pc($size, $viewport: $PSD_SIZE) {
+  @return math.div($size, $viewport) * 100 + vmin;
+}
+
+/////////////////////////////////////////////////////////
+// 768px～1600pxまではリキッドで拡大縮小（基準はxdデータの1400px）
+/////////////////////////////////////////////////////////
+@mixin s_width($elementSizeW) {
+  width: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    width: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_maxWidth($elementSizeW) {
+  max-width: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    max-width: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_minWidth($elementSizeW) {
+  min-width: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    min-width: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+
+@mixin s_bgsizeWH($elementSizeW, $elementSizeH) {
+  background-size: $elementSizeW * $SCALE + 0px auto;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    background-size: element_get_vw_pc($elementSizeW, $PSD_SIZE) element_get_vw_pc($elementSizeH, $PSD_SIZE);
+  }
+}
+
+@mixin s_bgpos_top_center($elementSizeW) {
+  background-position: top $elementSizeW * $SCALE + 0px center;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    background-position: top element_get_vw_pc($elementSizeW, $PSD_SIZE) center;
+  }
+}
+
+@mixin s_bgsizeAuto($elementSizeW) {
+  background-size: $elementSizeW * $SCALE + 0px auto;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    background-size: element_get_vw_pc($elementSizeW, $PSD_SIZE) auto;
+  }
+}
+
+@mixin s_width_no_scale($elementSizeW) {
+  width: $elementSizeW + 0px;
+  @include RESPONSIVE("NOSCALE", $MIN_WIDTH) {
+    width: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_height($elementSizeW) {
+  height: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    height: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_minheight($elementSizeW) {
+  min-height: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    min-height: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_textIndent($elementSizeW) {
+  text-indent: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    text-indent: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_text_decoration_thickness($elementSizeW) {
+  text-decoration-thickness: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    text-decoration-thickness: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+
+@mixin s_height_no_scale($elementSizeW) {
+  height: $elementSizeW + 0px;
+  @include RESPONSIVE("NOSCALE", $MIN_WIDTH) {
+    height: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_border_width($elementSizeW) {
+  border-width: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    border-width: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_transform_x($elementSizeW) {
+  transform: translateX($elementSizeW * $SCALE + 0px);
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    transform: translateX(element_get_vw_pc($elementSizeW, $PSD_SIZE));
+  }
+}
+@mixin s_transform_y($elementSizeW) {
+  transform: translateY($elementSizeW * $SCALE + 0px);
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    transform: translateY(element_get_vw_pc($elementSizeW, $PSD_SIZE));
+  }
+}
+@mixin s_letter_spacing($elementSizeW) {
+  letter-spacing: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    letter-spacing: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_border_radius($elementSizeW) {
+  border-radius: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    border-radius: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_border_bottom_left_radius($elementSizeW) {
+  border-bottom-left-radius: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    border-bottom-left-radius: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_border_bottom_right_radius($elementSizeW) {
+  border-bottom-right-radius: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    border-bottom-right-radius: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_border_top_left_radius($elementSizeW) {
+  border-top-left-radius: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    border-top-left-radius: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_border_top_right_radius($elementSizeW) {
+  border-top-right-radius: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    border-top-right-radius: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_padding($elementSizeW) {
+  padding: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    padding: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_paddingHW($elementSizeH, $elementSizeW) {
+  padding: $elementSizeH * $SCALE + 0px $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    padding: element_get_vw_pc($elementSizeH, $PSD_SIZE) element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_padding_left($elementSizeW) {
+  padding-left: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    padding-left: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_padding_top($elementSizeW) {
+  padding-top: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    padding-top: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_padding_bottom($elementSizeW) {
+  padding-bottom: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    padding-bottom: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_padding_right($elementSizeW) {
+  padding-right: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    padding-right: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_margin_left($elementSizeW) {
+  margin-left: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    margin-left: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_margin_top($elementSizeW) {
+  margin-top: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    margin-top: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_margin_bottom($elementSizeW) {
+  margin-bottom: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    margin-bottom: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_margin_right($elementSizeW) {
+  margin-right: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    margin-right: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_left($elementSizeW) {
+  left: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    left: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_top($elementSizeW) {
+  top: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    top: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_bottom($elementSizeW) {
+  bottom: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    bottom: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_right($elementSizeW) {
+  right: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    right: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_font_size($elementSizeW) {
+  font-size: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    font-size: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+  }
+}
+@mixin s_calc_height($elementSizeW) {
+  height: calc(100% - ( ( #{$elementSizeW}px ) * #{$SCALE} ) );
+  //height: calc( 100% - 100px );
+
+  ////padding-top: $elementSizeW * $SCALE + 0px;
+  @include RESPONSIVE("SCALE", $MIN_WIDTH) {
+    //height: calc(100% - #{$elementSizeW} * #{$SCALE} + 0px);
+    //padding-top: element_get_vw_pc($elementSizeW, $PSD_SIZE);
+    height: calc(100% - element_get_vw_pc($elementSizeW, $PSD_SIZE) );
+  }
+}
+
+@mixin elementSize_vw($elementSizeW, $elementSizeH) {
+  width: element_get_vw($elementSizeW);
+  height: element_get_vw($elementSizeH);
+}
+
+@mixin elementSize_cvw($elementSizeW, $elementSizeH, $viewport) {
+  width: element_get_vw($elementSizeW, $viewport);
+  height: element_get_vw($elementSizeH, $viewport);
+}
+
+@mixin padding_vw($paddingSizeT, $paddingSizeR, $paddingSizeB, $paddingSizeL) {
+  padding: get_vw($paddingSizeT) get_vw($paddingSizeR) get_vw($paddingSizeB) get_vw($paddingSizeL);
+}
+
+@mixin padding_top_vw($paddingSize) {
+  padding-top: get_vw($paddingSize);
+}
+
+@mixin padding_right_vw($paddingSize) {
+  padding-right: get_vw($paddingSize);
+}
+
+@mixin padding_bottom_vw($paddingSize) {
+  padding-bottom: get_vw($paddingSize);
+}
+
+@mixin padding_left_vw($paddingSize) {
+  padding-left: get_vw($paddingSize);
+}
+
+@mixin margin_vw($marginSizeT, $marginSizeR, $marginSizeB, $marginSizeL) {
+  margin: get_vw($marginSizeT) get_vw($marginSizeR) get_vw($marginSizeB) get_vw($marginSizeL);
+}
+
+@mixin margin_top_vw($marginSize) {
+  margin-top: get_vw($marginSize);
+}
+
+@mixin margin_right_vw($marginSize) {
+  margin-right: get_vw($marginSize);
+}
+
+@mixin margin_bottom_vw($marginSize) {
+  margin-bottom: get_vw($marginSize);
+}
+
+@mixin margin_left_vw($marginSize) {
+  margin-left: get_vw($marginSize);
+}

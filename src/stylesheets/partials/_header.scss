@@ -1,0 +1,14 @@
+@use "sass:math";
+@use "../../common/stylesheets/_config" as *;
+
+/* ------------------------------------------- SASS Information
+ Name:      partials/_header.scss
+----------------------------------------------------------- */
+#section-header {
+  @include RESPONSIVE('PC', $MIN_WIDTH) {
+
+  }
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+
+  }
+}

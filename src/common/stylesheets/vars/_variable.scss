@@ -1,0 +1,31 @@
+@use "sass:math";
+@use "sass:meta";
+
+// ------------------------------------------- SASS Information
+//  Name:      vars/_variable.scss
+//  Author:    GlitchWorker
+// -----------------------------------------------------------
+
+@function strip-unit($number) {
+  @if meta.type-of($number) == 'number' and not math.is-unitless($number) {
+    @return math.div($number, $number * 0 + 1);
+  }
+  @return $number;
+}
+
+$BASE_COLOR: #fff;
+$FONT_FAMILY: "Noto Sans JP", sans-serif;
+$FONT_SIZE: 16px;
+$LINE_HEIGHT: normal;
+$FONT_COLOR: #000;
+$LINK_COLOR: $FONT_COLOR;
+
+// $PSD_SIZE: 1600;//pxは入れない 1365//cp+
+$PSD_SIZE: 1440;//pxは入れない 1365//z6_3//cp+とPSDサイズは異なる
+$SP_PSD_SIZE: 375;
+$MIN_WIDTH: 960px;
+$MAX_WIDTH: 1280px;
+$SCALE_WIDTH: 1920px;//どこまで拡大するか？
+
+// $SCALE: 1.142;//1600px / 1400px
+$SCALE: math.div(strip-unit($SCALE_WIDTH), $PSD_SIZE);

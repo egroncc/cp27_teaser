@@ -1,0 +1,47 @@
+// ------------------------------------------- SASS Information
+//  Name:      _config.scss
+//  Author:    GlitchWorker
+// -----------------------------------------------------------
+
+// -----------------------------------------------------------
+//  VARS
+// -----------------------------------------------------------
+
+@forward 'vars/variable';
+@forward 'vars/easing';
+
+// -----------------------------------------------------------
+//  FUNCTIONS
+// -----------------------------------------------------------
+
+@forward 'functions/rootem';
+@forward 'functions/viewport';
+
+// -----------------------------------------------------------
+//  MIXINS
+// -----------------------------------------------------------
+
+@forward 'mixins/fontSize';
+@forward 'mixins/fontWeight';
+@forward 'mixins/fontDecoration';
+@forward 'mixins/elementSize';
+@forward 'mixins/clearfix';
+@forward 'mixins/hideaway';
+@forward 'mixins/opacity';
+@forward 'mixins/inlineBlock';
+@forward 'mixins/mediaqueries';
+@forward 'mixins/css3fix';
+
+// -----------------------------------------------------------
+//  STYLES: utils
+// -----------------------------------------------------------
+
+// @forward 'utils/font';
+// @forward 'utils/align';
+// @forward 'utils/float';
+// @forward 'utils/margin';
+// @forward 'utils/padding';
+// @forward 'utils/width';
+// @forward 'utils/display';
+// @forward 'utils/visibility';
+// @forward 'utils/tooltips';
