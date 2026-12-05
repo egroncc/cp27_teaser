@@ -1,5 +1,10 @@
+// CMS（UNITE）組込のため body にはクラスを付けず、
+// forcms_block 直下のラッパー（.cpplus）にクラスを付与する
+const getRoot = () => document.querySelector('.cpplus') || document.body;
+
 class CommonBody {
   constructor() {
+    this.root = getRoot();
     this.common();
   }
 
@@ -62,9 +67,9 @@ class CommonBody {
 
     const isTouchDevice = 'ontouchstart' in document.documentElement;
     if (isTouchDevice) {
-      document.body.classList.add('is-touch');
+      this.root.classList.add('is-touch');
     } else {
-      document.body.classList.add('is-pc');
+      this.root.classList.add('is-pc');
     }
 
     // iPad / iPadOS（Macintosh + touch）判定
@@ -74,10 +79,10 @@ class CommonBody {
       ua.indexOf('ipad') > -1 ||
       (ua.indexOf('macintosh') > -1 && 'ontouchend' in document)
     ) {
-      document.body.classList.add('is-tablet');
+      this.root.classList.add('is-tablet');
       this._isTablet = true;
     } else if (this.isTablet()) {
-      document.body.classList.add('is-tablet');
+      this.root.classList.add('is-tablet');
       this._isTablet = true;
     }
 
@@ -100,7 +105,7 @@ class CommonBody {
     this.changeBR();
 
     setTimeout(() => {
-      document.body.classList.add('is-view');
+      this.root.classList.add('is-view');
     }, 500);
   }
 
@@ -140,7 +145,8 @@ class CommonBody {
 
       if (!isActive) {
         hamburger.classList.add('is-active');
-        document.body.classList.add('is-modal');
+        // スクロール固定（body にクラスは付けず overflow を直接指定）
+        document.body.style.overflow = 'hidden';
 
         // jQuery: $('.menu').stop(true,true).fadeIn(300)... + display flex等はしてないのでそのままblock
         this.fadeIn(menu, 300, 'block');
@@ -169,7 +175,7 @@ class CommonBody {
         if (headerContent) headerContent.style.backgroundColor = '#fff';
 
         hamburger.classList.remove('is-active');
-        document.body.classList.remove('is-modal');
+        document.body.style.overflow = '';
 
         this.fadeOut(menu, 300);
       }
@@ -340,4 +346,9 @@ class CommonBody {
   }
 }
 
-new CommonBody();
+// CMS では JS が <head> で読み込まれるため、DOM 構築後に実行する
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => new CommonBody());
+} else {
+  new CommonBody();
+}

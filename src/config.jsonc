@@ -9,16 +9,18 @@
   },
   "CURRENT_DIR": "event/cpplus2026/",
   "ABSOLUTE_DIR": false,
+  // アセット（img / css / js）は CMS（UNITE）の規定により /cms/ 配下に配置
   "ASSETS_DIR": {
-    "COMMON": "event/cpplus2026/",
-    "MAIN": "event/cpplus2026/"
+    "COMMON": "cms/event/cpplus2026/",
+    "MAIN": "cms/event/cpplus2026/"
   },
   "LOCAL_SERVER": {
     "API": false,
     "GIT": false
   },
   "ASSETS_HOST": "",
-  "CACHE_VERSION": "",
+  // app.css / app.js に ?v=値 を付与（同名で上書き更新する際は値を更新する。例：260417）
+  "CACHE_VERSION": "20261205-1",
   "HTTPS_SERVER": false,
   "WEBPACK_ENTRIES": false,
   "PURGE_CSS": false

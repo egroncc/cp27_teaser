@@ -16,7 +16,8 @@ class Index {
   }
 
   getName(str) {
-    return document.querySelector(`body.page-${str.toLowerCase()}`);
+    // CMS 組込のため page-xxx クラスは body ではなくラッパー（.cpplus）に付与
+    return document.querySelector(`.cpplus.page-${str.toLowerCase()}`);
   }
 
   index() {
@@ -442,4 +443,9 @@ class Index {
 
 }
 
-new Index();
+// CMS では JS が <head> で読み込まれるため、DOM 構築後に実行する
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => new Index());
+} else {
+  new Index();
+}

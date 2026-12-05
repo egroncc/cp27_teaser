@@ -36,7 +36,7 @@ import { parse } from 'jsonc-parser'; // JSONC ファイル読み込み
 // WebServer Module
 import browserSync from 'browser-sync'
 const bs = browserSync.create() // Web サーバー作成
-import ssi from 'connect-ssi' // SSI を有効化
+// import ssi from 'connect-ssi' // SSI を有効化（NIJ サイトは SSI 禁止のため無効化）
 import jsonServer from 'gulp-json-srv' // API サーバー作成
 import gitServer from 'node-git-server' // ローカル Git を作成
 
@@ -356,12 +356,13 @@ const browserSyncConfig = {
   server: {
     https: webConfig.HTTPS_SERVER,
     baseDir: rootDir.htdocs,
-    middleware: [
-      ssi({
-        baseDir: path.join(`${rootDir.htdocs}`),
-        ext: '.html'
-      })
-    ]
+    // NIJ サイトは SSI 禁止のため、ローカルサーバーでも SSI を処理しない
+    // middleware: [
+    //   ssi({
+    //     baseDir: path.join(`${rootDir.htdocs}`),
+    //     ext: '.html'
+    //   })
+    // ]
   },
   reloadDelay: 120,
   online: true,

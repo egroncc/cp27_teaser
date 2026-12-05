@@ -782,7 +782,10 @@ button.swiper-pagination-bullet {
 
 
 
-body {
+// CMS（UNITE）組込のため body にクラスを付けられないので、
+// 従来 body に当てていたスタイルは forcms_block 直下のラッパー .cpplus に当てる。
+// ※ メニュー表示中のスクロール固定（旧 body.is-modal）は JS で body に overflow を直接指定する
+.cpplus {
   background: $BASE_COLOR;
   color: $FONT_COLOR;
   font-size: $FONT_SIZE;
@@ -793,10 +796,6 @@ body {
   word-wrap: break-word;
   overflow-wrap: break-word;
   font-feature-settings: "palt";
-
-  &.is-modal {
-    overflow: hidden;
-  }
 
   opacity: 0;
   transition: opacity 800ms 0s ease-out;
@@ -933,7 +932,7 @@ p {
   &:after {
     
     content: '';
-    background-image: url('/event/cpplus2026/img/icon/ico-blank-w.webp');
+    background-image: url('/cms/event/cpplus2026/img/icon/ico-blank-w.webp');
     background-repeat: no-repeat;
     @include s_width(17);
     @include s_height(17);
@@ -1400,7 +1399,7 @@ $scale-factor: 1.7;
     @include s_width(17);
     @include s_height(17);
     content: '';
-    background-image: url('/event/cpplus2026/img/icon/ico-blank.webp');
+    background-image: url('/cms/event/cpplus2026/img/icon/ico-blank.webp');
     background-repeat: no-repeat;
     background-size: contain;
 
@@ -1424,7 +1423,7 @@ $scale-factor: 1.7;
     @include s_width(17);
     @include s_height(17);
     content: '';
-    background-image: url('/event/cpplus2026/img/icon/ico-blank-w.webp');
+    background-image: url('/cms/event/cpplus2026/img/icon/ico-blank-w.webp');
     background-repeat: no-repeat;
     background-size: contain;
 

@@ -4,8 +4,6 @@ AuthName "Member Site"
 AuthType BASIC
 require valid-user
 
-AddOutputFilter INCLUDES .html
-
 Order Deny,Allow
 Deny from all
 Allow from 150.249.199.40

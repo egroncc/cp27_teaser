@@ -11,18 +11,9 @@
 //   }
 // ]
 
-// cp26 の htdocs 直下に手動で置いていたファイル（SSI 用のダミー include と .htaccess）
+// cp26 の htdocs 直下に手動で置いていた .htaccess（プレビューサーバー用）
+// ※ SSI 用のダミー include（common/inc, common2/include）は SSI 禁止のため削除済み
 [
-  {
-    "TYPE": "dir",
-    "DATA": "common",
-    "OUTPUT": "common/"
-  },
-  {
-    "TYPE": "dir",
-    "DATA": "common2",
-    "OUTPUT": "common2/"
-  },
   {
     "TYPE": "file",
     "DATA": ".htaccess",
