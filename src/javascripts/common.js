@@ -26,7 +26,7 @@ class CommonBody {
       window.innerWidth ||
       document.documentElement.clientWidth ||
       document.body.clientWidth;
-    return w <= 820;
+    return w <= BREAKPOINT;
   }
 
   isMobile() {
@@ -47,14 +47,14 @@ class CommonBody {
   }
 
   common() {
-    const breakpoint = 820;
+    const breakpoint = BREAKPOINT + 1; // PC 表示の最小幅
     let lastWidth = window.innerWidth;
 
     window.addEventListener('resize', () => {
       const currentWidth = window.innerWidth;
 
       if (lastWidth !== currentWidth) {
-        // 820pxを超えた場合（小→大）
+        // SP → PC に切り替わった場合（小→大）
         if (lastWidth < breakpoint && currentWidth >= breakpoint) {
           const hamburger = document.querySelector('.hamburger');
           if (hamburger && hamburger.classList.contains('is-active')) {

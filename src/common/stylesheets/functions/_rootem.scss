@@ -8,3 +8,9 @@
 @function rem($size, $base: 16) {
   @return math.div($size, $base) * 1rem;
 }
+
+// SP 用：SP の PSD（幅 750px = 2倍）の px 値をそのまま渡すと、半分にして rem にする
+// 例：PSD で 28px → rem_sp(28) → 0.875rem（14px）
+@function rem_sp($size, $base: 16) {
+  @return rem(math.div($size, 2), $base);
+}

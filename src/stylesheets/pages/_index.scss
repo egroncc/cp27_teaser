@@ -4,1381 +4,827 @@
 
 .page-index {
 
-  //kv.psbが1934pxで作成されているので、index.psbの1600pxに合わせるためのスケーリング
-  $KVSCALE: 0.827;
-
+  // KV：1枚画像を横幅いっぱいに表示（PC は PSD 1600×898 の2倍、SP は 750 幅の画像）
   .kv {
     width: 100%;
-    position: relative;
-    height: element_get_vw_pc(745);
-    background-color: #FFF;
-    overflow: hidden;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      height: element_get_vw(1070);
-      // &.is-menu {
-      //   padding-top: 75px;
-      // }
-    }
-  }
-
-  .kv__content {
-    width: 100%;
-    position: relative;
-    height: 100%;
-  }
-
-
-
-  .kv__logo {
-    width: element_get_vw_pc(179*$KVSCALE);
-    position: absolute;
-    top: element_get_vw_pc(677*$KVSCALE);
-    left: element_get_vw_pc(89*$KVSCALE);
-
-
-    img {
-      width: 100%;
-      height: auto;
-    }
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      // width: element_get_vw(224);
-      width: element_get_vw(130);
-      top: element_get_vw(440);
-      left: element_get_vw(40);
-    }
-  }
-
-  .kv__item {
-    position: absolute;
-    z-index: 2;
-
-
-  }
-
-  .kv__item--1 {
-    position: absolute;
-    top: element_get_vw_pc(29*$KVSCALE);
-    left: element_get_vw_pc(58*$KVSCALE);
-    width: element_get_vw_pc(875*$KVSCALE);
-    height: element_get_vw_pc(583*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      top: 0;
-      left: element_get_vw(20);
-      width: element_get_vw(570);
-      height: element_get_vw(380);
-    }
-  }
-
-  .kv__item--2 {
-    position: absolute;
-    top: element_get_vw_pc(29*$KVSCALE);
-    left: element_get_vw_pc(1058*$KVSCALE);
-    width: element_get_vw_pc(250*$KVSCALE);
-    height: element_get_vw_pc(167*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      top: element_get_vw(815);
-      left: element_get_vw(20);
-      width: element_get_vw(230);
-      height: element_get_vw(153);
-    }
-  }
-
-  .kv__item--3 {
-    position: absolute;
-    top: element_get_vw_pc(167*$KVSCALE);
-    left: element_get_vw_pc(1336*$KVSCALE);
-    width: element_get_vw_pc(550*$KVSCALE);
-    height: element_get_vw_pc(217*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      top: element_get_vw(600);
-      left: element_get_vw(88);
-      width: element_get_vw(355);
-      height: element_get_vw(140);
-    }
-  }
-
-  .kv__item--4 {
-    position: absolute;
-    top: element_get_vw_pc(416*$KVSCALE);
-    left: element_get_vw_pc(1146*$KVSCALE);
-    width: element_get_vw_pc(644*$KVSCALE);
-    height: element_get_vw_pc(429*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      top: element_get_vw(780);
-      right: element_get_vw(0);
-      left: auto;
-      width: element_get_vw(380);
-      height: element_get_vw(250);
-    }
+    background-color: #f2f2f2;
   }
 
   .kv__pic {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    display: block;
 
     img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  .kv__pic--1 {
-    // @include RESPONSIVE('SP', $MIN_WIDTH) {
-    //   &.kv__pic--m img {
-    //     //man
-    //     // object-position: center 22%;
-    //     object-position: center 40%; 
-    //   }
-    //   &.kv__pic--f img {
-    //     object-position: center 10%;
-    //   }
-    // }
-  }
-
-  .kv__pic--2 {}
-
-  .kv__pic--3 {}
-
-  .kv__pic--4 {}
-
-  .kv__rect {
-    position: absolute;
-    // border: solid 1px #b9bbbe;
-    border: solid 1px #ffe101;
-
-    &.kv__rect--gray {
-      border-color: #d9d9d9;
-      z-index: 0;
-    }
-
-    // border-width: element_get_vw_pc(11);
-    @include s_border_width(8);//全ての矩形のborder幅を統一するため、ここだけ例外的に拡大の仕様をKVの100%モードではなく他のコンテンツに合わせる。
-    z-index: 1;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .kv__rect--1 {
-    width: element_get_vw_pc(800*$KVSCALE);
-    height: element_get_vw_pc(486*$KVSCALE);
-    top: element_get_vw_pc(160*$KVSCALE);
-    left: element_get_vw_pc(240*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(518);
-      height: element_get_vw(313);
-      top: element_get_vw(88);
-      left: element_get_vw(120);
-    }
-  }
-
-  .kv__rect--2 {
-    width: element_get_vw_pc(300*$KVSCALE);
-    height: element_get_vw_pc(300*$KVSCALE);
-    top: element_get_vw_pc(73*$KVSCALE);
-    left: element_get_vw_pc(1234*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(255);
-      height: element_get_vw(225);
-      top: element_get_vw(685);
-      left: element_get_vw(50);
-    }
-  }
-
-  .kv__rect--3 {
-    width: element_get_vw_pc(417*$KVSCALE);
-    height: element_get_vw_pc(304*$KVSCALE);
-    top: element_get_vw_pc(430*$KVSCALE);
-    left: element_get_vw_pc(1871*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(245);
-      height: element_get_vw(240);
-      top: element_get_vw(598);
-      left: auto;
-      right: element_get_vw(-10);
-
-    }
-  }
-
-  .kv__rect--4 {
-    width: element_get_vw_pc(695*$KVSCALE);
-    height: element_get_vw_pc(156*$KVSCALE);
-    top: element_get_vw_pc(217*$KVSCALE);
-    left: element_get_vw_pc(450*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(200);
-      height: element_get_vw(100);
-      top: element_get_vw(130);
-      right: element_get_vw(50);
-      left: auto;
-    }
-  }
-
-  .kv__rect--5 {
-    width: element_get_vw_pc(695*$KVSCALE);
-    height: element_get_vw_pc(156*$KVSCALE);
-    top: element_get_vw_pc(-62*$KVSCALE);
-    left: element_get_vw_pc(1659*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(250);
-      height: element_get_vw(230);
-      top: element_get_vw(757);
-      left: element_get_vw(341);
-    }
-  }
-
-  .kv__rect--6 {
-    width: element_get_vw_pc(341*$KVSCALE);
-    height: element_get_vw_pc(250*$KVSCALE);
-    top: element_get_vw_pc(647*$KVSCALE);
-    left: element_get_vw_pc(1575*$KVSCALE);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
-      // width: element_get_vw(250);
-      // height: element_get_vw(100);
-      // bottom: element_get_vw(-50);
-      // top: auto;
-      // right: element_get_vw(-15);
-      // left: auto;
-    }
-  }
-
-  .kv__ttl {
-    width: element_get_vw_pc(721*$KVSCALE);
-    position: absolute;
-    z-index: 3;
-    top: element_get_vw_pc(725*$KVSCALE);
-    left: element_get_vw_pc(304*$KVSCALE);
-
-    img {
+      display: block;
       width: 100%;
       height: auto;
-      display: block;
-    }
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(510);
-      position: absolute;
-      left: element_get_vw(192);
-      top: element_get_vw(480);
-
-
     }
   }
 
 
+
+  // -----------------------------------------------------------
+  //  ステートメント（pickup）
+  //  PC：PSD 1600px 基準。要素は s_*() で拡大縮小、文字は rem() で固定。
+  //      THEME だけは NIKON MEETUP ロゴ（SVG）と一体のデザインなので拡大縮小させる（例外）。
+  //      狭い PC 幅（pc_narrow：1440px 未満）は、タイトルの下に日時を並べる（縦積み）。
+  //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。
+  // -----------------------------------------------------------
 
   .pickup {
-    background-color: #FFF;
-    @include s_padding_top(110);
-    @include s_padding_bottom(110);
-    width: 100%;
-
     position: relative;
-    overflow: hidden;
-
+    width: 100%;
+    background-color: #fff;
+    @include s_padding_top(98);
+    @include s_padding_bottom(122);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vmin(100);
-      padding-bottom: element_get_vmin(130);
-
+      padding-top: element_get_vw(149);
+      padding-bottom: element_get_vw(199);
     }
   }
 
-  .pickup__deco {
-    width: 100%;
-    position: absolute;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-
-
   .pickup__inner {
-    @include s_maxWidth(1500);
     position: relative;
+    @include s_width(1504);
     margin-left: auto;
     margin-right: auto;
-    position: relative;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      max-width: 92%;
-      width: 92%;
+      width: element_get_vw(713);
     }
   }
 
   .pickup__content {
-
-    @include s_padding_top(130);
-    @include s_border_radius(20);
-
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-    background-color: #f2f4f5;
-    overflow: hidden;
     width: 100%;
+    background-color: #f2f4f5;
+    @include s_padding_top(126);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vmin(150);
-      border-radius: element_get_vmin(20);
-      margin-left: auto;
-      margin-right: auto;
-
-
+      padding-top: element_get_vw(128);
     }
-
-
   }
 
-
-
   .pickup__box {
-    @include s_width(1340);
-    @include s_padding_bottom(110);
+    display: flex;
+    justify-content: flex-start;
+    @include s_width(1342);
+    @include s_padding_bottom(118);
     margin-left: auto;
     margin-right: auto;
-    display: flex;
-    justify-content: space-between;
-
-
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 89%;
-      padding-bottom: element_get_vmin(120);
-      margin-left: auto;
-      margin-right: auto;
+      flex-direction: column;
+      width: element_get_vw(652);
+      padding-bottom: element_get_vw(133);
+    }
+    @include pc_narrow {
       flex-direction: column;
     }
   }
 
-
-
   .pickup__ttl {
-    @include fontInterRegular;
-    @include s_font_size(72);
-    letter-spacing: 0.04em;
+    // 幅 767（PSD）で右の日時の左端を x=895 に合わせる。狭い幅では文字の幅まで縮む
+    flex: 0 1 auto;
+    @include s_width(767);
+    min-width: max-content;
+    @include fontInterBold;
+    font-size: rem(72);
+    line-height: 1.03;
+    letter-spacing: 0.01em;
 
-    .pickup__amp {
-      @include s_font_size(58);
-      padding: 0;
-      display: inline-block;
-
+    @include pc_narrow {
+      width: auto;
     }
-
-    line-height: 1.1;
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(69);
-      letter-spacing: 0.02em;
-
-      .pickup__amp {
-        font-size: element_get_vmin(60);
-      }
+      width: auto;
+      font-size: rem_sp(70);
+      line-height: 1.11;
     }
   }
 
-
-
   .pickup__year {
     display: inline-block;
-    @include fontInterRegular;
-    @include s_font_size(100);
-    @include s_margin_top(5);
-    letter-spacing: 0.05em;
+    @include s_margin_top(14);
+    font-size: rem(100);
     line-height: 1;
-    color: #f2f4f5;
+    color: transparent;
     -webkit-text-stroke: 2px #000;
-    // text-shadow:
-    //   -2px -2px 0 black,
-    //   2px -2px 0 black,
-    //   -2px 2px 0 black,
-    //   2px 2px 0 black;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      // width: element_get_vmin(300);
-      // text-shadow:
-      // -1px -1px 0 black,
-      // 1px -1px 0 black,
-      // -1px 1px 0 black,
-      // 1px 1px 0 black;
-
-      margin-top: element_get_vmin(13);
-      font-size: element_get_vmin(100);
-
+      margin-top: element_get_vw(8);
+      font-size: rem_sp(100);
+      -webkit-text-stroke-width: 1px;
     }
   }
 
   .pickup__details {
-    @include s_padding_right(30);
+    // 残りの幅を使う。日付・時間の行の幅より狭くはならない（足りない分はタイトルが縮む）
+    flex: 1 1 0;
+    min-width: min-content;
+    @include s_margin_top(17);
 
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-right: 0;
-      margin-left: 0;
-      padding-right: 0;
-      margin-top: element_get_vmin(60);
+    @include pc_narrow {
+      margin-top: 40px;
     }
-
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(40);
+    }
   }
 
   .pickup__catch {
-    background-color: #000;
-    color: #FFF;
     display: inline-block;
-    @include fontInterRegular;
-    @include s_font_size(20);
-    line-height: 1.5;
-    @include s_paddingHW(0, 35);
-    @include s_border_radius(5);
-    letter-spacing: 0.04em;
+    padding: 0 40px;
+    background-color: #000;
+    color: #fff;
+    @include fontInterSemiBold;
+    font-size: rem(20);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(26);
-      padding: element_get_vmin(6) element_get_vmin(45);
+      padding: 0 22px;
+      font-size: rem_sp(28);
+      line-height: 1.54;
     }
   }
 
   .pickup__date {
     display: flex;
-    @include s_margin_top(23);
+    flex-wrap: nowrap; // PC は1行のまま（SP は折り返し可）
+    white-space: nowrap;
+    align-items: center;
+    @include s_margin_top(22);
+    @include fontNotoBold;
+    font-size: rem(30);
+    line-height: 1.2;
+    letter-spacing: 0.05em;
 
+    span {
+      @include fontInterSemiBold;
+    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vmin(30);
+      flex-wrap: wrap;
+      white-space: normal;
+      margin-top: element_get_vw(30);
+      font-size: rem_sp(36);
     }
   }
 
   .pickup__date-start {
-
-    @include fontNotoBold;
-
-    span {
-      @include s_font_size(32);
-      @include fontInterRegular;
-
-    }
-
-    @include s_font_size(30);
     display: flex;
-    line-height: 1;
     align-items: center;
-    letter-spacing: 0.07em;
+    line-height: inherit;
 
-    &:after {
-      line-height: 1;
-      display: block;
-      content: "\FF5E";
-
-
-
-      // @include s_width(28);
-      // height: 2px;
-      @include s_margin_left(10);
-      @include s_margin_right(10);
-      // background-color: #ffe100;
-      // background-color: #000;
+    span:first-child {
+      font-size: 1.067em; // 2027 のみ 32px
     }
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(36);
-
-      span {
-        font-size: element_get_vmin(36);
-      }
-
-      &:after {
-        // width: element_get_vmin(27);
-        // height: 2px;
-        margin-left: element_get_vmin(5);
-        margin-right: element_get_vmin(5);
-      }
+    // 開始日と終了日の間の線
+    &::after {
+      content: '';
+      display: block;
+      width: 1.07em;
+      height: 2px;
+      margin-left: 0.7em;
+      margin-right: 0.53em;
+      background-color: #000;
     }
   }
 
   .pickup__date-end {
-    line-height: 1;
-    letter-spacing: 0.07em;
-    @include fontNotoBold;
-
-    span {
-      @include fontInterRegular;
-      @include s_font_size(32);
-    }
-
-    @include s_font_size(30);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(36);
-
-      span {
-        font-size: element_get_vmin(36);
-      }
-
-    }
-
+    line-height: inherit;
   }
 
   .pickup__time {
-    @include fontNotoBold;
     display: flex;
+    flex-wrap: nowrap; // PC は1行のまま（SP は折り返し可）
+    white-space: nowrap;
     align-items: baseline;
-
-    span {
-      @include fontInterRegular;
-    }
-
-    p {
-      @include fontNotoBold;
-      @include s_margin_left(20);
-      @include s_font_size(22);
-    }
-
-    @include s_font_size(40);
-    @include s_margin_top(17);
+    @include s_margin_top(7);
+    @include fontNotoBold;
+    font-size: rem(40);
+    line-height: 1.3;
     letter-spacing: 0.05em;
 
+    span {
+      @include fontInterSemiBold;
+    }
+    p {
+      margin-left: 0.6em;
+      @include fontNotoBold;
+      font-size: 0.55em; // 22px
+      line-height: inherit;
+    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(48);
-      margin-top: element_get_vmin(25);
-      letter-spacing: 0.03em;
+      flex-wrap: wrap;
+      white-space: normal;
+      margin-top: element_get_vw(14);
+      font-size: rem_sp(48);
 
       p {
-        letter-spacing: 0.04em;
-        font-size: element_get_vmin(26);
-        margin-left: element_get_vmin(28);
+        margin-left: 0.6em;
+        font-size: 0.583em; // 28px
       }
     }
   }
 
   .pickup__caption {
-    @include s_font_size(14);
-    letter-spacing: 0.07em;
-    @include s_margin_top(7);
+    @include s_margin_top(16);
+    @include fontNotoMedium;
+    font-size: rem(14);
+    line-height: 1.7;
+    letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(22);
-      line-height: 1.7;
-      margin-top: element_get_vmin(20);
-      text-indent: element_get_vmin(-24);
-      padding-left: element_get_vmin(24);
+      margin-top: element_get_vw(22);
+      padding-left: 1em;
+      text-indent: -1em;
+      font-size: rem_sp(24);
+      line-height: 1.67;
     }
   }
 
-
   .pickup__location {
-    font-weight: 700;
-
-    @include s_font_size(30);
-    @include s_margin_top(5);
-    letter-spacing: 0.12em;
+    @include s_margin_top(24);
+    @include fontNotoBold;
+    font-size: rem(30);
+    line-height: 1.3;
+    letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(36);
-      margin-top: element_get_vmin(25);
-      letter-spacing: 0.12em;
+      margin-top: element_get_vw(34);
+      font-size: rem_sp(36);
     }
   }
 
   .pickup__main-heading {
-    @include s_width(1340);
+    @include s_width(1342);
     margin-left: auto;
     margin-right: auto;
-    position: relative;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 90%;
+      width: element_get_vw(652);
     }
   }
 
-  .pickup__main-heading-deco {
-    width: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-  }
-
   .pickup__gallery {
-    position: relative;
     width: 100%;
-    background-color: #FFF;
-    @include s_padding_top(160);
-    @include s_padding_bottom(90);
-    @include s_border_radius(20);
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
-    overflow: hidden;
+    background-color: #fff;
+    @include s_padding_top(96);
+    @include s_padding_bottom(116);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vmin(140);
-      padding-bottom: element_get_vmin(80);
-      border-radius: element_get_vmin(20);
+      padding-top: element_get_vw(96);
+      padding-bottom: element_get_vw(86);
+    }
+  }
+
+  // THEME ＋ NIKON MEETUP ロゴ ＋ キャッチ ＋ 下線
+  .pickup__gallery-ttl {
+    display: flex;
+    flex-direction: column;
+    @include s_width(829);
+    margin-left: auto;
+    margin-right: auto;
+    @include s_padding_bottom(34);
+    border-bottom: solid 4px #000;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: element_get_vw(534);
+      padding-bottom: element_get_vw(28);
+      border-bottom-width: 2px;
+    }
+  }
+
+  .pickup__gallery-theme {
+    @include s_margin_left(-25);
+    @include fontInterBold;
+    @include s_font_size(40);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #767676;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-left: element_get_vw(-27);
+      font-size: rem_sp(26);
+    }
+  }
+
+  .pickup__gallery-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    @include s_margin_top(27);
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: element_get_vw(530);
+      margin-top: element_get_vw(20);
       margin-left: auto;
       margin-right: auto;
     }
   }
 
-  .pickup__gallery-ttl {
-    @include s_width(793);
+  .pickup__gallery-catch {
+    display: block;
+    @include s_width(510);
+    height: auto;
+    @include s_margin_top(36);
     margin-left: auto;
     margin-right: auto;
-    position: relative;
-    border-bottom: solid 1px #000;
-    @include s_border_width(5);
-    @include s_padding_bottom(30);
-
-    img {
-      width: 100%;
-      height: auto;
-    }
-
-    &:before {
-      content: 'THEME';
-      position: absolute;
-      @include fontInterRegular;
-      @include s_font_size(40);
-      color: rgba(0, 0, 0, 0.16);
-      @include s_top(-90);
-      @include s_left(-45);
-      letter-spacing: 0.03em;
-    }
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(520);
-      border-width: element_get_vmin(4);
-      padding-bottom: element_get_vmin(30);
-
-      &:before {
-        font-size: element_get_vmin(26);
-        top: element_get_vmin(-60);
-        left: element_get_vmin(-20);
-      }
+      width: element_get_vw(394);
+      margin-top: element_get_vw(30);
     }
   }
 
   .pickup__gallery__txt {
-    @include s_width(800);
-    margin-left: auto;
-    margin-right: auto;
-    @include s_margin_top(60);
+    @include s_margin_top(46);
+    text-align: center;
 
     p {
-      @include s_font_size(18);
-      letter-spacing: 0.07em;
-
-      &:not(:last-child) {
-        margin-bottom: element_get_vw_pc(20);
-      }
-
-      line-height: 2.2;
-      text-align: center;
+      @include fontNotoMedium;
+      font-size: rem(18);
+      line-height: 2.22;
+      letter-spacing: 0.1em;
     }
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 82%;
-      margin-top: element_get_vmin(40);
+      margin-top: element_get_vw(36);
 
       p {
-        font-size: element_get_vmin(26);
-
-        &:not(:last-child) {
-          margin-bottom: element_get_vmin(30);
-        }
-
-        text-align: left;
+        font-size: rem_sp(28);
+        line-height: 1.93;
+        letter-spacing: 0.05em;
       }
-
-
     }
-
   }
 
+  // スライダーの背景：グレーの枠と白の箱が、スライダーの途中まで続いて見えるようにする
   .pickup__slider-area {
-    // overflow: hidden;
+    position: relative;
     width: 100%;
 
-    background-color: transparent;
-  }
-
-  .pickup__slider-bg {
-    @include s_width(1500);
-    @include s_height(370);
-    margin-left: auto;
-    margin-right: auto;
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin-left: auto;
-    margin-right: auto;
-
-    &:after {
+    &::before,
+    &::after {
       content: '';
       position: absolute;
-      @include s_width(1340);
-      background: linear-gradient(to bottom,
-          #fff 0%,
-          #fff calc(100% - 100px),
-          rgba(255, 255, 255, 0) calc(100% - 100px),
-          rgba(255, 255, 255, 0) 100%);
-      position: absolute;
+      top: 0;
       left: 0;
       right: 0;
       margin-left: auto;
       margin-right: auto;
-
-
-      height: 100%;
     }
-
-    background-color: #f2f4f5;
-
+    &::before {
+      @include s_width(1504);
+      @include s_height(263);
+      background-color: #f2f4f5;
+    }
+    &::after {
+      @include s_width(1342);
+      @include s_height(294);
+      background-color: #fff;
+    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 92%;
-      height: element_get_vmin(370);
+      padding-bottom: element_get_vw(150);
 
-      &:after {
-        width: 89%;
-        background: linear-gradient(to bottom,
-            #fff 0%,
-            #fff calc(100% - 50px),
-            rgba(255, 255, 255, 0) calc(100% - 50px),
-            rgba(255, 255, 255, 0) 100%);
-
+      &::before {
+        width: element_get_vw(713);
+        height: 100%;
+      }
+      &::after {
+        width: element_get_vw(652);
+        height: element_get_vw(315);
       }
     }
-
   }
 
   .pickup__slider {
-    display: flex;
-    background-color: transparent;
     position: relative;
     z-index: 2;
+    display: flex;
     overflow: hidden;
-
   }
 
   .pickup__slider-inner {
     display: flex;
-    justify-content: flex-start;
-    @include s_gap(15);
-
-    ////////////////////////loop slider用///////
-    display: flex;
     flex: 0 0 auto;
-    // align-items: center;
+    justify-content: flex-start;
+    @include s_gap(17);
     will-change: transform;
     cursor: grab;
     user-select: none;
-    //////////////////////////
 
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      gap: element_get_vmin(20);
+    &:active {
+      cursor: grabbing;
     }
-
-  }
-
-  ////////////////////////loop slider用///////
-  .pickup__slider-inner:active {
-    cursor: grabbing;
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      gap: element_get_vw(17);
+    }
   }
 
   .pickup__slide {
     display: block;
     @include s_width(420);
-    @include s_height(370);
-    // visibility: hidden;
-
-    ////////////////////////loop slider用///////
+    @include s_height(372);
     will-change: transform;
     pointer-events: none;
     -webkit-user-drag: none;
     user-select: none;
 
-    ////////////////////////
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(420);
-      height: element_get_vmin(370);
+      width: element_get_vw(420);
+      height: element_get_vw(372);
     }
-
-
-
-
   }
 
   .pickup__slide figure {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    @include s_border_radius(20);
-    
+
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    
-
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      border-radius: element_get_vmin(20);
-    }
-  }
-
-  .pickup__bottom {
-    @include s_width(1500);
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 92%;
-    }
-  }
-
-  .pickup__bottom-inner {
-    background-color: #f2f4f5;
-    @include s_height(80);
-    @include s_border_bottom_left_radius(40);
-    @include s_border_bottom_right_radius(40);
-    width: 100%;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      height: element_get_vmin(140);
-      border-bottom-left-radius: element_get_vmin(40);
-      border-bottom-right-radius: element_get_vmin(40);
-    }
-
-  }
-
-  .pickup__bottom-deco {
-    width: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
   }
 
 
+  // -----------------------------------------------------------
+  //  PHOTO WALK（walk）＋ NICO STOP（nico）
+  //  PC：PSD 1600px 基準。要素は s_*()、文字は rem() で固定。
+  //      カードのタイトル（白抜き＋黒フチの英字）は画像に近いあしらいなので、要素と一緒に拡大縮小（例外）。
+  //      写真はカードの右に回り込ませる（float）。日付・期間の行は改行させない。
+  //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。写真はカードの一番下に並べ替える。
+  // -----------------------------------------------------------
   .walk {
-    width: 100%;
-    overflow-x: hidden;
     position: relative;
-
+    width: 100%;
     background-color: #f2f4f5;
-    
-    @include s_padding_top(150);
-    @include s_margin_top(50);
-    @include s_padding_bottom(100);
+    @include s_padding_top(118);
+    @include s_padding_bottom(124);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vmin(140);
-      padding-bottom: element_get_vmin(120);
-      margin-top: 0;
+      padding-top: element_get_vw(89);
+      padding-bottom: element_get_vw(94);
     }
   }
-
-  .walk__deco {
-    @include s_maxWidth(1600);
-    position: absolute;
-    width: 100%;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    margin-left: auto;
-    margin-right: auto;
-    pointer-events: none;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      max-width: 100%;
-      width: 100%;
-      height: 100%;
-
-    }
-
-
-  }
-
-  .walk__content {
-    @include s_maxWidth(1600);
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-
-    // @include s_padding_left(120);
-    // @include s_padding_right(120);
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      max-width: 100%;
-      width: 100%;
-      padding-left: 0;
-      padding-right: 0;
-    }
-  }
-
-
-
-  .walk__ttl {}
 
   .walk__ttl-en {
     display: block;
-    @include fontInterRegular;
-    color: #FFF;
-    @include s_font_size(70);
-    color: #000;
-
-    text-align: center;
+    @include fontInterBold;
+    font-size: rem(70);
     line-height: 1;
-
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
+    text-align: center;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(70);
-      letter-spacing: 0.05em;
-      line-height: 1;
+      font-size: rem_sp(70);
     }
   }
 
   .walk__ttl-jp {
     display: block;
-    @include fontNotoBold;
-    color: #000;
-    @include s_font_size(25);
-    line-height: 1;
-    letter-spacing: 0.2em;
-    text-align: center;
     @include s_margin_top(15);
+    @include fontNotoBold;
+    font-size: rem(25);
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-align: center;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(30);
-      line-height: 1;
-      margin-top: element_get_vmin(25);
+      margin-top: element_get_vw(20);
+      font-size: rem_sp(30);
     }
   }
 
   .walk__list {
-    @include s_maxWidth(1500);
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
     @include s_margin_top(80);
 
-    z-index: 1;
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vmin(80);
-      max-width: 92%;
+      margin-top: element_get_vw(80);
     }
   }
 
-
+  // カード
   .walk__item {
-    &.walk__item--2 {
-      background-color: #b5debc;
+    display: flow-root; // 写真の float を囲む
+    @include s_width(1503);
+    margin-left: auto;
+    margin-right: auto;
+    @include s_padding_top(70);
+    @include s_padding_left(150);
+    @include s_padding_right(80);
+    @include s_padding_bottom(66);
+    background-color: #dcd8cf;
+
+    & + .walk__item {
+      @include s_margin_top(39);
     }
-
-    // background-color: #99dcf9;
-    background-color: #d1cabf;
-    @include s_border_radius(20);
-    @include s_padding(80);
-    @include s_padding_bottom(65);
-
-    &:nth-of-type(1) {
-      @include s_margin_bottom(40);
+    &.walk__item--nico {
+      background-color: #caebcc;
     }
-
-    overflow: hidden;
-    
-
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       display: flex;
       flex-direction: column;
-      padding: element_get_vmin(80) element_get_vmin(55);
-      border-radius: element_get_vmin(20);
+      align-items: flex-start;
+      width: element_get_vw(713);
+      padding: element_get_vw(79) element_get_vw(61) element_get_vw(81);
 
-      &:nth-of-type(1) {
-        margin-bottom: element_get_vmin(50);
+      & + .walk__item {
+        margin-top: element_get_vw(50);
       }
     }
   }
 
-  .walk__item-wrapper {
-    display: flex;
-    justify-content: space-between;
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      flex-direction: column;
-      display: contents;
+  .walk__image {
+    float: right;
+    @include s_width(545);
+    @include s_margin_top(6);
+    @include s_margin_left(40);
+
+    // 狭い PC 幅では、左の日時の行が写真の横に収まるよう、写真を一段小さくする
+    @include pc_narrow {
+      @include s_width(420);
     }
-  }
-
-
-  .walk__item-desc {
-    @include s_padding_left(40);
-    // @include s_padding_right(100);
-    @include s_padding_right(30);
-    position: relative;
-    letter-spacing: 0.05em;
-
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 545 / 492;
+      object-fit: cover;
+    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding: 0;
-      width: auto;
-      order: 0;
-
+      float: none;
+      order: 1;
+      width: 100%;
+      margin: element_get_vw(43) 0 0;
     }
   }
 
   .walk__item-tag {
-    @include fontInterRegular;
-    @include s_font_size(20);
-    background-color: #000;
-    color: #FFF;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    height: 41px;
+    padding: 0 30px;
+    background-color: #000;
+    color: #fff;
+    @include fontInterBold;
+    font-size: rem(20);
     line-height: 1;
-    @include s_paddingHW(7, 20);
-    @include s_border_radius(5);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.03em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(26);
-      padding: element_get_vmin(12) element_get_vmin(30);
-      border-radius: element_get_vmin(10);
-      letter-spacing: 0.05em;
+      height: 26px;
+      padding: 0 20px;
+      font-size: rem_sp(26);
     }
-
   }
 
-
+  // 白抜き＋黒フチの英字。フチは外側だけに見せる（paint-order でフチを文字の下に描く）
   .walk__item-ttl {
-    @include s_margin_top(30);
-    line-height: 1;
-    @include fontInterRegular;
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    
+    @include s_margin_top(14);
+    @include fontInterBold;
+    @include s_font_size(70);
+    line-height: 1.07;
+    letter-spacing: 0.03em;
+    color: #fff;
+    -webkit-text-stroke: 4px #000;
+    paint-order: stroke fill;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vmin(30);
-    }
-  }
-  .walk__item-ttl--1 {
-    @include s_width(554);
-    @include s_height(132);
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(554);
-      height: element_get_vmin(132);
-    }
-  }
-  .walk__item-ttl--2 {
-    @include s_width(582);
-    @include s_height(68);
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(548);
-      height: element_get_vmin(64);
+      margin-top: element_get_vw(19);
+      font-size: element_get_vw(70);
+      -webkit-text-stroke-width: 2px;
     }
   }
 
+  .walk__item--nico .walk__item-ttl {
+    @include s_font_size(85);
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(15);
+      font-size: element_get_vw(80);
+    }
+  }
+
+  // ※ grid にすると全体が写真の横の幅に狭められるので、普通のブロックにする
+  //   （1行ずつ、写真の横にある行だけが狭くなる）
   .walk-lines {
-    display: grid;
-    @include s_margin_top(45);
-    @include s_row_gap(20);
+    @include s_margin_top(38);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      row-gap: element_get_vmin(30);
-      margin-top: element_get_vmin(50);
+      width: 100%;
+      margin-top: element_get_vw(48);
     }
   }
 
-  /* 1行分 */
+  // 1行分（左に黄色のラベル、右に内容）
   .walk-line {
+    & + .walk-line {
+      @include s_margin_top(36);
+
+      @include RESPONSIVE('SP', $MIN_WIDTH) {
+        margin-top: element_get_vw(48);
+      }
+    }
     display: grid;
-    @include s_grid_template_columns(120, 1fr);
-    /* ラベル幅 / 本文 */
-    align-items: baseline;
-    @include s_column_gap(30);
-    margin: 0;
+    grid-template-columns: 122px 1fr;
+    column-gap: 29px;
+    align-items: start;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       grid-template-columns: 1fr;
-      row-gap: element_get_vmin(30);
+      row-gap: element_get_vw(26);
     }
-
   }
 
-  /* dt/dd のデフォルト余白を殺す */
-  .walk-line__label,
-  .walk-line__body {
-    margin: 0;
-  }
-
-  /* 左の黄色ラベル */
   .walk-line__label {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    @include s_paddingHW(10, 32);
-    @include s_border_radius(5);
-    @include s_font_size(20);
-    background: #ffe101;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    height: 43px;
+    background-color: #ffe100;
+    @include fontNotoBold;
+    font-size: rem(20);
     line-height: 1;
+    letter-spacing: 0.1em;
     white-space: nowrap;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: fit-content;
-      font-size: element_get_vmin(26);
-      border-radius: element_get_vmin(10);
-      padding: element_get_vmin(12) element_get_vmin(45);
+      width: 91px;
+      height: 26px;
+      font-size: rem_sp(26);
     }
   }
 
-  /* 右テキスト */
-  .walk-line__lead {
-    @include s_font_size(18);
-    line-height: 1;
-    font-weight: 700;
+  // ※ p 要素は共通 CSS で font-weight: normal になるので、太さは各 p に指定する
+  .walk-line__body {
     letter-spacing: 0.05em;
-    border: solid 1px #000;
-    @include s_paddingHW(6, 30);
-    @include s_border_radius(100);
+  }
+
+  // フォトウォーク／ワークショップの枠
+  .walk-line__lead {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
-    @include s_margin_bottom(15);
+    min-width: 179px;
+    height: 33px;
+    padding: 0 20px;
+    border: solid 1px #000;
+    border-radius: 100px;
+    @include fontNotoBold;
+    font-size: rem(18);
+    line-height: 1;
 
+    &:not(:first-child) {
+      @include s_margin_top(34);
+    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(24);
-      padding: element_get_vmin(8) element_get_vmin(40);
-      margin-bottom: element_get_vmin(25);
+      min-width: 127px;
+      height: 24px;
+      font-size: rem_sp(28);
+
+      &:not(:first-child) {
+        margin-top: element_get_vw(47);
+      }
     }
   }
+
+  // 日付
   .walk-line__main {
-    margin: 0;
-    @include s_font_size(30);
+    @include fontNotoBold;
+    font-size: rem(30);
+    line-height: 1.3;
+    white-space: nowrap;
 
-    &.walk-line__main--period {
-      @include s_font_size(24);
-      letter-spacing: 0.08em;
+    &:not(:first-child) {
+      @include s_margin_top(12);
     }
-
-    line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-
-    span {
-      @include fontInterRegular;
-      font-weight: 400;
-    }
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(34);
+      font-size: rem_sp(34);
 
-      &.walk-line__main--period {
-        font-size: element_get_vmin(24);
+      &:not(:first-child) {
+        margin-top: element_get_vw(41);
       }
     }
   }
 
+  .walk-line__lead + .walk-line__main {
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(16);
+    }
+  }
+
+  // 時間・講師（講師名は長くなる可能性があるので、自由改行）
   .walk-line__sub {
-    @include s_margin_top(9);
-    @include s_font_size(18);
-    line-height: 1.1;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    &:nth-of-type(2) {
-      @include s_margin_bottom(15);
-    }
+    @include s_margin_top(6);
+    @include fontNotoBold;
+    font-size: rem(18);
+    line-height: 1.5;
 
-    &:nth-of-type(3) {
-      @include s_margin_bottom(20);
-      
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(13);
+      font-size: rem_sp(28);
+      line-height: 1.39;
     }
-    &:nth-of-type(4) {
-      @include s_margin_bottom(15);
+  }
+
+  .walk-line__teacher {
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      display: block;
     }
-    &:nth-of-type(5) {
-      @include s_margin_bottom(30);
-    }
-    &:nth-of-type(8) {
-      @include s_margin_bottom(15);
-    }
+  }
+
+  // 申込期間（ラベルと上下中央をそろえる）。開始・終了のまとまり（span）の間でだけ改行する
+  .walk-line__period {
+    @include fontNotoBold;
+    padding: 5px 0; // 1行のときにラベル（高さ 43px）と上下中央がそろう
+    font-size: rem(24);
+    line-height: 33px;
 
     span {
-      @include fontInterRegular;
-      font-weight: 400;
+      white-space: nowrap;
     }
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(22);
-      margin-top: element_get_vmin(18);
-      letter-spacing: 0.07em;
-
-      &:nth-of-type(2) {
-        margin-bottom: element_get_vmin(30);
-        
-      }
-      &:nth-of-type(3) {
-        margin-bottom: element_get_vmin(30);
-      }
-      &:nth-of-type(4) {
-        margin-bottom: element_get_vmin(20);
-      }
-      &:nth-of-type(5) {
-        margin-bottom: element_get_vmin(38);
-      }
-      &:nth-of-type(8) {
-        margin-bottom: element_get_vmin(20);
-      }
+      padding: 0;
+      font-size: rem_sp(28);
+      line-height: 1.5;
     }
   }
 
-  /* 2行目が1行しかない時も詰まりすぎない */
-  .walk-line__body> :first-child {
-    margin-top: 0;
-  }
-
+  // ボタンは固定サイズ（PC：PSD の値、SP：PSD の半分）
   .walk__btn {
-    @include s_margin_top(40);
-    @include s_font_size(22);
-    @include s_margin_left(149);
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(32);
-      margin-top: element_get_vmin(50);
-      margin-left:auto;
-      margin-right:auto;
-      width: element_get_vmin(530);
-      padding-left: 0;
-      padding-right: 0;
-      margin-left:auto;
-      margin-right:auto;
-      display: flex;
+    display: flex;
+    width: 362px;
+    height: 83px;
+    @include s_margin_top(36);
+    padding: 0 45px;
+    font-size: rem(22);
+    letter-spacing: 0.05em;
 
-      
+    &::after {
+      right: 20px;
+      width: 20px;
+      height: 20px;
+    }
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: 267px;
+      min-width: 0;
+      height: 60px;
+      margin: element_get_vw(60) auto 0;
+      padding: 0 40px;
+      font-size: rem_sp(32);
+
+      &::after {
+        right: 15px;
+        width: 14px;
+        height: 14px;
+      }
     }
   }
 
   .walk__txt {
-    @include s_margin_top(45);
-    @include s_font_size(18);
-    line-height: 2;
-    @include s_paddingHW(0, 40);
-    padding-right: 0;
+    clear: both;
+    @include s_margin_top(42);
+    @include s_padding_right(80);
+    @include fontNotoMedium;
+    font-size: rem(18);
+    line-height: 1.78;
+    letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(26);
-      margin-top: element_get_vmin(60);
-      padding: element_get_vmin(0) element_get_vmin(0);
-      line-height: 2;
-      order: 1;
-    }
-
-  }
-
-
-  .walk__image {
-    flex-shrink: 0;
-    position: relative;
-    flex-shrink: 0;
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      order: 2;
-      margin-top: element_get_vmin(30);
+      margin-top: element_get_vw(45);
+      padding-right: 0;
+      font-size: rem_sp(28);
+      line-height: 2.07;
     }
   }
 
-  .walk__image-pic {
-    position: relative;
-    z-index: 1;
-    @include s_width(542);
-    @include s_height(488);
-    background-color: #ccc;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 100%;
-      height: element_get_vw(488*1.13);
-      margin-top: element_get_vmin(50);
-      margin-left: auto;
-      margin-right: auto;
-    }
-  }
-
-  .walk__image-cap {
-    @include s_font_size(14);
-    text-align: right;
-    line-height: 1;
-    letter-spacing: 0.06em;
-    // @include s_padding_top(30);
-    @include s_margin_top(10);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(22);
-      margin-top: element_get_vmin(20);
-      padding-right: element_get_vmin(5);
-    }
-  }
-
-
-
-
+  // NICO STOP
   .nico {
-    @include s_width(1200);
-    @include s_border_radius(20);
-    @include s_margin_top(80);
-
+    display: flex;
+    @include s_width(1201);
+    @include s_margin_top(71);
     margin-left: auto;
     margin-right: auto;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    background-color: #FFF;
+    @include s_padding_top(61);
+    @include s_padding_left(99);
+    @include s_padding_bottom(51);
+    background-color: #fff;
     border: solid 1px #000;
-    @include s_padding_left(110);
-    @include s_padding_right(0);
-    @include s_padding_top(60);
-    @include s_padding_bottom(55);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 100%;
-      margin-top: element_get_vmin(100);
-      padding: element_get_vmin(65) element_get_vmin(60);
-      padding-bottom: element_get_vmin(100);
-      border-radius: element_get_vmin(20);
       flex-direction: column;
+      width: element_get_vw(712);
+      margin-top: element_get_vw(94);
+      padding: element_get_vw(62) element_get_vw(63) element_get_vw(61);
     }
   }
 
-  .noco__details {
-    @include s_width(485);
+  .nico__details {
     flex-shrink: 0;
+    @include s_width(489);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: 100%;
@@ -1391,74 +837,99 @@
     margin-right: auto;
 
     img {
+      display: block;
       width: 100%;
       height: auto;
     }
-
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(503);
+      width: element_get_vw(503);
     }
   }
 
   .nico__desc {
-
-    @include s_font_size(18);
-    @include s_margin_top(36);
-    letter-spacing: 0.12em;
-    line-height: 2.1;
-    text-align: justify;
+    @include s_margin_top(37);
+    @include fontNotoMedium;
+    font-size: rem(18);
+    line-height: 2.22;
+    letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: element_get_vmin(26);
-      margin-top: element_get_vmin(45);
-      line-height: 2;
-
-
+      margin-top: element_get_vw(41);
+      font-size: rem_sp(28);
+      line-height: 2.07;
     }
   }
 
-  .cp-btn.cp-btn--nico {
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      min-width: element_get_vmin(540);
-      max-width: 100%;
-      margin-top: element_get_vmin(60);
-      margin-left: auto;
-      margin-right: auto;
-      font-size: element_get_vmin(24);
-      letter-spacing: 0.05em;
-      padding: 0;
-      text-align: center;
-      justify-content: center;
-      align-items: center;
-      display: flex;
-      
+  .nico__actions {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    @include s_padding_top(96);
 
-      &:after {
-        width: element_get_vmin(22);
-        height: element_get_vmin(22);
-        right: element_get_vmin(30);
-        transform: translateY(element_get_vmin(0));
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      padding-top: element_get_vw(47);
+    }
+  }
+
+  .nico__btn {
+    width: 404px;
+    height: 82px;
+    padding: 0 67px 0 20px; // 右はアイコンの分（文字とアイコンの間を空ける）
+    font-size: rem(18);
+    letter-spacing: 0.1em;
+
+    &::after {
+      right: 37px;
+      width: 20px;
+      height: 20px;
+    }
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: 297px;
+      min-width: 0;
+      height: 60px;
+      padding: 0 40px 0 10px;
+      font-size: rem_sp(26.5);
+      letter-spacing: 0.08em;
+
+      &::after {
+        right: 20px;
+        width: 14px;
+        height: 14px;
       }
     }
   }
 
-
-
-
-  .nico__actions {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
-
   .nico__social-links {
-    position: relative;
-    @include s_top(35);
+    @include s_margin_top(44);
+    @include s_gap(26);
 
+    .cp-social-link {
+      @include s_width(29);
+
+      img {
+        display: block; // リンクの行の高さでアイコンの行が高くならないようにする
+      }
+    }
+    .cp-social-link--home {
+      @include s_width(30);
+    }
+    .cp-social-link--x {
+      @include s_width(25);
+    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      top: element_get_vmin(40);
+      margin-top: element_get_vw(64);
+      gap: element_get_vw(39);
+
+      .cp-social-link {
+        width: element_get_vw(42);
+      }
+      .cp-social-link--home {
+        width: element_get_vw(45);
+      }
+      .cp-social-link--x {
+        width: element_get_vw(37);
+      }
     }
   }
 
@@ -1526,7 +997,7 @@
     &:before {
       content: '';
       display: block;
-      background-image: url('/cms/event/cpplus2026/img/icon/ico-x-w.svg');
+      background-image: url('../img/icon/ico-x-w.svg');
       background-repeat: no-repeat;
       @include s_width(35);
       @include s_height(35);
@@ -1548,7 +1019,7 @@
     &:before {
       content: '';
       display: block;
-      background-image: url('/cms/event/cpplus2026/img/icon/ico-insta-w.svg');
+      background-image: url('../img/icon/ico-insta-w.svg');
       background-repeat: no-repeat;
       @include s_width(35);
       @include s_height(35);
@@ -1771,10 +1242,6 @@
     @include s_height(360);
     transition: opacity 200ms 0s ease-out;
 
-    &.is-black-line {
-      border: solid 2px #000;
-    }
-
     &.is-dummy {
       filter: brightness(0.4) grayscale(1);
     }
@@ -1795,10 +1262,6 @@
       margin-top: element_get_vmin(30);
       width: element_get_vmin(672);
       height: element_get_vmin(378);
-
-      &.is-black-line {
-        border: solid 1px #000;
-      }
     }
   }
 

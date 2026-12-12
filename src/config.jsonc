@@ -1,24 +1,27 @@
 {
-  "WEB_SITE_NAME": "NIKON CP+2026",
-  "WEB_AUTHOR": "NIKON CP+2026",
-  "WEB_MODIFIER": "NIKON CP+2026",
+  "WEB_SITE_NAME": "NIKON CP+2027",
+  "WEB_AUTHOR": "NIKON CP+2027",
+  "WEB_MODIFIER": "NIKON CP+2027",
+  // ページの URL ＝ SITE_URL ＋ CURRENT_DIR（テンプレートでは {{ WEB_SITE_URL }}）
   "SITE_URL": {
-    "DEV": "https://nij.nikon.com/event/cpplus2026/",
-    "STG": "https://nij.nikon.com/event/cpplus2026/",
-    "PROD": "https://nij.nikon.com/event/cpplus2026/"
+    "DEV": "https://nij.nikon.com/",
+    "STG": "https://nij.nikon.com/",
+    "PROD": "https://nij.nikon.com/"
   },
-  "CURRENT_DIR": "event/cpplus2026/",
+  "CURRENT_DIR": "connect/event/cpplus2027/",
   "ABSOLUTE_DIR": false,
   // アセット（img / css / js）は CMS（UNITE）の規定により /cms/ 配下に配置
   "ASSETS_DIR": {
-    "COMMON": "cms/event/cpplus2026/",
-    "MAIN": "cms/event/cpplus2026/"
+    "COMMON": "cms/connect/event/cpplus2027/assets/",
+    "MAIN": "cms/connect/event/cpplus2027/assets/"
   },
   "LOCAL_SERVER": {
     "API": false,
     "GIT": false
   },
   "ASSETS_HOST": "",
+  // SP / PC の境目（この値以下が SP）。JS は DefinePlugin の BREAKPOINT で参照する。SCSS は vars/_variable.scss の $MIN_WIDTH も合わせて変更すること
+  "BREAKPOINT": 1080,
   // app.css / app.js に ?v=値 を付与（同名で上書き更新する際は値を更新する。例：260417）
   "CACHE_VERSION": "20261205-1",
   "HTTPS_SERVER": false,

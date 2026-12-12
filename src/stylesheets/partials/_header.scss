@@ -10,127 +10,177 @@
   // }
 }
 
+// PC：PSD（1600px）の数値を px で固定（昨年同様、ヘッダーは拡大しない）。
+//     1081〜1299px（mq('sm')）だけ、横幅が足りなくなるので余白とタイトル画像を縮める。
+// SP：PSD（750px）の半分の px で固定。
 .header__content {
-  display: flex;
-  width: 100%;
-  height: 120px;
-  background-color: #FFF;
-  @include s_padding_left(45);
-  @include s_padding_right(50);
-  
   display: flex;
   justify-content: flex-start;
   align-items: center;
+  width: 100%;
+  height: 120px;
+  padding-left: 50px;
+  padding-right: 50px;
+  background-color: #fff;
+  border-bottom: solid 1px #d9d9d9;
+
+  @include mq('sm') {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    height: 75px;
-    padding-left: element_get_vmin(40);
+    height: 60px;
+    padding-left: 20px;
     padding-right: 0;
-    
+    border-bottom: none;
   }
 }
 
 .header__logo {
   flex-shrink: 0;
   display: block;
-  width: 68px;
-  height: 68px;
+  width: 70px;
+  height: 70px;
   transition: opacity 200ms 0s ease-out;
+
   img {
+    display: block;
     width: 100%;
     height: auto;
   }
+  // ロゴは SP でも 40px 以上（PSD は 35px）
   @include RESPONSIVE('SP', $MIN_WIDTH) {
     width: 40px;
     height: 40px;
   }
 }
 
-
 .header__title {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  @include s_margin_left(39);
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    margin-left: element_get_vw(28);
-  }
-}
-.header__copy {
-  flex-shrink: 0;
-  width: 501px;
-  // height: 35px;
+  margin-left: 51px;
+
   @include mq('sm') {
-    @include s_width(501*0.85);
-    // @include s_height(35*0.85);
-  }
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
+    margin-left: 30px;
   }
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: 501px * 0.44;
-    // height: 35px * 0.44;
+    margin-left: 15px;
+    padding-top: 4px;
   }
 }
 
-.header__date {
-  flex-shrink: 0;
-  width: 288px;
-  // height: 19px;
-  @include s_margin_top(15);
+.header__copy {
+  width: 518px;
+
   @include mq('sm') {
-    @include s_width(288*0.85);
-    
-    // @include s_height(19*0.85);
+    width: 400px;
   }
   img {
+    display: block;
     width: 100%;
     height: auto;
+  }
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 226px;
+  }
+}
+
+// 日付（テキスト＋黄色の三角）
+.header__date {
+  display: flex;
+  align-items: baseline;
+  margin-top: 16px;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: rem(15);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+
+  time {
     display: block;
   }
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: 288px * 0.44 * 1.25;
-    // height: 19px * 0.44 * 1.25;
-    margin-top: 9px;
-  
+    margin-top: 8px;
+    font-size: rem_sp(19);
+  }
+}
+.header__date-ja-s {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: rem(13);
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    font-size: rem_sp(17);
+  }
+}
+.header__date-num {
+  position: relative;
+  top: 1px;
+  font-size: rem(24);
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    font-size: rem_sp(31);
+  }
+}
+.header__date-ja {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: rem(18);
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    font-size: rem_sp(23);
+  }
+}
+.header__date-week {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: rem(15);
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    font-size: rem_sp(19);
+  }
+}
+.header__date-to {
+  flex-shrink: 0;
+  align-self: center;
+  width: 13px;
+  height: 14px;
+  margin-left: 3px;
+  margin-right: 9px;
+  background-color: #ffe100;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 7px;
+    height: 8px;
+    margin-left: 5px;
+    margin-right: 6px;
   }
 }
 
 .header__nav {
   margin-left: auto;
+
   ul {
     display: flex;
     justify-content: flex-end;
-    align-items: center;  
+    align-items: center;
   }
-  li {
-    // @include s_margin_left(35);
-    @include s_margin_left(30);
+  li + li {
+    margin-left: 50px;
+
     @include mq('sm') {
-      @include s_margin_left(27);
+      margin-left: 30px;
     }
-    will-change: transform, opacity;
   }
-  li:first-child {
-    margin-left: 0;
-  }
-  li a {
+  a {
     display: block;
-    // font-size: 14px;
-    font-size: 15px;
-    will-change: transform, opacity;
-    @include mq('sm') {
-      // font-size: 12px;
-      @include s_font_size(15);
-    }
-    // letter-spacing: 3px;
-    letter-spacing: 2px;
     @include fontNotoMedium;
+    font-size: rem(14);
+    line-height: 1.5;
+    letter-spacing: 0.2em;
     text-decoration: none;
     transition: opacity 200ms 0s ease-out;
-
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
@@ -145,91 +195,59 @@
 
 
 .hamburger {
-  // position: absolute;
   position: fixed;
-
-  // mix-blend-mode: difference;
-  background-color: #FFF;
-  
+  top: 0;
+  right: 0;
+  z-index: 51;
+  display: none;
+  background-color: #fff;
   transition: opacity 200ms 0s ease-out;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       opacity: 0.6;
     }
   }
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  
-  top: 0;
-  right: 0;
-  z-index: 51;
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  
+  // 三本線は PSD どおり幅 24px・間隔 6px。押しやすいようにボタンは 44px 角にする
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    display: flex;
-    width: 46px;
-    // width: 40px;
-    height: 40px;
-    // right: 25px;
-    // right: 18px;
-    right: 17px;
-    
-    // top: 20px;
-    top: 18px;
-    
-    @media (orientation: landscape) {
-      right: 28px;
-    }
+    display: block;
+    width: 44px;
+    height: 44px;
+    top: 8px;
+    right: 10px;
   }
 }
 
 .hamburger-line {
-  
   position: absolute;
-  
   left: 0;
   right: 0;
+  width: 24px;
+  height: 1px;
   margin-left: auto;
   margin-right: auto;
-
-
-  height: 1px;
-  background-color: #292F4A;
+  background-color: #000;
   transition: transform 200ms 0s ease-out;
   will-change: transform;
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: 30px;
-    height: 2px;
-  }
 }
-// .hamburger-line--1 {
 .hamburger-line:nth-child(1) {
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    top: 10px;
-    .is-active &{
-      top: 18px;
-      transform: rotate(45deg);
-    }
+  top: 16px;
+  .is-active & {
+    top: 22px;
+    transform: rotate(45deg);
   }
 }
-// .hamburger-line--2 {
 .hamburger-line:nth-child(2) {
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    top: 18px;
-    .is-active &{
-      display: none;
-    }
+  top: 22px;
+  .is-active & {
+    display: none;
   }
 }
-// .hamburger-line--3 {
 .hamburger-line:nth-child(3) {
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    top: 26px;
-    .is-active &{
-      top: 18px;
-      transform: rotate(-45deg);
-    }
+  top: 28px;
+  .is-active & {
+    top: 22px;
+    transform: rotate(-45deg);
   }
 }

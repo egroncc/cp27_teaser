@@ -298,6 +298,8 @@
     right: element_get_vw_pc($elementSizeW, $PSD_SIZE);
   }
 }
+// ※ 文字は原則 rem() / rem_sp() で指定し、画面幅に合わせて伸び縮みさせない（AGENTS.md「4. 文字」）。
+//   この mixin は、画像とのバランス上どうしても拡大縮小させたい例外の箇所だけに使う。
 @mixin s_font_size($elementSizeW) {
   font-size: $elementSizeW * $SCALE + 0px;
   @include RESPONSIVE("SCALE", $MIN_WIDTH) {

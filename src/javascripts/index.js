@@ -12,7 +12,7 @@ class Index {
       window.innerWidth ||
       document.documentElement.clientWidth ||
       document.body.clientWidth;
-    return w <= 820;
+    return w <= BREAKPOINT;
   }
 
   getName(str) {
@@ -29,13 +29,6 @@ class Index {
 
     // new Modal();
 
-    // let reverse = false;
-    // if (Math.random() < 0.5) {
-    //   reverse = true;
-    // }
-    // this.setMVLoop('.kv__item--1 .kv__pic', 6.0, reverse);
-    // this.setMVLoop('.kv__item--2 .kv__pic', 6.0, reverse);
-    // this.setMVLoop('.kv__item--3 .kv__pic', 6.0, reverse);
   }
 
   setMVLoop(items_, startDelay_ = 0, reverse_ = false) {
@@ -80,28 +73,30 @@ class Index {
   setAnchor() {
     const links = document.querySelectorAll('.header__nav a, .menu__item a');
 
+    // キーは遷移先の id（href="#cp-xxx"）
     const offsetsPC = {
-      kv: 0,
-      walk: 50,
-      'sns-gallery': 50,
-      creators: 50,
-      summary: 0,
+      'cp-topic': 50,
+      'cp-stage': 50,
+      'cp-news': 50,
+      'cp-summary': 0,
     };
 
     const offsetsSP = {
-      kv: 0,
-      walk: 80,
-      'sns-gallery': 80,
-      creators: 80,
-      summary: 30,
+      'cp-topic': 80,
+      'cp-stage': 80,
+      'cp-news': 80,
+      'cp-summary': 30,
     };
 
     links.forEach((link) => {
       link.addEventListener('click', (e) => {
-        e.preventDefault();
+        const hash = link.getAttribute('href') || '';
+        if (!hash.startsWith('#') || hash.length < 2) return;
+        const target = hash.slice(1);
+        const targetEl = document.getElementById(target);
+        if (!targetEl) return;
 
-        const target = link.dataset.tar;
-        if (!target) return;
+        e.preventDefault();
 
         // ハンバーガーが開いてたら閉じる（既存挙動踏襲）
         const hamburger = document.querySelector('.hamburger');
@@ -124,9 +119,6 @@ class Index {
           endOffset = (curOffset / 750) * window.innerWidth;
         }
 
-        const targetEl = document.querySelector(`.${target}`);
-        if (!targetEl) return;
-
         const paddingTop = parseInt(
           getComputedStyle(targetEl).paddingTop || '0',
           10
@@ -138,10 +130,6 @@ class Index {
 
         offset = offset - endOffset;
 
-        if(target === 'kv'){
-          offset = 0; // トップは常に0に戻す
-        }
-
         const docHeight =
           document.documentElement.scrollHeight || document.body.scrollHeight;
 
@@ -151,7 +139,12 @@ class Index {
           scrollTo: offset,
           // ease: Cubic.easeOut,
           ease: Quint.easeOut,
-          onComplete: () => {},
+          onComplete: () => {
+            // URL のハッシュを更新し、キーボード操作のフォーカスを移動先に移す
+            history.replaceState(null, '', hash);
+            if (!targetEl.hasAttribute('tabindex')) targetEl.setAttribute('tabindex', '-1');
+            targetEl.focus({ preventScroll: true });
+          },
         });
       });
     });
@@ -176,7 +169,7 @@ class Index {
       update() {
         this.isTouchEnabled = 'ontouchstart' in document.documentElement;
         var w = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-        this.isMobile = w <= 820;
+        this.isMobile = w <= BREAKPOINT;
         this.isDesktop = !this.isMobile;
         this.callbacks.forEach(fn => fn());
       },
@@ -203,7 +196,7 @@ class Index {
     class AutoSwipeScroller {
       constructor(el) {
         const w = window.innerWidth;
-        const isSP = w <= 820;
+        const isSP = w <= BREAKPOINT;
         this.container = el;
         // JS変数から読み込む
         this.swipeThreshold = SWIPE_THRESHOLD;

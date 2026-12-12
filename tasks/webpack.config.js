@@ -97,7 +97,8 @@ const config = {
       'WEB_SITE_URL': JSON.stringify(WEB_SITE_URL + webConfig.CURRENT_DIR),
       'WEB_SITE_NAME': JSON.stringify(webConfig.WEB_SITE_NAME),
       'WEB_AUTHOR': JSON.stringify(webConfig.WEB_AUTHOR),
-      'WEB_MODIFIER': JSON.stringify(webConfig.WEB_MODIFIER)
+      'WEB_MODIFIER': JSON.stringify(webConfig.WEB_MODIFIER),
+      'BREAKPOINT': JSON.stringify(webConfig.BREAKPOINT)
     })
   ],
   // Webpack 4 で minify の詳細設定するための記述

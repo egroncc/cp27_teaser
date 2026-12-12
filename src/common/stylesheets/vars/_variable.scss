@@ -24,7 +24,7 @@ $LINK_COLOR: $FONT_COLOR;
 $PSD_SIZE: 1600;//pxは入れない
 // $SP_PSD_SIZE: 375;
 $SP_PSD_SIZE: 750;
-$MIN_WIDTH: 820px;
+$MIN_WIDTH: 1080px; // SP / PC の境目（この値以下が SP）。config.jsonc の BREAKPOINT と合わせる
 $MAX_WIDTH: 1280px;
 $SCALE_WIDTH: 1920px;//どこまで拡大するか？
 

@@ -2,21 +2,22 @@
   <div class="header__content">
 
     <a class="header__logo" href="/" target="_blank">
-      <img src="/cms/event/cpplus2026/img/logo.svg" alt="ニコン">
+      <img src="/{{ ASSETS_DIR.MAIN }}img/logo.svg" alt="ニコン">
     </a>
 
     <div class="header__title">
-      <p class="header__copy"><img src="/cms/event/cpplus2026/img/header-ttl.webp" alt="CP+（シーピープラス）CAMERA &amp; PHOTO IMAGING SHOW 2026"></p>
-      <p class="header__date"><img src="/cms/event/cpplus2026/img/header-date.webp" alt="2026年2月26日（木）～3月1日（日）"></p>
+      <p class="header__copy"><img src="/{{ ASSETS_DIR.MAIN }}img/header-ttl.webp" alt="CP+（シーピープラス）CAMERA &amp; IMAGING SHOW 2027"></p>
+      <p class="header__date">
+        <time datetime="2027-02-25">2027<span class="header__date-ja-s">年</span><span class="header__date-num">2</span><span class="header__date-ja">月</span><span class="header__date-num">25</span><span class="header__date-ja">日</span><span class="header__date-week">(木)</span></time><span class="header__date-to"><span class="u-visually-hidden">～</span></span><time datetime="2027-02-28"><span class="header__date-num">2</span><span class="header__date-ja">月</span><span class="header__date-num">28</span><span class="header__date-ja">日</span><span class="header__date-week">(日)</span></time>
+      </p>
     </div>
 
     <nav class="header__nav">
       <ul>
-        <li><a href="#" data-tar="kv">トップ</a></li>
-        <li><a href="#" data-tar="walk">フォトウォーク</a></li>
-        <li><a href="#" data-tar="sns-gallery">SNSギャラリー募集</a></li>
-        <li><a href="#" data-tar="creators">クリエイター一覧</a></li>
-        <li><a href="#" data-tar="summary">開催概要</a></li>
+        <li><a href="#cp-topic">イベントトピック</a></li>
+        <li><a href="#cp-stage">ステージ</a></li>
+        <li><a href="#cp-news">告知</a></li>
+        <li><a href="#cp-summary">開催概要</a></li>
       </ul>
     </nav>
   </div>
@@ -26,18 +27,17 @@
   <div class="menu__content">
     <nav>
       <ul class="menu__list">
-        <li class="menu__item"><a href="#" data-tar="kv">トップ</a></li>
-        <li class="menu__item"><a href="#" data-tar="walk">フォトウォーク</a></li>
-        <li class="menu__item"><a href="#" data-tar="sns-gallery">SNSギャラリー募集</a></li>
-        <li class="menu__item"><a href="#" data-tar="creators">クリエイター一覧</a></li>
-        <li class="menu__item"><a href="#" data-tar="summary">開催概要</a></li>
+        <li class="menu__item"><a href="#cp-topic">イベントトピック</a></li>
+        <li class="menu__item"><a href="#cp-stage">ステージ</a></li>
+        <li class="menu__item"><a href="#cp-news">告知</a></li>
+        <li class="menu__item"><a href="#cp-summary">開催概要</a></li>
       </ul>
     </nav>
 
   </div>
 </div>
 
-<button class="hamburger">
+<button class="hamburger" type="button" aria-label="メニュー">
   <span class="hamburger-line"></span>
   <span class="hamburger-line"></span>
   <span class="hamburger-line"></span>

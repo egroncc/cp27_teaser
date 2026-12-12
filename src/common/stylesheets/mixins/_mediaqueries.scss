@@ -5,8 +5,8 @@
 
 // Screen Size
 $screen-xs: 480px !default; // Extra small screen(xs)->smartphone
-// ※ 値は cp26（CP+2026）に合わせている
-$screen-sm: 821px !default; // Small screen(sm) ->tablet
+// ※ cp27 は SP 1080px 以下 / PC 1081px 以上（$MIN_WIDTH + 1）
+$screen-sm: 1081px !default; // Small screen(sm) ->tablet
 // $screen-sm: 961px !default; // Small screen(sm) ->tablet
 // $screen-md: 1180px !default; // Medium screen(md) ->desktop
 $screen-md: 1300px !default; // Medium screen(md) ->desktop
@@ -81,5 +81,18 @@ $screen-scale: 1920px !default; // Large screen(lg） ->wide desktop
     @media only screen and (max-width: $BREAK_POINT) {
       @content;
     }
+  }
+}
+
+// 狭い PC 幅（1081px 〜 $PC_NARROW - 1）だけに効かせる。追加のブレイクポイントはこの1つだけ（サイト共通）。
+// 文字サイズ固定のままでは収まらない要素を、縦積みにする・見出しを一律に小さくする、などに使う。
+// 使うかどうかは要素ごとに決める（AGENTS.md「4. 文字」）。セクションごとに別の幅を作らないこと。
+// 例：@include pc_narrow { flex-direction: column; }
+$PC_NARROW: 1440px;
+$PC_NARROW_FONT_SCALE: 0.8; // 狭い PC 幅で見出しを小さくするときの比率（全体で統一。例：font-size: rem(72 * $PC_NARROW_FONT_SCALE)）
+
+@mixin pc_narrow() {
+  @media only screen and (min-width: $screen-sm) and (max-width: ($PC_NARROW - 1)) {
+    @content;
   }
 }

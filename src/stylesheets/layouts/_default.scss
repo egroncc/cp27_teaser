@@ -901,64 +901,74 @@ p {
   font-style: normal;
 }
 
+@mixin fontInterSemiBold() {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@mixin fontInterBold() {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
 
 .cp-btn {
-  @include fontNotoBold;
-  // @include s_font_size(18);
-  @include s_font_size(18);
+  // ボタンは文字を包む部品なので、文字と同じく固定サイズ（画面幅で伸び縮みさせない）。AGENTS.md「4. 文字」
+  // 各セクションのサイズは、セクション側で上書きする
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  // background-color: #ffe100;
+  min-width: 340px;
+  max-width: 100%;
+  height: 75px;
+  padding: 0 55px;
+  border-radius: 100px;
   background-color: #000;
-  color: #FFF;
-  @include s_height(75);
-  @include s_border_radius(100);
-  @include s_letter_spacing(2);
-  @include s_minWidth(340);
-  @include s_paddingHW(0, 55);
+  color: #fff;
+  @include fontNotoBold;
+  font-size: rem(18);
+  letter-spacing: 0.1em;
 
   transition: transform 200ms 0s ease-out, opacity 200ms 0s ease-out;
   will-change: transform, opacity;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      // filter: brightness(1.3);
       transform: scale(1.015);
       opacity: 0.8;
     }
   }
 
-  &:after {
-    
+  // 別窓アイコン
+  &::after {
     content: '';
-    background-image: url('/cms/event/cpplus2026/img/icon/ico-blank-w.webp');
-    background-repeat: no-repeat;
-    @include s_width(17);
-    @include s_height(17);
-    background-size: contain;
     position: absolute;
-    @include s_right(22);
     top: 0;
     bottom: 0;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: auto;
-    margin-bottom: auto;
+    right: 22px;
+    width: 17px;
+    height: 17px;
+    margin: auto 0;
+    background-image: url('../img/icon/ico-blank-w.webp');
+    background-repeat: no-repeat;
+    background-size: contain;
   }
 
-
-
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    font-size: element_get_vmin(26);
-    height: element_get_vmin(110);
-    min-width: element_get_vmin(500);
-    letter-spacing: element_get_vmin(2);
+    min-width: 250px;
+    height: 55px;
+    padding: 0 40px;
+    font-size: rem_sp(26);
 
-    &:after {
-      width: element_get_vmin(28);
-      height: element_get_vmin(28);
-      right: element_get_vmin(35);
+    &::after {
+      right: 17px;
+      width: 14px;
+      height: 14px;
     }
   }
 }
@@ -1383,10 +1393,8 @@ $scale-factor: 1.7;
   a {
     will-change: transform, opacity;
     @include fontNotoMedium;
-    font-size: element_get_vmin(35);
-    font-size: clamp(10px, #{element_get_vmin(35)}, 28px);
-
-    letter-spacing: element_get_vmin(5);
+    font-size: rem_sp(34);
+    letter-spacing: 0.2em;
   }
 }
 
@@ -1399,7 +1407,7 @@ $scale-factor: 1.7;
     @include s_width(17);
     @include s_height(17);
     content: '';
-    background-image: url('/cms/event/cpplus2026/img/icon/ico-blank.webp');
+    background-image: url('../img/icon/ico-blank.webp');
     background-repeat: no-repeat;
     background-size: contain;
 
@@ -1423,7 +1431,7 @@ $scale-factor: 1.7;
     @include s_width(17);
     @include s_height(17);
     content: '';
-    background-image: url('/cms/event/cpplus2026/img/icon/ico-blank-w.webp');
+    background-image: url('../img/icon/ico-blank-w.webp');
     background-repeat: no-repeat;
     background-size: contain;
 
@@ -1432,6 +1440,41 @@ $scale-factor: 1.7;
       height: element_get_vw(25);
       right: element_get_vw(18);
       bottom: element_get_vw(18);
+    }
+  }
+}
+
+// 画面には表示せず、読み上げだけさせる
+.u-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// -----------------------------------------------------------
+//  バナーの枠線・別窓アイコン（AGENTS.md「8. バナー」）
+//  画像には枠線・アイコンを入れず、a タグにクラスを付けて CSS で表示する。
+//  - 枠線：.bnr-line（::before）
+//  - 別窓アイコン：.ico-blank--black / .ico-blank--white（::after、右下）
+//  どちらも要素に position（relative など）が必要。
+//  例：<a href="…" target="_blank" rel="noopener noreferrer" class="bnrs__pic bnr-line ico-blank--black">
+// -----------------------------------------------------------
+.bnr-line {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: solid 2px #000;
+    pointer-events: none;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      border-width: 1px;
     }
   }
 }
