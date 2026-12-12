@@ -1026,15 +1026,6 @@ p {
   }
 }
 
-.footer .cp-social-link--x {
-  @include s_width(26);
-
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: element_get_vmin(39);
-    
-  }
-}
-
 .cp-social-link--home {
   @include s_width(37);
   @include RESPONSIVE('SP', $MIN_WIDTH) {
@@ -1049,91 +1040,67 @@ p {
   }
 }
 
-.footer .cp-social-link--insta {
-  // .is-touch & {
-  //   display: none;
-  // }
-  @media (hover: none) and (pointer: coarse) {
-    display: none;
-  }
-
-  
-}
-.footer .cp-social-link--line {
-  // .is-pc & {
-  //   display: none;
-  // }  
-  @media (hover: hover) and (pointer: fine) {
-    display: none;
-  }
-}
-
 $scale-factor: 1.7;
 
+// 推奨環境モーダル（PSD には無い。昨年の 1920×1080 での見た目を基準に固定サイズにした）
+// 文字は rem で固定。本文 PC 16px 以上・SP 14px 以上、注釈 12px 以上
 .reco {
   z-index: 11;
   position: fixed;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: auto;
-  margin-bottom: auto;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   display: none;
-  // display: flex;
   align-items: center;
+  padding: 100px 0 40px; // 上は閉じるボタンの分
   overflow-y: auto;
   pointer-events: none;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
+    padding: 72px 0 24px;
+
+    // 横向きは高さが足りないので、閉じるボタンを右上に固定して中身をスクロールさせる
     @media (orientation: landscape) {
-      height: 100vh;
-      height: 100dvh;
+      padding: 16px 0;
+    }
+  }
+}
+
+.reco__close,
+.reco__close--2 {
+  pointer-events: auto;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #ffe100;
+  border-radius: 50%;
+
+  img {
+    width: 25px;
+    height: 25px;
+  }
+
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    width: 44px;
+    height: 44px;
+
+    img {
+      width: 16px;
+      height: 16px;
     }
   }
 }
 
 .reco__close {
-  pointer-events: auto;
-  position: absolute;
+  top: -80px;
   right: 0;
-  top: element_get_vmin_pc(-80*$scale-factor);
-  width: element_get_vmin_pc(60*$scale-factor);
-  height: element_get_vmin_pc(60*$scale-factor);
-  background-color: #ffe100;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    width: element_get_vmin_pc(25*$scale-factor);
-    height: element_get_vmin_pc(25*$scale-factor);
-  }
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    top: element_get_vmin(-75*1.2);
-    top: clamp(-62px, #{element_get_vmin(-75*1.2)}, 64px);
-    width: element_get_vmin(60*1.2);
-    width: clamp(10px, #{element_get_vmin(60*1.2)}, 52px);
-    height: element_get_vmin(60*1.2);
-    height: clamp(10px, #{element_get_vmin(60*1.2)}, 52px);
-
-    img {
-      width: element_get_vmin(25*1.2);
-      width: clamp(10px, #{element_get_vmin(25*1.2)}, 18px);
-      height: element_get_vmin(25*1.2);
-      height: clamp(10px, #{element_get_vmin(25*1.2)}, 18px);
-    }
+    top: -56px;
 
     @media (orientation: landscape) {
       display: none;
-      top: element_get_vmin(30);
-      right: element_get_vw(70);
     }
   }
 }
@@ -1142,32 +1109,11 @@ $scale-factor: 1.7;
   display: none;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    display: none;
-
     @media (orientation: landscape) {
-      width: element_get_vmin(60*1.2);
-      width: clamp(10px, #{element_get_vmin(60*1.2)}, 52px);
-      height: element_get_vmin(60*1.2);
-      height: clamp(10px, #{element_get_vmin(60*1.2)}, 52px);
-
-      img {
-        width: element_get_vmin(25*1.2);
-        width: clamp(10px, #{element_get_vmin(25*1.2)}, 18px);
-        height: element_get_vmin(25*1.2);
-        height: clamp(10px, #{element_get_vmin(25*1.2)}, 18px);
-      }
-
-      pointer-events: auto;
-      position: absolute;
-
-      background-color: #ffe100;
-      border-radius: 50%;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      top: element_get_vmin(30);
-      right: element_get_vw(70);
-
+      position: fixed; // 中身をスクロールしても右上に残す
+      top: 16px;
+      right: 16px;
     }
   }
 }
@@ -1175,157 +1121,117 @@ $scale-factor: 1.7;
 .reco__content {
   pointer-events: auto;
   position: relative;
-  width: element_get_vmin_pc(1200*$scale-factor);
-  height: element_get_vmin_pc(670*$scale-factor);
+  width: 1000px;
   max-width: 93%;
-
-  margin-left: auto;
-  margin-right: auto;
-
-  border-radius: element_get_vmin_pc(12*$scale-factor);
-  padding-left: element_get_vmin_pc(70*$scale-factor);
-  padding-right: element_get_vmin_pc(70*$scale-factor);
-  padding-top: element_get_vmin_pc(50*$scale-factor);
-  background-color: #FFF;
+  margin: auto; // 中身が画面より高いときに上が切れないように
+  padding: 50px 70px;
+  background-color: #fff;
+  border-radius: 12px;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
     width: 82%;
-    max-width: 82%;
-    height: auto;
-
-    border-radius: element_get_vmin(20);
-    border-radius: clamp(10px, #{element_get_vmin(20)}, 16px);
-    padding-left: element_get_vmin(50);
-    padding-left: clamp(10px, #{element_get_vmin(50)}, 40px);
-
-    padding-right: element_get_vmin(50);
-    padding-right: clamp(10px, #{element_get_vmin(50)}, 40px);
-    padding-top: element_get_vmin(45);
-    padding-top: clamp(10px, #{element_get_vmin(45)}, 45px);
-    padding-bottom: element_get_vmin(30);
-    padding-bottom: clamp(10px, #{element_get_vmin(30)}, 30px);
-    pointer-events: auto;
+    max-width: 480px;
+    padding: 24px 20px 20px;
 
     @media (orientation: landscape) {
-      top: element_get_vmin(35);
-
-      height: calc(100dvh - #{element_get_vmin(165)});
-      overflow-y: auto;
-
+      max-width: calc(100% - 152px); // 右上の閉じるボタンと重ならない幅
     }
-
   }
 }
 
 .reco__ttl {
   font-weight: 700;
-  font-size: element_get_vmin_pc(30*$scale-factor);
-  line-height: 1;
+  font-size: rem(30);
+  line-height: 1.4;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    font-size: element_get_vmin(26);
-    font-size: clamp(10px, #{element_get_vmin(26)}, 22px);
-    margin-bottom: element_get_vmin(38);
-    margin-bottom: clamp(10px, #{element_get_vmin(38)}, 30px);
-
+    font-size: rem(20);
   }
 }
 
 .reco__subttl {
-  font-weight: 700;
-  font-size: element_get_vmin_pc(22*$scale-factor);
-  margin-top: element_get_vmin_pc(45*$scale-factor);
-  padding-bottom: element_get_vmin_pc(15*$scale-factor);
+  margin-top: 36px;
+  padding-bottom: 12px;
   border-bottom: solid 1px #000;
-  line-height: 1;
+  font-weight: 700;
+  font-size: rem(22);
+  line-height: 1.4;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    font-size: element_get_vmin(22);
-    font-size: clamp(10px, #{element_get_vmin(22)}, 18px);
-
-    margin-top: element_get_vmin(20);
-    margin-top: clamp(10px, #{element_get_vmin(20)}, 17px);
-
-    padding-bottom: element_get_vmin(10);
-    padding-bottom: clamp(5px, #{element_get_vmin(10)}, 12px);
-
+    margin-top: 20px;
+    padding-bottom: 8px;
+    font-size: rem(16);
   }
 }
 
 .reco__list {
-  margin-top: element_get_vmin_pc(10*$scale-factor);
   display: flex;
+  margin-top: 8px;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    margin-top: element_get_vmin(15);
-    margin-top: clamp(7px, #{element_get_vmin(15)}, 16px);
     flex-direction: column;
+    margin-top: 10px;
   }
 }
 
 .reco__item {
-  width: 50%;
   display: flex;
+  width: 50%;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
     width: 100%;
-    margin-bottom: element_get_vmin(1);
-    margin-bottom: clamp(1px, #{element_get_vmin(1)}, 3px);
+
+    & + & {
+      margin-top: 4px;
+    }
   }
 }
 
 .reco__item-ttl {
+  flex-shrink: 0;
+  min-width: 128px;
   font-weight: 700;
-  font-size: element_get_vmin_pc(18*$scale-factor);
-  min-width: element_get_vmin_pc(128*$scale-factor);
-  line-height: 2.2;
+  font-size: rem(18);
+  line-height: 2;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    font-size: element_get_vmin(20);
-    font-size: clamp(10px, #{element_get_vmin(20)}, 16px);
-    min-width: element_get_vmin(168);
-    min-width: clamp(10px, #{element_get_vmin(168)}, 150px);
+    min-width: 90px;
+    font-size: rem(14);
+    line-height: 1.7;
   }
 }
 
 .reco__item-txt {
   @include fontNotoMedium;
-  font-size: element_get_vmin_pc(18*$scale-factor);
-  line-height: 2.2;
+  font-size: rem(18);
+  line-height: 2;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    font-size: element_get_vmin(20);
+    font-size: rem(14);
     line-height: 1.7;
-    font-size: clamp(10px, #{element_get_vmin(20)}, 16px);
   }
 }
 
 .reco__txt {
+  margin-top: 10px;
   @include fontNotoMedium;
-  font-size: element_get_vmin_pc(18*$scale-factor);
-  margin-top: element_get_vmin_pc(10*$scale-factor);
+  font-size: rem(18);
+  line-height: 1.7;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    line-height: 1.5;
-    font-size: element_get_vmin(20);
-    font-size: clamp(10px, #{element_get_vmin(20)}, 16px);
-    margin-top: element_get_vmin(15);
-    margin-top: clamp(10px, #{element_get_vmin(15)}, 16px);
+    font-size: rem(14);
   }
 }
 
 .reco__note {
+  margin-top: 20px;
   @include fontNotoMedium;
-  font-size: element_get_vmin_pc(18*$scale-factor);
-  margin-top: element_get_vmin_pc(30*$scale-factor);
+  font-size: rem(14);
+  line-height: 1.7;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    line-height: 1.5;
-    font-size: element_get_vmin(14);
-    font-size: clamp(10px, #{element_get_vmin(14)}, 13px);
-    margin-top: element_get_vmin(10);
-    margin-top: clamp(5px, #{element_get_vmin(10)}, 15px);
-
+    margin-top: 10px;
+    font-size: rem(12);
   }
 }
 
@@ -1470,21 +1376,26 @@ $scale-factor: 1.7;
     content: '';
     position: absolute;
     inset: 0;
-    border: solid 2px #000;
+    border: solid 1px #000; // PSD は PC・SP とも 1px
     pointer-events: none;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      border-width: 1px;
-    }
   }
 }
 
 
-button {
-  all: unset; /* すべてのデフォルトスタイルをリセット */
-  display: inline-block; /* 必要に応じて変更 */
+// ボタンの初期スタイルを消す。
+// all: unset や outline: none はフォーカス表示まで消すので使わない（NIJ ルール）。
+// 独自の囲み（.cpplus）の中だけに効かせる。:where() で詳細度を button と同じにして、各ボタンの指定を優先させる
+:where(.cpplus) button {
+  appearance: none;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
   border: none;
-  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
   cursor: pointer;
 }
 

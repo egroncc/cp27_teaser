@@ -173,30 +173,28 @@
   }
 }
 
+// ページトップ（PSD：PC 76px・右 49px・フッターの上 27px／SP 38px）
+// ボタンは固定サイズ。位置は要素と一緒に拡大縮小
 .pagetop {
   position: absolute;
-  bottom: 30px;
-  right: 30px;
+  @include s_right(49);
+  @include s_bottom(27);
   z-index: 5;
-
-  margin-left: auto;
-  width: 65px;
-  height: 65px;
-
-  background-color: #ffe100;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 76px;
+  height: 76px;
+  background-color: #ffe100;
+  border-radius: 50%;
   transition: filter 200ms 0s ease-out;
 
   img {
     display: block;
-    width: 33px * 0.9;
-    height: 18px * 0.9;
+    width: 35px;
+    height: auto;
     transition: transform 200ms 0s ease-out;
   }
-
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -208,133 +206,122 @@
     }
   }
 
-  .is-touch & {
-    @media (orientation: landscape) {
-      width: element_get_vmin(80);
-      height: element_get_vmin(80);
-      right: element_get_vmin(45);
-      bottom: element_get_vmin(30);
-
-      img {
-        width: element_get_vmin(33);
-        height: element_get_vmin(18);
-      }
-    }
-  }
-
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: element_get_vmin(80);
-    height: element_get_vmin(80);
-    right: element_get_vmin(45);
-    bottom: element_get_vmin(30);
+    right: element_get_vw(29);
+    bottom: element_get_vw(27);
+    width: 38px;
+    height: 38px;
 
     img {
-      width: element_get_vmin(33);
-      height: element_get_vmin(18);
+      width: 17.5px;
     }
-
-    .is-touch & {
-      @media (orientation: landscape) {
-        width: element_get_vmin(80);
-        height: element_get_vmin(80);
-        right: element_get_vmin(45);
-        bottom: element_get_vmin(30);
-
-        img {
-          width: element_get_vmin(33);
-          height: element_get_vmin(18);
-        }
-      }
-    }
-
   }
 }
 
+// フッター
+// PC：アイコン・推奨環境を左、コピーライトを右に1行で並べる
+// SP：アイコンと推奨環境を1行目、コピーライトを2行目（中央）
 .footer {
   width: 100%;
   background-color: #000;
-  height: element_get_vw_pc(140);
-  max-height: 140px;
-
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    height: element_get_vmin(200);
-    max-height: element_get_vmin(200);
-  }
 }
 
 .footer__content {
-  width: 95%;
-  height: 100%;
-  margin-left: auto;
-  margin-right: auto;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  @include s_height(142);
+  @include s_padding_left(130);
+  @include s_padding_right(51);
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: 80%;
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    align-content: center;
-    justify-content: space-between;
+    height: auto;
+    padding: element_get_vw(61) element_get_vw(80) element_get_vw(34) element_get_vw(83);
   }
 }
 
+// アイコンは文字と同じく固定サイズ（PC は PSD の px、SP は半分）。間隔は拡大縮小
+// LINE はタッチ端末だけ表示（PC では LINE のシェアが使えないため）
 .footer__sns {
-  @include s_margin_left(50);
+  justify-content: flex-start;
+
+  .cp-social-link {
+    width: 29px;
+
+    img {
+      display: block;
+    }
+  }
+
+  .cp-social-link--x {
+    width: 25px;
+  }
+
+  .cp-social-link--line {
+    @media (hover: hover) and (pointer: fine) {
+      display: none;
+    }
+  }
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    margin-left: element_get_vmin(0);
-    gap: element_get_vmin(30);
+    gap: element_get_vw(32);
 
+    .cp-social-link {
+      width: 23.5px;
+    }
+
+    .cp-social-link--x {
+      width: 20px;
+    }
   }
 }
 
 .footer__reco {
+  @include s_margin_left(51);
   @include fontNotoMedium;
-  color: #FFF;
-  @include s_letter_spacing(1);
-  @include s_font_size(14);
-  @include s_margin_left(35);
+  color: #fff;
+  font-size: rem(14);
+  line-height: 1.5;
+  letter-spacing: .05em;
   text-decoration: underline;
-  text-underline-offset: 6px;
+  text-underline-offset: 4px;
   transition: opacity 200ms 0s ease-out;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      opacity: 0.8;
+      opacity: .8;
     }
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-
+  // PSD は約 11px。注釈の下限（12px）に合わせる
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    margin-left: element_get_vmin(25);
-    font-size: element_get_vmin(22);
-    letter-spacing: element_get_vmin(1);
-    text-underline-offset: 5px;
+    margin-left: auto;
+    font-size: rem_sp(24);
   }
-
-
 }
 
 .footer__copy {
-  color: #FFF;
-  @include s_font_size(14);
   margin-left: auto;
-  @include s_letter_spacing(1);
+  @include fontNotoMedium;
+  color: #fff;
+  font-size: rem(12);
+  line-height: 1.5;
+  letter-spacing: .08em;
 
+  // 狭い幅では「/」の後でだけ改行する
+  span {
+    white-space: nowrap;
+  }
+
+  // PSD は約 10px。注釈の下限（12px）に合わせる。
+  // 12px だと左右の余白の中に収まらないので、余白を外して全幅で中央に置く
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    font-size: element_get_vmin(18);
-    margin-left: 0;
-    width: 100%;
+    flex: 0 0 calc(100% + #{element_get_vw(83 + 80)});
+    margin-top: element_get_vw(54);
+    margin-right: element_get_vw(-80);
+    margin-left: element_get_vw(-83);
+    font-size: rem_sp(24);
+    letter-spacing: 0;
     text-align: center;
-    letter-spacing: element_get_vmin(0.5);
-    margin-top: element_get_vmin(30);
   }
 }

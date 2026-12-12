@@ -228,181 +228,166 @@ META_PWA_MODE: false
     </section>
 
     <div class="sns-gallery">
+        {{!-- バナーは昨年（2026）の画像のまま。今年の画像が届いたら差し替える --}}
         <picture class="sns-gallery__image">
-            <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/sns-gallery-bnr-sp.webp">
-            <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/sns-gallery-bnr-pc.webp">
-            <img src="/{{ ASSETS_DIR.MAIN }}img/sns-gallery-bnr-pc.webp" loading="lazy" alt="SNS GALLERY 2026 『Color of my life』">
+            <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/sns-gallery-bnr-sp.webp" width="1065" height="1643">
+            <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/sns-gallery-bnr-pc.webp" width="2998" height="1396">
+            <img src="/{{ ASSETS_DIR.MAIN }}img/sns-gallery-bnr-pc.webp" width="2998" height="1396" loading="lazy" alt="SNS GALLERY 2026 『Color of my life』">
         </picture>
         <div class="sns-gallery__btns">
-            <a href="https://x.com/nikon_chan" target="_blank" class="cp-btn sns-gallery__btn sns-gallery__btn--x">Xでご応募の方はこちら</a>
-            <a href="https://www.instagram.com/nikonjp/" target="_blank" class="cp-btn sns-gallery__btn sns-gallery__btn--insta">Instagramでご応募の方はこちら</a>
+            <a href="https://x.com/nikon_chan" target="_blank" rel="noopener noreferrer" class="cp-btn sns-gallery__btn sns-gallery__btn--x">Xでご応募の方はこちら</a>
+            <a href="https://www.instagram.com/nikonjp/" target="_blank" rel="noopener noreferrer" class="cp-btn sns-gallery__btn sns-gallery__btn--insta">Instagramでご応募の方はこちら</a>
         </div>
     </div>
 
     <section class="creators" id="cp-stage">
-        <div class="creators__inner">
-            <div class="creators__deco">
-                <span class="grid grid--11 grid--yellow"></span>
-                <span class="grid grid--12 grid--yellow"></span>
-                <span class="grid grid--13 grid--yellow"></span>
-                <span class="grid grid--14 grid--yellow"></span>
-            </div>
-            <h2 class="creators__ttl">
-                <span class="creators__ttl-en">CREATORS</span>
-                <span class="creators__ttl-jp">クリエイター一覧</span>
-            </h2>
-            <div class="creators__list">
-                {{!-- <p class="creators__txt">AKIYA,秋山華子,阿部秀之,甘夏蜜柑,AYANCE,AYUMI,伊佐知美,石田卓士,市川渚,一柳通隆,井上卓郎,上田晃司,AUXOUT,小原穣,鎌田風花,Kimura Hinami,軍司拓実,Koichi,河野英喜,古性のち,小春ハルカ,コムロミホ,近藤篤,SAORI,佐久間鑑,櫻子,佐藤倫子,澤村洋兵,JEMMA,しふぉん,志村優,Shuto Suzuki,助川康史,Suyorukun,セミ,高橋遼,塚崎秀雄（東京カメラ部代表）,tomosaki,中根さや香,中野耕志,中村博之,成澤広幸,野瀬大樹,半田菜摘,広谷勇樹,Fujikawa Hinano,藤澤一,古屋呂敏,別所隆弘,星野佑佳,三好和義,Mokkun,もなみん,yuco,yukkey,Yuri,老人と文学社,wacamera</p> --}}
-                <p class="creators__txt">
-                    <span>AKIYA,</span>
-                    <span>秋山華子,</span>
-                    <span>阿部秀之,</span>
-                    <span>甘夏蜜柑,</span>
-                    <span>AYANCE,</span>
-                    <span>AYUMI,</span>
-                    <span>伊佐知美,</span>
-                    <span>石田卓士,</span>
-                    <span>市川渚,</span>
-                    <span>一柳通隆,</span>
-                    <span>井上卓郎,</span>
-                    <span>今井太郎,</span>
-                    <span>上田晃司,</span>
-                    <span>AUXOUT,</span>
-                    <span>小原穣,</span>
-                    <span>カノン,</span>
-                    <span>鎌田風花,</span>
-                    <span>Kimura Hinami,</span>
-                    <span>軍司拓実,</span>
-                    <span>河野英喜,</span>
-                    <span>Koichi,</span>
-                    <span>古性のち,</span>
-                    <span>小春ハルカ,</span>
-                    <span>コムロミホ,</span>
-                    <span>近藤篤,</span>
-                    <span>SAORI,</span>
-                    <span>酒井貴弘,</span>
-                    <span>佐久間鑑,</span>
-                    <span>櫻子,</span>
-                    <span>佐藤倫子,</span>
-                    <span>澤村洋兵,</span>
-                    <span>JEMMA,</span>
-                    <span>しふぉん,</span>
-                    <span>志村優,</span>
-                    <span>Shuto Suzuki,</span>
-                    <span>助川康史,</span>
-                    <span>Suyeol Jang,</span>
-                    <span>セミ,</span>
-                    <span>高橋海斗,</span>
-                    <span>高橋遼,</span>
-                    <span>武村拓海,</span>
-                    <span>津坂颯次朗,</span>
-                    <span>塚崎秀雄（東京カメラ部代表）,</span>
-                    <span>tomosaki,</span>
-                    <span>長崎美由輝,</span>
-                    <span>中根さや香,</span>
-                    <span>中野耕志,</span>
-                    <span>成澤広幸,</span>
-                    <span>Nitto,</span>
-                    <span>野瀬大樹,</span>
-                    <span>橋本侑次朗,</span>
-                    <span>半田菜摘,</span>
-                    <span>広谷勇樹,</span>
-                    <span>Fujikawa hinano,</span>
-                    <span>藤澤一,</span>
-                    <span>古屋呂敏,</span>
-                    <span>別所隆弘,</span>
-                    <span>星野佑佳,</span>
-                    <span>水谷草之介,</span>
-                    <span>三好和義,</span>
-                    <span>Mokkun,</span>
-                    <span>もなみん,</span>
-                    <span>yuco,</span>
-                    <span>yukkey,</span>
-                    <span>Yuri,</span>
-                    <span>横川博樹,</span>
-                    <span>Renon,</span>
-                    <span>老人と文学社,</span>
-                    <span>wacamera,</span>
-                    <span>涌井健策,</span>
-                    <span>渡邉シバ</span>
-                </p>
-
-                <p class="creators__caption">五十音順 敬称略<br>出演者は変更になる場合がございます。<br class="u-sp">あらかじめご了承ください。</p>
-            </div>
-
+        <h2 class="creators__ttl">
+            <span class="creators__ttl-en">CREATORS</span>
+            <span class="creators__ttl-jp">クリエイター一覧</span>
+        </h2>
+        <div class="creators__list">
+            {{!-- 出演者名は PSD のダミー（XX XX）。名前が届いたら差し替える。1人ずつ span で囲み、名前の途中では改行させない --}}
+            <p class="creators__txt">
+                <span>AOI,</span>
+                <span>阿部 秀之,</span>
+                <span>AYANCE,</span>
+                <span>AYUMI,</span>
+                <span>伊佐 知美,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+                <span>XX XX,</span>
+            </p>
+            <p class="creators__caption">五十音順　敬称略<br>出演者は変更になる場合がございます。<br class="u-sp">あらかじめご了承ください。</p>
         </div>
     </section>
 
     <section class="bnrs" id="cp-news">
-        <a href="https://nij.nikon.com/shop/" target="_blank" class="bnrs__direct ico-blank--black"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-direct.webp" loading="lazy" alt="公式オンラインショップ ニコンダイレクト"></a>
+        <a href="https://nij.nikon.com/shop/" target="_blank" rel="noopener noreferrer" class="bnrs__direct ico-blank--black"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-direct.webp" width="1920" height="720" loading="lazy" alt="公式オンラインショップ ニコンダイレクト"></a>
+        {{!-- 中身（画像・見出し・説明文）は昨年のティザーのまま。PSD は昨年の開催前の情報なので使わない。今年の内容が届いたら差し替える --}}
         <ul class="bnrs__list">
             <li class="bnrs__item">
                 <h3 class="bnrs__ttl">ニッコールクラブ<br>入会金無料キャンペーン実施中！</h3>
-                <a href="https://nij.nikon.com/activity/nikkor/" target="_blank" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-club-2026-b.webp" loading="lazy" alt="ニッコールクラブ入会金（1,000円）無料キャンペーン（2026年3月31日まで）"></a>
+                <a href="https://nij.nikon.com/activity/nikkor/" target="_blank" rel="noopener noreferrer" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-club-2026-b.webp" width="1280" height="720" loading="lazy" alt="ニッコールクラブ入会金（1,000円）無料キャンペーン（2026年3月31日まで）"></a>
                 <p class="bnrs__desc">ニコンのカメラおよびニッコールレンズをご愛用の方なら、<br class="u-pc">どなたでもご入会いただくことができます。</p>
             </li>
             <li class="bnrs__item">
                 <h3 class="bnrs__ttl">-Nikon Presents-<br>Vertical Movie Award 2026</h3>
-                <a href="https://site.vook.vc/nikon-vertical-movie-award/2026" target="_blank" class="bnrs__pic ico-blank--white bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-award-2026.webp" loading="lazy" alt="縦型動画アワードのイメージカット"></a>
-                <p class="bnrs__desc">5年目となる縦型動画アワードのテーマは<br class="u-sp">「PULSE ―心動く瞬間―」<br>3月1日 会場で受賞者を発表！</p>
+                <a href="https://site.vook.vc/nikon-vertical-movie-award/2026" target="_blank" rel="noopener noreferrer" class="bnrs__pic ico-blank--white bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-award-2026.webp" width="1274" height="718" loading="lazy" alt="縦型動画アワードのイメージカット"></a>
+                <p class="bnrs__desc">5年目となる縦型動画アワードのテーマは<br class="u-sp"><span>「PULSE ―心動く瞬間―」</span><br>3月1日 会場で受賞者を発表！</p>
             </li>
         </ul>
     </section>
 
 
     <section class="summary" id="cp-summary">
-        <div class="summary__inner">
-            <div class="summary__deco">
-                <span class="grid grid--15 grid--yellow"></span>
-                <span class="grid grid--16 grid--blue"></span>
-                <span class="grid grid--17 grid--orange"></span>
-                <span class="grid grid--18 grid--green"></span>
-                <span class="grid grid--19 grid--blue"></span>
+        <div class="summary__box">
+            <h2 class="summary__ttl"><img src="/{{ ASSETS_DIR.MAIN }}img/summary-ttl-2027.webp" width="1918" height="130" loading="lazy" alt="CP+ CAMERA &amp; IMAGING SHOW 2027"></h2>
+
+            <div class="summary__details">
+                <dl class="summary__item">
+                    <dt class="summary__item-ttl">会期</dt>
+                    <dd class="summary__item-content">
+                        <p class="summary__item-txt summary__item-txt--date"><time datetime="2027-02-25">2027年2月25日（木）</time>～<time datetime="2027-02-28">2月28日（日）</time></p>
+                        <p class="summary__item-time">10:00～18:00　最終日のみ17:00まで</p>
+                        <p class="summary__item-caption">※2月25日（木）のみ、12:00まではプレス・VIP招待者の入場時間帯となります。</p>
+                    </dd>
+                </dl>
+
+                <dl class="summary__item">
+                    <dt class="summary__item-ttl">会場</dt>
+                    <dd class="summary__item-content">
+                        <p class="summary__item-txt">パシフィコ横浜</p>
+                    </dd>
+                </dl>
+
+                <dl class="summary__item">
+                    <dt class="summary__item-ttl">主催</dt>
+                    <dd class="summary__item-content">
+                        <p class="summary__item-txt">一般社団法人 カメラ映像機器工業会（CIPA）</p>
+                    </dd>
+                </dl>
             </div>
 
-            <div class="summary__box">
-                <div class="summary__content">
-                    <h2 class="summary__ttl"><img src="/{{ ASSETS_DIR.MAIN }}img/summary-ttl.webp" alt="CP+ CAMERA &amp; PHOTO IMAGING SHOW 2026"></h2>
+            <a href="https://www.cpplus.jp/" target="_blank" rel="noopener noreferrer" class="cp-btn summary__btn">CP+2027公式サイト</a>
 
-                    <div class="summary__details">
-                        <dl class="summary__item">
-                            <dt class="summary__item-ttl">会期</dt>
-                            <dd class="summary__item-content">
-                                <p class="summary__item-txt"><time datetime="2026-02-26">2026年2月26日（木）</time>～<time datetime="2026-03-01">3月1日（日）</time></p>
-                                <p class="summary__item-time">開場時間10:00〜18:00 最終日のみ17:00まで</p>
-                                <p class="summary__item-caption">※2月26日（木）のみ、12:00まではプレス・VIP招待者・クイックパスの入場時間帯となります。</p>
-                            </dd>
-                        </dl>
-
-                        <dl class="summary__item">
-                            <dt class="summary__item-ttl">会場</dt>
-                            <dd class="summary__item-content">
-                                <p class="summary__item-txt is-weight">パシフィコ横浜</p>
-                            </dd>
-                        </dl>
-
-                        <dl class="summary__item">
-                            <dt class="summary__item-ttl">主催</dt>
-                            <dd class="summary__item-content">
-                                <p class="summary__item-txt is-weight">一般社団法人 カメラ映像機器工業会（CIPA）</p>
-                            </dd>
-                        </dl>
-                    </div>
-
-                    <a href="https://www.cpplus.jp/" target="_blank" class="cp-btn cp-btn--summary">CP+2026公式サイト</a>
-                </div>
-
-                <div class="booth">
-                    <h3 class="booth__ttl">ブース位置</h3>
-                    <a href="/{{ ASSETS_DIR.MAIN }}img/booth-sp.webp" target="_blank" class="booth__map">
-                        <picture>
-                            <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/booth-sp.webp">
-                            <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/booth-pc.webp">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/booth-pc.webp" loading="lazy" alt="ニコンブースの場所を示した会場マップ">
-                        </picture>
-                    </a>
-                </div>
-
+            <div class="booth">
+                <h3 class="booth__ttl">ブース位置</h3>
+                {{!-- PC は PSD の新しいマップ。SP 用のマップはまだ無いので仮画像（placehold.jp・表示サイズの等倍）。届いたら booth-2027-sp.webp（2倍の 1058×676）に差し替える --}}
+                {{!-- SP はタップで拡大できるように、PC 用のマップを別窓で開く --}}
+                <a href="/{{ ASSETS_DIR.MAIN }}img/booth-2027-pc.webp" target="_blank" rel="noopener noreferrer" class="booth__map">
+                    <picture>
+                        <source media="(max-width: 1080px)" srcset="https://placehold.jp/265x169.png" width="265" height="169">
+                        <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/booth-2027-pc.webp" width="2400" height="1132">
+                        <img src="/{{ ASSETS_DIR.MAIN }}img/booth-2027-pc.webp" width="2400" height="1132" loading="lazy" alt="ニコンブースの場所を示した会場マップ">
+                    </picture>
+                </a>
             </div>
         </div>
     </section>
