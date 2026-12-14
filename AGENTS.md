@@ -8,7 +8,7 @@
 - NIJ（ニコンイメージングジャパン）CP+2027 ニコンブースのティザーサイト。昨年（CP+2026）のコードがベース。
 - 公開先は NIJ サイトの CMS「UNITE」。納品した HTML は `forcms_block` の中身だけが CMS に登録される。
 - フレームワーク：AisleWire（gulp + handlebars + Dart Sass + webpack/babel）。Node 24.22.3（`.node-version`、fnm で自動切替）、yarn 4（corepack）。
-- 主なコマンド：`yarn dev`（開発ビルド＋サーバー）／`yarn stg`／`yarn prod`（本番ビルド）／`yarn clear`（出力の削除）
+- 主なコマンド：`yarn start`（開発ビルドを1回走らせてから監視＋サーバー。直前の stg / prod の出力が残らないように、2026年12月に追加）／`yarn dev`（開発ビルドのみ）／`yarn stg`／`yarn prod`（本番ビルド）／`yarn clear`（出力の削除）
 - 主な場所：`src/config.jsonc`（URL・アセットパス・CACHE_VERSION）、`src/templates/`（hbs）、`src/stylesheets/`、`src/javascripts/`、`src/common/`（共通 SCSS・lib.js）
 - ルールの根拠資料：`../document/`（納品ルール pptx、UNITE ガイドライン pptx、スペコン用チェックリスト html、オリエン資料 docx、CSP 設定管理台帳 xlsx）
 

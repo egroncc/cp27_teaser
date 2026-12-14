@@ -625,10 +625,12 @@ if(webConfig.LOCAL_SERVER.GIT) {
 }
 
 // default task
+// 監視は変更したファイルしか書き直さないので、直前に stg / prod でビルドしていると、その中身のまま表示されてしまう。
+// 起動時に、今の環境（yarn start は --env なし ＝ 開発）で1回ビルドしてから監視を始める
 if (webConfig.LOCAL_SERVER.API) {
-  taskDefault = parallel(watchTask, apiServerInit, apiDirectory, watchAPI)
+  taskDefault = series(buildTask, parallel(watchTask, apiServerInit, apiDirectory, watchAPI))
 } else {
-  taskDefault = watchTask
+  taskDefault = series(buildTask, watchTask)
 }
 
 export {
