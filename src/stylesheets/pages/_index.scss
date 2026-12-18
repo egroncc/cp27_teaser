@@ -574,7 +574,8 @@
   //      背景は PSD の光の模様を1枚にまとめた画像（ぼかしなので1倍）。パララックス（お客さんの要望）として、
   //      画面1枚分の背景（.walk__bg）を position: sticky で貼り付け、セクションの下端まで来たら一緒に流す。
   //      画面1枚分の背景はまだ無いので、今は縦長の画像の上の部分を画面いっぱいに見せている（試作）。
-  //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。1列（写真はボタンの下）。背景は単色。
+  //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。1列（写真はボタンの下）。
+  //      背景は PSD では単色だが、PC と同じ光の模様の画像を同じ sticky で敷いている（2026年12月18日、ユーザー）。
   // -----------------------------------------------------------
   .walk {
     position: relative;
@@ -603,10 +604,6 @@
       display: block;
       height: 100vh;
       background: url('../img/walk-bg-pc.webp') center top / cover no-repeat;
-    }
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
     }
   }
 
