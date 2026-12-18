@@ -21,6 +21,7 @@ class Index {
   }
 
   index() {
+    this.setKvLoop();
     this.setAnchor();
     setTimeout(()=>{
       
@@ -29,6 +30,18 @@ class Index {
 
     // new Modal();
 
+  }
+
+  // KV の写真の列：写真のまとまり（.kv__set）を複製して2つ並べ、CSS のアニメーションで無限にスクロールさせる
+  setKvLoop() {
+    document.querySelectorAll('.kv__col').forEach((col) => {
+      const track = col.querySelector('.kv__track');
+      const set = track.querySelector('.kv__set');
+      const clone = set.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+      col.classList.add('is-loop');
+    });
   }
 
   setMVLoop(items_, startDelay_ = 0, reverse_ = false) {

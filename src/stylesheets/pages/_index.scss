@@ -1,22 +1,138 @@
 @use "sass:math";
 @use "../../common/stylesheets/_config" as *;
-@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin・$scale-factor を参照
+@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin を参照
 
 .page-index {
 
-  // KV：1枚画像を横幅いっぱいに表示（PC は PSD 1600×898 の2倍、SP は 750 幅の画像）
-  .kv {
-    width: 100%;
-    background-color: #f2f2f2;
+  // -----------------------------------------------------------
+  //  KV：AI のパーツ（背景・写真9枚・文字5つ）を、アートボード 1920×1080 の位置どおりに重ねる。
+  //  全体を横幅いっぱいの 16:9 の枠にして、位置・大きさはその枠に対する % で指定する
+  //  （1枚画像だったときと同じく、画面幅に合わせて全体が拡大縮小する）。
+  //  SP はデザインがまだ無いので、PC の構成をそのまま縮小している。
+  // -----------------------------------------------------------
+
+  $KV_W: 1920;
+  $KV_H: 1080;
+
+  // KV のパーツを、アートボード上の位置（x, y）と幅（w）で置く。高さは画像の比率に任せる
+  @mixin kv_place($x, $y, $w) {
+    position: absolute;
+    top: math.percentage(math.div($y, $KV_H));
+    left: math.percentage(math.div($x, $KV_W));
+    width: math.percentage(math.div($w, $KV_W));
   }
 
-  .kv__pic {
-    display: block;
+  .kv {
+    width: 100%;
+    background-color: #fff;
+  }
 
+  .kv__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: #{$KV_W} / #{$KV_H};
+    overflow: hidden;
+
+    // 幅は各パーツで指定する（ここで width を指定すると、詳細度で各パーツの幅に勝ってしまう）
     img {
       display: block;
-      width: 100%;
       height: auto;
+    }
+  }
+
+  .kv__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+
+  // 写真：3列（幅 400・列の間 10）。写真は元の写真の全体を幅 400 で縦に並べ、間は 10（1920 基準）。
+  // 列ごとに上下へ互い違いに自動スクロールする（左・右は上へ、中は下へ）。
+  // JS で .kv__set を複製して .kv__track に2つ並べ、track を 0 → -50%（下へは -50% → 0）動かしてつなげる。
+  // 最初の位置（margin-top）は、AI の KV の見た目に合わせている。
+  $KV_PHOTO_GAP: 10;
+  $KV_SPEED: 40; // 1秒に動く量（1920 基準の px）。3列とも同じ速さ
+
+  // 列：x 位置、最初の位置（AI での1枚目の上端）、向き、写真の高さ（幅 400 のとき）
+  $KV_COLS: (
+    1: (x: 700,  start: -251, dir: up,   heights: (600, 266.67, 600, 225, 266.67, 266.67, 600, 266.67, 266.67)),
+    2: (x: 1110, start: 0,    dir: down, heights: (266.67, 266.67, 600, 266.67, 600, 266.67, 266.67, 600, 266.67)),
+    3: (x: 1520, start: -120, dir: up,   heights: (600, 266.67, 266.67, 600, 266.67, 600, 266.67, 266.67)),
+  );
+
+  .kv__col {
+    // 写真のエリアは y 0〜880（その下はキャッチコピーの帯）
+    position: absolute;
+    top: 0;
+    width: math.percentage(math.div(400, $KV_W));
+    height: math.percentage(math.div(880, $KV_H));
+    overflow: hidden;
+
+    @each $no, $col in $KV_COLS {
+      $set: 0;
+      @each $h in map-get($col, heights) {
+        $set: $set + $h + $KV_PHOTO_GAP;
+      }
+
+      &--#{$no} {
+        left: math.percentage(math.div(map-get($col, x), $KV_W));
+
+        .kv__track {
+          // margin の % は幅（400）が基準
+          margin-top: math.percentage(math.div(map-get($col, start), 400));
+        }
+
+        &.is-loop .kv__track {
+          animation: kv-scroll-#{map-get($col, dir)} #{math.div(math.round(math.div($set, $KV_SPEED) * 10), 10)}s linear infinite;
+        }
+      }
+    }
+  }
+
+  // flow-root：最後の写真の margin-bottom が親の外へ相殺されないようにする
+  // （相殺されると track の高さが2つ分より 10 短くなり、-50% で一周したときに位置が跳ねる）
+  .kv__track,
+  .kv__set {
+    display: flow-root;
+  }
+
+  .kv__set img {
+    width: 100%;
+    margin-bottom: math.percentage(math.div($KV_PHOTO_GAP, 400));
+  }
+
+  @keyframes kv-scroll-up {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  @keyframes kv-scroll-down {
+    from { transform: translateY(-50%); }
+    to   { transform: translateY(0); }
+  }
+
+  // 動きを減らす設定の端末では止める
+  @media (prefers-reduced-motion: reduce) {
+    .kv__col.is-loop .kv__track {
+      animation: none;
+    }
+  }
+
+  .kv__ttl {
+    margin: 0;
+  }
+
+  .kv__logo  { @include kv_place(120, 169.4, 452.4); }
+  .kv__cp    { @include kv_place(120, 604.5, 452.4); }
+  .kv__date  { @include kv_place(121.2, 728.4, 448.1); margin: 0; }
+  .kv__catch { @include kv_place(63.9, 939.1, 1177.7); margin: 0; }
+  .kv__badge { @include kv_place(1299.7, 933, 620.1); margin: 0; }
+
+  .kv__date,
+  .kv__catch,
+  .kv__badge {
+    img {
+      width: 100%;
     }
   }
 
@@ -38,8 +154,8 @@
     @include s_padding_bottom(122);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(149);
-      padding-bottom: element_get_vw(199);
+      padding-top: sp_space(149);
+      padding-bottom: sp_space(199);
     }
   }
 
@@ -60,7 +176,7 @@
     @include s_padding_top(126);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(128);
+      padding-top: sp_space(128);
     }
   }
 
@@ -75,7 +191,7 @@
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex-direction: column;
       width: element_get_vw(652);
-      padding-bottom: element_get_vw(133);
+      padding-bottom: sp_space(133);
     }
     @include pc_narrow {
       flex-direction: column;
@@ -111,7 +227,7 @@
     -webkit-text-stroke: 2px #000;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(8);
+      margin-top: sp_space(8);
       font-size: rem_sp(100);
       -webkit-text-stroke-width: 1px;
     }
@@ -127,7 +243,7 @@
       margin-top: 40px;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(40);
+      margin-top: sp_space(40);
     }
   }
 
@@ -165,7 +281,7 @@
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex-wrap: wrap;
       white-space: normal;
-      margin-top: element_get_vw(30);
+      margin-top: sp_space(30);
       font-size: rem_sp(36);
     }
   }
@@ -217,7 +333,7 @@
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex-wrap: wrap;
       white-space: normal;
-      margin-top: element_get_vw(14);
+      margin-top: sp_space(14);
       font-size: rem_sp(48);
 
       p {
@@ -235,7 +351,7 @@
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(22);
+      margin-top: sp_space(22);
       padding-left: 1em;
       text-indent: -1em;
       font-size: rem_sp(24);
@@ -251,7 +367,7 @@
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(34);
+      margin-top: sp_space(34);
       font-size: rem_sp(36);
     }
   }
@@ -273,8 +389,8 @@
     @include s_padding_bottom(116);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(96);
-      padding-bottom: element_get_vw(86);
+      padding-top: sp_space(96);
+      padding-bottom: sp_space(86);
     }
   }
 
@@ -290,7 +406,7 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(534);
-      padding-bottom: element_get_vw(28);
+      padding-bottom: sp_space(28);
       border-bottom-width: 2px;
     }
   }
@@ -305,7 +421,7 @@
     color: #767676;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-left: element_get_vw(-27);
+      margin-left: sp_space(-27);
       font-size: rem_sp(26);
     }
   }
@@ -318,7 +434,7 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(530);
-      margin-top: element_get_vw(20);
+      margin-top: sp_space(20);
       margin-left: auto;
       margin-right: auto;
     }
@@ -334,7 +450,7 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(394);
-      margin-top: element_get_vw(30);
+      margin-top: sp_space(30);
     }
   }
 
@@ -349,7 +465,7 @@
       letter-spacing: 0.1em;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(36);
+      margin-top: sp_space(36);
 
       p {
         font-size: rem_sp(28);
@@ -385,7 +501,7 @@
       background-color: #fff;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-bottom: element_get_vw(150);
+      padding-bottom: sp_space(150);
 
       &::before {
         width: element_get_vw(713);
@@ -418,7 +534,7 @@
       cursor: grabbing;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      gap: element_get_vw(17);
+      gap: sp_space(17);
     }
   }
 
@@ -466,8 +582,8 @@
     @include s_padding_bottom(78);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(85);
-      padding-bottom: element_get_vw(156);
+      padding-top: sp_space(85);
+      padding-bottom: sp_space(156);
       background: #f2f4f5;
     }
   }
@@ -496,7 +612,7 @@
     text-align: center;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(13);
+      margin-top: sp_space(13);
       font-size: rem_sp(30);
     }
   }
@@ -505,7 +621,7 @@
     @include s_margin_top(80);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(80);
+      margin-top: sp_space(80);
     }
   }
 
@@ -535,10 +651,10 @@
       flex-direction: column;
       align-items: stretch; // 中身をカードの幅に広げる（320px では固定幅のボタンがカードの幅まで縮む）
       width: element_get_vw(713);
-      padding: element_get_vw(67) element_get_vw(62) element_get_vw(82);
+      padding: sp_space(67) sp_space(62) sp_space(82);
 
       & + .walk__item {
-        margin-top: element_get_vw(36);
+        margin-top: sp_space(36);
       }
     }
   }
@@ -585,7 +701,7 @@
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(42);
+      margin-top: sp_space(42);
       font-size: rem_sp(28);
       line-height: math.div(58, 28);
     }
@@ -596,7 +712,7 @@
     @include s_margin_top(40);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(32);
+      margin-top: sp_space(32);
     }
   }
 
@@ -613,8 +729,8 @@
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: 100%;
-      margin-top: element_get_vw(79);
-      gap: element_get_vw(29);
+      margin-top: sp_space(79);
+      gap: sp_space(29);
     }
   }
 
@@ -622,7 +738,7 @@
     @include s_margin_top(40);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(79);
+      margin-top: sp_space(79);
     }
   }
 
@@ -639,7 +755,7 @@
     @include s_margin_top(32);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(42);
+      margin-top: sp_space(42);
     }
   }
 
@@ -702,10 +818,10 @@
       @include s_margin_top(10);
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(24);
+      margin-top: sp_space(24);
 
       li + li {
-        margin-top: element_get_vw(26);
+        margin-top: sp_space(26);
       }
     }
   }
@@ -734,7 +850,7 @@
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(11);
+      margin-top: sp_space(11);
       font-size: rem_sp(28);
       line-height: math.div(38.8, 28);
     }
@@ -747,8 +863,8 @@
     border-top: solid 3px #000;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(56);
-      padding-top: element_get_vw(58);
+      margin-top: sp_space(56);
+      padding-top: sp_space(58);
       border-top-width: 2px;
     }
   }
@@ -784,7 +900,7 @@
       white-space: nowrap;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(15);
+      margin-top: sp_space(15);
       font-size: rem_sp(28);
       line-height: 1.5;
     }
@@ -801,24 +917,13 @@
     font-size: rem(22);
     letter-spacing: 0.05em;
 
-    &::after {
-      right: 20px;
-      width: 20px;
-      height: 20px;
-    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: 267px;
       min-width: 0;
       height: 60px;
-      margin: element_get_vw(96) auto 0;
+      margin: sp_space(96) auto 0;
       padding: 0 40px;
       font-size: rem_sp(32);
-
-      &::after {
-        right: 15px;
-        width: 14px;
-        height: 14px;
-      }
     }
   }
 
@@ -834,8 +939,8 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex-direction: column;
-      margin-top: element_get_vw(87);
-      padding-top: element_get_vw(61);
+      margin-top: sp_space(87);
+      padding-top: sp_space(61);
       border-top-width: 2px;
     }
   }
@@ -873,7 +978,7 @@
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(40);
+      margin-top: sp_space(40);
       font-size: rem_sp(28);
       line-height: math.div(58, 28);
     }
@@ -889,35 +994,26 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       margin-right: 0;
-      padding-top: element_get_vw(44);
+      padding-top: sp_space(44);
     }
   }
 
   .nico__btn {
-    width: 404px;
+    width: 440px; // PSD は 404px。別窓アイコンを右から 30px にしたので、文字と重ならないように広げた（2026年12月）
     height: 83px;
-    padding: 0 67px 0 20px; // 右はアイコンの分（文字とアイコンの間を空ける）
+    padding: 0 70px; // アイコンの分（30 + 20 + 文字との間 20）
     font-size: rem(18);
     letter-spacing: 0.1em;
+    word-break: keep-all; // 狭い幅では「NICO STOP／YouTubeチャンネル」の空白で改行（単語の途中で切らない）
 
-    &::after {
-      right: 37px;
-      width: 20px;
-      height: 20px;
-    }
+    // SP は SNS GALLERY の応募ボタンと同じサイズ（PSD は全幅だが大きすぎるため。2026年12月、ユーザー）
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 100%;
+      width: 356px;
       min-width: 0;
-      height: 60px;
-      padding: 0 40px 0 10px;
+      height: 58px;
+      padding: 0 46px; // アイコンの分（20 + 14 + 文字との間 12）
       font-size: rem_sp(26.5);
-      letter-spacing: 0.08em;
-
-      &::after {
-        right: 20px;
-        width: 14px;
-        height: 14px;
-      }
+      letter-spacing: 0.02em; // 375px ではカードの幅で止まるので、文字間を詰めて1行に収める（収まらない幅では「NICO STOP／YouTubeチャンネル」で2行）
     }
   }
 
@@ -939,8 +1035,8 @@
       @include s_width(25);
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(64);
-      gap: element_get_vw(39);
+      margin-top: sp_space(64);
+      gap: sp_space(39);
 
       .cp-social-link {
         width: element_get_vw(42);
@@ -966,8 +1062,8 @@
     @include s_padding_bottom(99);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(203);
-      padding-bottom: element_get_vw(155);
+      padding-top: sp_space(203);
+      padding-bottom: sp_space(155);
     }
   }
 
@@ -1007,7 +1103,7 @@
       align-items: center;
       gap: 14px;
       width: element_get_vw(712);
-      margin-top: element_get_vw(46);
+      margin-top: sp_space(46);
     }
   }
 
@@ -1037,11 +1133,6 @@
       background-position: center;
       background-size: contain;
     }
-    &::after {
-      right: 20px;
-      width: 20px;
-      height: 20px;
-    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex: none;
       width: 356px;
@@ -1053,11 +1144,6 @@
         left: 33px;
         width: 28px;
         height: 28px;
-      }
-      &::after {
-        right: 15px;
-        width: 14px;
-        height: 14px;
       }
     }
   }
@@ -1084,8 +1170,8 @@
     @include s_padding_bottom(97);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(143);
-      padding-bottom: element_get_vw(148);
+      padding-top: sp_space(143);
+      padding-bottom: sp_space(148);
     }
   }
 
@@ -1113,7 +1199,7 @@
     text-align: center;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(18);
+      margin-top: sp_space(18);
       font-size: rem_sp(30);
     }
   }
@@ -1131,8 +1217,8 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(714);
-      margin-top: element_get_vw(81);
-      padding: element_get_vw(64) element_get_vw(58) element_get_vw(95) element_get_vw(62);
+      margin-top: sp_space(81);
+      padding: sp_space(64) sp_space(58) sp_space(95) sp_space(62);
     }
   }
 
@@ -1140,6 +1226,7 @@
   .creators__txt {
     display: flex;
     flex-wrap: wrap;
+    column-gap: 0.4em; // 名前と名前の間（「,」の後ろ）のスペース。行の端には付かない
     @include fontNotoBold;
     font-size: rem(24);
     line-height: 2;
@@ -1163,7 +1250,7 @@
     text-align: right;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(52);
+      margin-top: sp_space(52);
       font-size: rem_sp(24);
       line-height: 1.4;
     }
@@ -1185,8 +1272,8 @@
     @include s_padding_bottom(99);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(151);
-      padding-bottom: element_get_vw(129);
+      padding-top: sp_space(151);
+      padding-bottom: sp_space(129);
     }
   }
 
@@ -1248,7 +1335,7 @@
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       display: block;
       width: element_get_vw(671);
-      margin-top: element_get_vw(81);
+      margin-top: sp_space(81);
     }
   }
 
@@ -1261,17 +1348,18 @@
       display: block;
 
       & + .bnrs__item {
-        margin-top: element_get_vw(58);
+        margin-top: sp_space(58);
       }
     }
   }
 
-  // 見出しは1行・2行のどちらでも、上下中央でバナーの上にそろえる
+  // 見出しの行の高さは、行数の多いほうの見出しに合わせる（subgrid）。少ないほうは、その中で上下中央
+  // （1行の見出しが、隣の2行の見出しのちょうど真ん中に来る。PSD・昨年と同じ配置）
+  // 昨年の min-height（120）は外した。枠に余りが出て、バナーとの間が広く見えたため（2026年12月、ユーザー）
   .bnrs__ttl {
     display: flex;
     align-items: center;
     justify-content: center;
-    @include s_minheight(120);
     @include fontNotoBold;
     font-size: rem(28);
     line-height: 1.43;
@@ -1286,7 +1374,7 @@
   }
 
   .bnrs__pic {
-    @include s_margin_top(10);
+    @include s_margin_top(20);
     aspect-ratio: 16 / 9;
 
     img {
@@ -1295,7 +1383,7 @@
     }
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(55);
+      margin-top: sp_space(55);
     }
   }
 
@@ -1318,7 +1406,7 @@
       }
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(30);
+      margin-top: sp_space(30);
       font-size: rem_sp(28);
       line-height: 1.98;
     }
@@ -1338,8 +1426,8 @@
     @include s_padding_bottom(179);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(150);
-      padding-bottom: element_get_vw(154);
+      padding-top: sp_space(150);
+      padding-bottom: sp_space(154);
     }
   }
 
@@ -1355,7 +1443,7 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(713);
-      padding: element_get_vw(101) element_get_vw(61) element_get_vw(103);
+      padding: sp_space(101) sp_space(61) sp_space(103);
     }
   }
 
@@ -1378,7 +1466,7 @@
     @include s_margin_top(80);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(93);
+      margin-top: sp_space(93);
     }
   }
 
@@ -1400,11 +1488,11 @@
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex-direction: column;
-      padding-top: element_get_vw(49);
-      padding-bottom: element_get_vw(40);
+      padding-top: sp_space(49);
+      padding-bottom: sp_space(40);
 
       &:first-child {
-        padding-bottom: element_get_vw(27);
+        padding-bottom: sp_space(27);
       }
     }
   }
@@ -1438,7 +1526,7 @@
     margin-top: 4px; // 1行目（行の高さ 38px）の中心を、ラベル（47px）の中心にそろえる
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(16);
+      margin-top: sp_space(16);
     }
   }
 
@@ -1488,7 +1576,7 @@
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(14);
+      margin-top: sp_space(14);
       font-size: rem_sp(24);
       line-height: 1.86;
     }
@@ -1502,30 +1590,17 @@
     @include s_margin_top(76);
     margin-left: auto;
     margin-right: auto;
-    padding: 0 20px;
+    padding: 0 50px;
     font-size: rem(18);
     letter-spacing: 0.1em;
 
-    &::after {
-      position: static;
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      margin: 0 0 0 15px;
-    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: 297px;
       min-width: 0;
       height: 56px;
-      margin-top: element_get_vw(56);
-      padding: 0 15px;
+      margin-top: sp_space(56);
+      padding: 0 36px;
       font-size: rem_sp(28);
-
-      &::after {
-        width: 15px;
-        height: 15px;
-        margin-left: 12px;
-      }
     }
   }
 
@@ -1539,8 +1614,8 @@
     background-color: #e2e5e9;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin: element_get_vw(107) 0 0;
-      padding: element_get_vw(49) 0 element_get_vw(59);
+      margin: sp_space(107) 0 0;
+      padding: sp_space(49) 0 sp_space(59);
     }
   }
 
@@ -1572,342 +1647,11 @@
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(529);
-      margin-top: element_get_vw(30);
+      margin-top: sp_space(30);
       pointer-events: auto;
     }
   }
 
-
-  .grid--1 {
-    //pickup
-    @include s_width(400);
-    @include s_height(108);
-    @include s_top(-40);
-    @include s_right(-240);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      border-width: element_get_vmin(8);
-      width: element_get_vmin(250);
-      height: element_get_vmin(100);
-      top: element_get_vmin(-50);
-      right: element_get_vmin(-40);
-    }
-  }
-
-  .grid--1b {
-    //pickup
-    display: none;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: inline;
-      border-width: element_get_vmin(8);
-      width: element_get_vmin(220);
-      height: element_get_vmin(115);
-      top: element_get_vmin(830);
-      right: element_get_vmin(-50);
-    }
-  }
-
-  .grid--2 {
-    //pickup
-    @include s_width(150);
-    @include s_height(150);
-    @include s_top(-35);
-    @include s_left(-45);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      border-width: element_get_vmin(8);
-      width: element_get_vmin(90);
-      height: element_get_vmin(90);
-      top: element_get_vmin(-45);
-      left: element_get_vmin(-22);
-    }
-  }
-
-
-  .grid--3 {
-    //pickup
-    @include s_width(160);
-    @include s_height(90);
-    @include s_top(-60);
-    @include s_right(65);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
-    }
-  }
-
-  .grid--4 {
-    //slider
-    @include s_width(210);
-    @include s_height(108);
-    @include s_bottom(445);
-    @include s_left(-100);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
-    }
-  }
-
-  .grid--5 {
-    
-    //slider
-    @include s_width(210);
-    @include s_height(205);
-    @include s_bottom(320);
-    @include s_right(-30);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(100);
-      height: element_get_vmin(100);
-      bottom: element_get_vmin(325);
-      right: element_get_vmin(10);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--6 {
-    //slider
-    @include s_width(150);
-    @include s_height(150);
-    @include s_bottom(-180);
-    @include s_left(35);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(110);
-      height: element_get_vmin(110);
-      bottom: element_get_vmin(-170);
-      left: element_get_vmin(-50);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--7 {
-    //walk
-    @include s_width(150);
-    @include s_height(150);
-    @include s_top(100);
-    @include s_left(130);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(140);
-      height: element_get_vmin(75);
-      top: element_get_vmin(35);
-      left: auto;
-      right: element_get_vmin(-40);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--8 {
-    //walk
-    @include s_width(160);
-    @include s_height(90);
-    @include s_top(55);
-    @include s_right(45);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(140);
-      height: element_get_vmin(110);
-      top: element_get_vmin(280);
-      left: element_get_vmin(-40);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--9 {
-    //walk
-    @include s_width(210);
-    @include s_height(108);
-    @include s_top(600);
-    @include s_left(-15);
-    @include s_border_width(8);
-    z-index: 0;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
-    }
-  }
-
-  .grid--10 {
-    //walk
-    @include s_width(210);
-    @include s_height(205);
-    @include s_top(655);
-    @include s_right(-35);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
-    }
-  }
-
-  .grid--11 {
-    //creators
-    @include s_width(150);
-    @include s_height(150);
-    @include s_top(50);
-    @include s_left(130);
-    @include s_border_width(8);
-    z-index: 0;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(140);
-      height: element_get_vmin(75);
-      top: element_get_vmin(-80);
-      left: auto;
-      right: element_get_vmin(-30);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--12 {
-    //creators
-    @include s_width(160);
-    @include s_height(90);
-    @include s_top(-45);
-    @include s_right(50);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(110);
-      height: element_get_vmin(110);
-      top: element_get_vmin(135);
-      left: element_get_vmin(15);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--13 {
-    //creators
-    @include s_width(210);
-    @include s_height(108);
-    @include s_bottom(60);
-    @include s_left(-30);
-    @include s_border_width(8);
-    z-index: 0;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(205);
-      height: element_get_vmin(115);
-      top: auto;
-      bottom: element_get_vmin(-45);
-      left: auto;
-      right: element_get_vmin(-15);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--14 {
-    //creators
-    @include s_width(210);
-    @include s_height(205);
-    @include s_bottom(-45);
-    @include s_right(-30);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: none;
-    }
-  }
-
-  .grid--15 {
-    //summary
-    @include s_width(160);
-    @include s_height(90);
-    @include s_top(-45);
-    @include s_right(80);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(140);
-      height: element_get_vmin(75);
-      top: element_get_vmin(-35);
-      left: auto;
-      right: element_get_vmin(35);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--16 {
-    //summary
-    @include s_width(100);
-    @include s_height(100);
-    @include s_top(115);
-    @include s_left(-35);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(100);
-      height: element_get_vmin(100);
-      top: element_get_vmin(-45);
-      left: element_get_vmin(20);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--17 {
-    //summary
-    @include s_width(150);
-    @include s_height(150);
-    @include s_top(620);
-    @include s_right(-25);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(120);
-      height: element_get_vmin(120);
-      top: auto;
-      bottom: element_get_vmin(575);
-      right: element_get_vmin(-17);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--18 {
-    //summary
-    @include s_width(150);
-    @include s_height(150);
-    @include s_top(790);
-    @include s_left(30);
-    @include s_border_width(8);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(110);
-      height: element_get_vmin(110);
-      top: auto;
-      bottom: element_get_vmin(-40);
-      left: element_get_vmin(-17);
-      border-width: element_get_vmin(8);
-    }
-  }
-
-  .grid--19 {
-    //summary
-    @include s_width(100);
-    @include s_height(100);
-    @include s_bottom(-45);
-    @include s_right(120);
-    @include s_border_width(8);
-
-    z-index: 3;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vmin(100);
-      height: element_get_vmin(100);
-      bottom: element_get_vmin(-25);
-      right: element_get_vmin(60);
-      border-width: element_get_vmin(8);
-    }
-  }
 
 
 

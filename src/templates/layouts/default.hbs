@@ -49,12 +49,9 @@
 {{#if IS_SIDE}}
 <div class="side__wrapper">
   <div class="side__list">
-    <button class="side__open"></button>
-    <button class="side__close"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-close.webp" alt="閉じる"></button>
-      {{!-- <a href="https://shop.nikon-image.com/campaign/springsale2024/index.html?cid=JDCNS202651" target="_blank" class="side__item side__item--1"><img src="/{{ ASSETS_DIR.MAIN }}img/float-bnr-sale.webp" alt="ニコンダイレクト限定 SPRING SALE"></a> --}}
-      {{!-- <a href="https://twitter.com/nikon_chan" target="_blank" class="side__item"><img src="/{{ ASSETS_DIR.MAIN }}img/float-bnr-x.webp" alt="X キャンペーン開催中！"></a> --}}
-      {{!-- <a href="https://www.instagram.com/nikonjp/" target="_blank" class="side__item"><img src="/{{ ASSETS_DIR.MAIN }}img/float-bnr-insta.webp" alt="インスタグラム キャンペーン開催中！"></a> --}}
-      <a href="https://lin.ee/4f9gdJBR" target="_blank" class="side__item"><img src="/{{ ASSETS_DIR.MAIN }}img/float-bnr-line.webp" alt="LINE 友だち追加"></a>
+    <button type="button" class="side__open" aria-label="LINE 友だち追加のバナーを開く"></button>
+    <button type="button" class="side__close"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-close.webp" alt="閉じる"></button>
+      <a href="https://lin.ee/4f9gdJBR" target="_blank" rel="noopener noreferrer" class="side__item"><img src="/{{ ASSETS_DIR.MAIN }}img/float-bnr-line.webp" width="220" height="260" alt="LINE 友だち追加"></a>
   </div>
 </div>
 {{/if}}

@@ -24,6 +24,18 @@
 @function element_get_vw($size, $viewport: $SP_PSD_SIZE) {
   @return math.div($size, $viewport) * 100 + vw;
 }
+// SP の余白（margin・padding・gap）用。element_get_vw と同じく画面の幅に合わせて伸び縮みするが、
+// $SP_SPACE_MAX_WIDTH（430px＝大きめのスマホ）の画面での大きさで止める。
+// 文字やボタンは固定サイズなので、余白だけが広がりすぎて間延びするのを防ぐ（タブレット幅の SP 表示など）。2026年12月
+$SP_SPACE_MAX_WIDTH: 430;
+@function sp_space($size, $viewport: $SP_PSD_SIZE) {
+  $vw: math.div($size, $viewport) * 100 + vw;
+  $cap: math.div($size * $SP_SPACE_MAX_WIDTH, $viewport) + 0px;
+  @if $size < 0 {
+    @return #{"max(#{$vw}, #{$cap})"}; // マイナスの値は、絶対値が大きくなりすぎないように max にする
+  }
+  @return #{"min(#{$vw}, #{$cap})"};
+}
 @function element_get_svw($size, $viewport: $SP_PSD_SIZE) {
   @return math.div($size, $viewport) * 100 + svw;
 }

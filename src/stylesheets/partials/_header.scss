@@ -1,6 +1,6 @@
 @use "sass:math";
 @use "../../common/stylesheets/_config" as *;
-@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin・$scale-factor を参照
+@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin を参照
 
 .header {
   width: 100%;

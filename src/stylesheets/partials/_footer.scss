@@ -1,162 +1,110 @@
 @use "sass:math";
 @use "../../common/stylesheets/_config" as *;
-@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin・$scale-factor を参照
+@use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin を参照
+
+// LINE 友だち追加の追従バナー（右下）
+// 文字を含む部品なので固定サイズ（PSD：PC 112×133・閉じるボタン 18px／SP 84×99・17px）。2026年12月
+// 閉じるボタンの位置は、PSD（バナーの角にぴったり）だと窮屈なので、昨年と同じくらい右と下をあける
+// 昨年は vmin で、画面の短い辺に合わせて伸び縮みしていた（タブレット幅の SP 表示で約2倍になっていた）
+// バナーは右端に付けて、PSD の位置に合わせる（右端の線は画面の外に切れている）
+// 表示・非表示は common.js（スクロール 500px で .side__list をフェードイン）
+// 閉じると、バナーが右へずれて左端だけ残る。残った部分（.side__open）を押すと元に戻る
+// 閉じたときに残す幅。昨年と同じく、バナーの幅の約25%（PC）／30%（SP）
+$SIDE_VISIBLE: 28px;
+$SIDE_VISIBLE_SP: 25px;
 
 .side__wrapper {
-  width: 100%;
   position: sticky;
+  bottom: 0;
   z-index: 7;
-  opacity: 1;
+  width: 100%;
+}
 
-  bottom: 0px;
+.side__list {
+  display: none;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  bottom: 173px; // ページトップのボタンの上に、PSD と同じ 70px あける（27 + 76 + 70）
+  overflow: hidden;
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    bottom: element_get_vmin(0);
+    bottom: 75px;
   }
 }
 
 .side__close {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 8px 6px auto; // バナーの角に付きすぎないように、右と下を少しあける（昨年と同じくらい）
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   &.is-close {
     display: none;
   }
 
-  display: block;
-  // width: 20px;
-  // height: 20px;
-  // margin-bottom: 5px;
-  // margin-right: 5px;
-  width: element_get_vmin_pc(23*1.4);
-  height: element_get_vmin_pc(23*1.4);
-  margin-bottom: element_get_vmin_pc(7*1.4);
-  margin-right: element_get_vmin_pc(10*1.4);
-  margin-left: auto;
-
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    width: element_get_vmin(18*2);
-    height: element_get_vmin(18*2);
-    margin-bottom: element_get_vmin(15);
-    margin-right: element_get_vmin(15);
+    width: 17px;
+    height: 17px;
+    margin-right: 6px;
+    margin-bottom: 6px;
   }
 }
 
-.side__list {
-  opacity: 0;
-  position: absolute;
-  display: none;
-  right: 0;
-  overflow: hidden;
-  // bottom: 200px;
-  will-change: transform;
-  // bottom: element_get_vmin_pc(280*1.4);
-  bottom: element_get_vmin_pc(190*1.4);
-
-  @include RESPONSIVE('SP', $MIN_WIDTH) {
-    // bottom: element_get_vmin(200);
-    bottom: element_get_vmin(150);
-
-  }
-}
-
+// 閉じたときに残る部分（バナーが右へずれて、右端に残る左側）の上に重ねる、開くための透明なボタン
+// 右端に置く。左に置くと、見えている部分を押したときにバナーのリンクが開いてしまう
+// 押しやすいように、見えている部分より左へ少し広げる（昨年と同じ比率。PC 42px／SP 36px）。高さはバナーの高さ（.side__list の overflow: hidden で切れる）
 .side__open {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: 42px;
+
   &.is-open {
     display: block;
   }
 
-  display: none;
-
-  width: element_get_vmin_pc(60);
-  // height: element_get_vmin_pc(690);//3つ
-  height: element_get_vmin_pc(920); //4つ
-
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  opacity: 0;
-  z-index: 5;
-
-
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-
-    width: element_get_vmin(60);
-    height: element_get_vmin(690);
-
-
-    // height: element_get_vmin(1790);
-
+    width: 36px;
   }
 }
 
 .side__item {
-  &.is-close {
-    // transform: translateX(element_get_vmin_pc(128));
-    transform: translateX(element_get_vmin_pc(120));
-  }
-
   display: block;
-  // width: element_get_vmin_pc(120*1.45);
-  width: element_get_vmin_pc(110*1.45);
+  width: 112px;
+  transition: transform 200ms 0s ease-out;
 
-  // &.side__item--1 {
-  //   width: element_get_vmin_pc(117*1.45);
-  //   margin-left: auto;
-  // }
-  // height: element_get_vmin_pc(160*1.4);
   img {
+    display: block;
     width: 100%;
     height: auto;
-    vertical-align: top;
-    will-change: transform;
     transition: opacity 200ms 0s ease-out;
   }
 
-  margin-bottom: element_get_vmin_pc(10);
-  border-top-left-radius: 10px;
-  border-bottom-left-radius: 10px;
-  // background-color: #ccc;
-  // transition: transform 200ms 0s ease-out;
-  transition: all 200ms 0s ease-out;
-  transform-origin: 100% 50%;
-  will-change: transform;
-  background-color: #000;
-  border-top-left-radius: element_get_vmin_pc(18);
-  border-bottom-left-radius: element_get_vmin_pc(18);
-  overflow: hidden;
+  &.is-close {
+    transform: translateX(calc(100% - #{$SIDE_VISIBLE}));
+  }
 
   @media (hover: hover) and (pointer: fine) {
-    &:hover {
-
-      // opacity: 0.8;
-      // filter: brightness(1.15);
-      // filter: brightness(1.08);
-      // transform: translateX(element_get_vmin(0));
-      // filter: brightness(0.93);
-      img {
-        opacity: 0.95;
-      }
-
-      // opacity: 0.75;
-
+    &:hover img {
+      opacity: 0.95;
     }
   }
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    // width: element_get_vmin(124);
-    // width: element_get_vmin(112);
-    // width: element_get_vmin(166);
-    width: element_get_vmin(140);
-    background-color: transparent;
-    // border-top-left-radius: element_get_vmin(18);
-    // border-bottom-left-radius: element_get_vmin(18);
-    border-radius: 0;
-    // &.side__item--1 {
-    //   width: element_get_vmin(110);
-    // }
-    // height: element_get_vmin(160);
-    margin-bottom: element_get_vmin(10);
+    width: 84px;
 
     &.is-close {
-      // transform: translateX(element_get_vmin(70));
-      transform: translateX(element_get_vmin(98));
+      transform: translateX(calc(100% - #{$SIDE_VISIBLE_SP}));
     }
   }
 }
@@ -236,7 +184,7 @@
   @include RESPONSIVE('SP', $MIN_WIDTH) {
     flex-wrap: wrap;
     height: auto;
-    padding: element_get_vw(61) element_get_vw(80) element_get_vw(34) element_get_vw(83);
+    padding: sp_space(61) sp_space(80) sp_space(34) sp_space(83);
   }
 }
 
@@ -264,7 +212,7 @@
   }
 
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    gap: element_get_vw(32);
+    gap: sp_space(32);
 
     .cp-social-link {
       width: 23.5px;
@@ -316,10 +264,10 @@
   // PSD は約 10px。注釈の下限（12px）に合わせる。
   // 12px だと左右の余白の中に収まらないので、余白を外して全幅で中央に置く
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    flex: 0 0 calc(100% + #{element_get_vw(83 + 80)});
-    margin-top: element_get_vw(54);
-    margin-right: element_get_vw(-80);
-    margin-left: element_get_vw(-83);
+    flex: 0 0 calc(100% + #{sp_space(83 + 80)});
+    margin-top: sp_space(54);
+    margin-right: sp_space(-80);
+    margin-left: sp_space(-83);
     font-size: rem_sp(24);
     letter-spacing: 0;
     text-align: center;

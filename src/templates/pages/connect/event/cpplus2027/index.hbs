@@ -47,15 +47,65 @@ META_PWA_MODE: false
 
 <main id="section-contents">
     <section class="kv">
-        <h1 class="kv__ttl">
-            <picture class="kv__pic">
-                {{!-- SP は仮画像（placehold.jp・表示サイズの等倍）。本番の画像（2倍の 750×1006）が届いたら kv-sp.webp に差し替える --}}
-                {{!-- PC は PSD（12/17 版）の最終案。PSD に約1.2倍（1918×1081）の画像しか無いため、2倍（3200×1804）が届いたら差し替える --}}
-                <source media="(max-width: 1080px)" srcset="https://placehold.jp/375x503.png" width="375" height="503">
-                <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/kv-pc.webp" width="1918" height="1081">
-                <img src="/{{ ASSETS_DIR.MAIN }}img/kv-pc.webp" width="1918" height="1081" alt="NIKON MEETUP at CP+2027 出会いを楽しむ。世界が広がる。">
-            </picture>
-        </h1>
+        {{!-- KV：AI（261218_KV/NIKON_KV_2校_ol.ai）から書き出したパーツを、1920×1080 の位置どおりに重ねる。文字はアウトライン済みの SVG --}}
+        {{!-- 写真は3列で、上下に互い違いの自動スクロール（Figma の仕様）。並びは Figma「A案」の右側の列。JS で .kv__set を複製してつなげる。背景の光の動きはまだ --}}
+        {{!-- SP の KV はまだデザインが無いため、PC の構成をそのまま縮小して表示している --}}
+        <div class="kv__stage">
+            <img class="kv__bg" src="/{{ ASSETS_DIR.MAIN }}img/kv/bg.webp" width="3840" height="2160" alt="">
+            <div class="kv__photos">
+                <div class="kv__col kv__col--1">
+                    <div class="kv__track">
+                        <div class="kv__set">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-01.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-02.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-03.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-04.webp" width="800" height="450" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-05.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-06.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-07.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-08.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-1-09.webp" width="800" height="533" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="kv__col kv__col--2">
+                    <div class="kv__track">
+                        <div class="kv__set">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-01.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-02.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-03.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-04.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-05.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-06.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-07.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-08.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-2-09.webp" width="800" height="533" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="kv__col kv__col--3">
+                    <div class="kv__track">
+                        <div class="kv__set">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-01.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-02.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-03.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-04.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-05.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-06.webp" width="800" height="1200" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-07.webp" width="800" height="533" alt="">
+                            <img src="/{{ ASSETS_DIR.MAIN }}img/kv/photo-3-08.webp" width="800" height="533" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="kv__ttl">
+                <img class="kv__logo" src="/{{ ASSETS_DIR.MAIN }}img/kv/logo.svg" width="452" height="377" alt="NIKON MEETUP">
+                <img class="kv__cp" src="/{{ ASSETS_DIR.MAIN }}img/kv/cp2027.svg" width="452" height="91" alt="at CP+2027">
+            </h1>
+            <p class="kv__date"><img src="/{{ ASSETS_DIR.MAIN }}img/kv/date.svg" width="448" height="43" alt="2027.2.25 - 2.28"></p>
+            <p class="kv__catch"><img src="/{{ ASSETS_DIR.MAIN }}img/kv/catch.svg" width="1178" height="78" alt="出会いを楽しむ。世界が広がる。"></p>
+            <p class="kv__badge"><img src="/{{ ASSETS_DIR.MAIN }}img/kv/badge.svg" width="620" height="94" alt="CAMERA &amp; IMAGING SHOW 2027 NIKON BOOTH"></p>
+        </div>
     </section>
 
 
@@ -320,83 +370,68 @@ META_PWA_MODE: false
             <span class="creators__ttl-jp">クリエイター一覧</span>
         </h2>
         <div class="creators__list">
-            {{!-- 出演者名は PSD のダミー（XX XX）。名前が届いたら差し替える。1人ずつ span で囲み、名前の途中では改行させない --}}
+            {{!-- 出演者名は1人ずつ span で囲み、名前の途中では改行させない（2026年12月18日に確定の名前に差し替え） --}}
             <p class="creators__txt">
                 <span>AOI,</span>
-                <span>阿部 秀之,</span>
+                <span>AKIYA,</span>
+                <span>秋山華子,</span>
+                <span>阿部秀之,</span>
+                <span>甘夏蜜柑,</span>
                 <span>AYANCE,</span>
                 <span>AYUMI,</span>
-                <span>伊佐 知美,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
-                <span>XX XX,</span>
+                <span>石田卓士,</span>
+                <span>市川渚,</span>
+                <span>一柳通隆,</span>
+                <span>井上卓郎,</span>
+                <span>上田晃司,</span>
+                <span>小原穣,</span>
+                <span>かが屋 加賀翔,</span>
+                <span>鎌田風花,</span>
+                <span>Kimura Hinami,</span>
+                <span>熊切大輔,</span>
+                <span>河野英喜,</span>
+                <span>Koichi,</span>
+                <span>国分真央,</span>
+                <span>古性のち,</span>
+                <span>小林紀晴,</span>
+                <span>小春ハルカ,</span>
+                <span>コムロミホ,</span>
+                <span>SAORI,</span>
+                <span>佐藤倫子,</span>
+                <span>澤村洋兵,</span>
+                <span>助川康史,</span>
+                <span>Suyeol Jang,</span>
+                <span>たいせい,</span>
+                <span>Takashi,</span>
+                <span>高橋海斗,</span>
+                <span>塚崎秀雄（東京カメラ部代表）,</span>
+                <span>tetsu,</span>
+                <span>tomosaki,</span>
+                <span>長谷野乃子,</span>
+                <span>中野耕志,</span>
+                <span>成澤広幸,</span>
+                <span>野瀬大樹,</span>
+                <span>半田菜摘,</span>
+                <span>Fujikawa hinano,</span>
+                <span>藤澤一,</span>
+                <span>古屋呂敏,</span>
+                <span>別所隆弘,</span>
+                <span>星野佑佳,</span>
+                <span>三浦誠,</span>
+                <span>水谷草之介,</span>
+                <span>三好和義,</span>
+                <span>村上岳,</span>
+                <span>Mokkun,</span>
+                <span>もなみん,</span>
+                <span>保井崇志,</span>
+                <span>山口規子,</span>
+                <span>yuco,</span>
+                <span>yukkey,</span>
+                <span>Yuri,</span>
+                <span>横川博樹,</span>
+                <span>老人と文学社,</span>
+                <span>渡邉シバ,</span>
+                <span>and more</span>
             </p>
             <p class="creators__caption">五十音順　敬称略<br>出演者は変更になる場合がございます。<br class="u-sp">あらかじめご了承ください。</p>
         </div>
@@ -407,8 +442,8 @@ META_PWA_MODE: false
         {{!-- 中身（画像・見出し・説明文）は昨年のティザーのまま。PSD は昨年の開催前の情報なので使わない。今年の内容が届いたら差し替える --}}
         <ul class="bnrs__list">
             <li class="bnrs__item">
-                <h3 class="bnrs__ttl">ニッコールクラブ<br>入会金無料キャンペーン実施中！</h3>
-                <a href="https://nij.nikon.com/activity/nikkor/" target="_blank" rel="noopener noreferrer" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-club-2026-b.webp" width="1280" height="720" loading="lazy" alt="ニッコールクラブ入会金（1,000円）無料キャンペーン（2026年3月31日まで）"></a>
+                <h3 class="bnrs__ttl">ニッコールクラブ会員募集中</h3>
+                <a href="https://nij.nikon.com/activity/nikkor/" target="_blank" rel="noopener noreferrer" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/bnr-club-member.webp" width="1280" height="720" loading="lazy" alt="ニッコールクラブ"></a>
                 <p class="bnrs__desc">ニコンのカメラおよびニッコールレンズをご愛用の方なら、<br class="u-pc">どなたでもご入会いただくことができます。</p>
             </li>
             <li class="bnrs__item">
