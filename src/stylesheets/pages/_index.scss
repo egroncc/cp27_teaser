@@ -571,13 +571,15 @@
   //  PC：PSD 1600px 基準。要素・余白は s_*() で拡大縮小、文字と文字を包む部品（タグ・ラベル・ボタン）は固定サイズ。
   //      カードの中は2列（左に日時、右に写真）。狭い PC 幅（pc_narrow）では、写真と列の間を一段小さくする。
   //      日付と時間はそれぞれ改行させず、その間でだけ改行する。講師名は自由改行。
-  //      背景は PSD の光の模様を1枚にまとめた画像（ぼかしなので1倍）。画像より下は、画像の下端の色で埋める。
+  //      背景は PSD の光の模様を1枚にまとめた画像（ぼかしなので1倍）。パララックス（お客さんの要望）として、
+  //      画面1枚分の背景（.walk__bg）を position: sticky で貼り付け、セクションの下端まで来たら一緒に流す。
+  //      画面1枚分の背景はまだ無いので、今は縦長の画像の上の部分を画面いっぱいに見せている（試作）。
   //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。1列（写真はボタンの下）。背景は単色。
   // -----------------------------------------------------------
   .walk {
     position: relative;
     width: 100%;
-    background: #f5f5f5 url('../img/walk-bg-pc.webp') center top / 100% auto no-repeat;
+    background-color: #f5f5f5;
     @include s_padding_top(118);
     @include s_padding_bottom(78);
 
@@ -586,6 +588,32 @@
       padding-bottom: sp_space(156);
       background: #f2f4f5;
     }
+  }
+
+  // 背景：枠（.walk__bg）は padding も含めたセクション全体に敷く。中の画面1枚分（::before）を sticky にして、
+  // 画面の上に来たら貼り付き、枠の下端（＝セクションの下端）まで来たら一緒に流れていく
+  .walk__bg {
+    position: absolute;
+    inset: 0;
+
+    &::before {
+      content: "";
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100vh;
+      background: url('../img/walk-bg-pc.webp') center top / cover no-repeat;
+    }
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      display: none;
+    }
+  }
+
+  // 背景（sticky で位置が指定された要素）より手前に出す
+  .walk__ttl,
+  .walk__list {
+    position: relative;
   }
 
   .walk__ttl-en {
