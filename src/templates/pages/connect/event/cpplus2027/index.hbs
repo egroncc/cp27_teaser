@@ -50,9 +50,10 @@ META_PWA_MODE: false
         <h1 class="kv__ttl">
             <picture class="kv__pic">
                 {{!-- SP は仮画像（placehold.jp・表示サイズの等倍）。本番の画像（2倍の 750×1006）が届いたら kv-sp.webp に差し替える --}}
+                {{!-- PC は PSD（12/17 版）の最終案。PSD に約1.2倍（1918×1081）の画像しか無いため、2倍（3200×1804）が届いたら差し替える --}}
                 <source media="(max-width: 1080px)" srcset="https://placehold.jp/375x503.png" width="375" height="503">
-                <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/kv-pc.webp" width="3200" height="1796">
-                <img src="/{{ ASSETS_DIR.MAIN }}img/kv-pc.webp" width="3200" height="1796" alt="NIKON MEETUP at CP+2027 出会いを楽しむ。世界が広がる。">
+                <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/kv-pc.webp" width="1918" height="1081">
+                <img src="/{{ ASSETS_DIR.MAIN }}img/kv-pc.webp" width="1918" height="1081" alt="NIKON MEETUP at CP+2027 出会いを楽しむ。世界が広がる。">
             </picture>
         </h1>
     </section>
@@ -143,87 +144,160 @@ META_PWA_MODE: false
 
     <section class="walk" id="cp-topic">
         <h2 class="walk__ttl">
-            <span class="walk__ttl-en">PHOTO WALK</span>
-            <span class="walk__ttl-jp">フォトウォーク</span>
+            <span class="walk__ttl-en">PHOTO WALK &amp;<br class="u-sp"> WORKSHOP</span>
+            <span class="walk__ttl-jp">フォトウォーク&amp;ワークショップ</span>
         </h2>
 
         <div class="walk__list">
-            {{!-- 日時・講師・申込期間・説明文・写真は PSD のダミー。内容が届いたら差し替える --}}
-            <article class="walk__item walk__item--genic">
-                <figure class="walk__image">
-                    {{!-- 仮画像（placehold.jp・表示サイズの等倍）。本番の画像（2倍の 1090×984）が届いたら差し替える --}}
-                    <img src="https://placehold.jp/545x492.png" width="545" height="492" loading="lazy" alt="仮画像">
-                </figure>
-                <p class="walk__item-tag">GENIC</p>
-                <h3 class="walk__item-ttl">PHOTO WALK &amp;<br>WORKSHOP</h3>
-                <div class="walk-lines">
-                    <dl class="walk-line">
-                        <dt class="walk-line__label">日 時</dt>
-                        <dd class="walk-line__body">
-                            <p class="walk-line__lead">フォトウォーク</p>
-                            <p class="walk-line__main">0000年0月00日(曜)</p>
-                            <p class="walk-line__sub">00:00~00:00 <span class="walk-line__teacher">（講師：AAAAA, AAAAA, AAAAA）</span></p>
-                            <p class="walk-line__main">0000年0月00日(曜)</p>
-                            <p class="walk-line__sub">00:00~00:00 <span class="walk-line__teacher">（講師：AAAAA, AAAAA, AAAAA）</span></p>
-                            <p class="walk-line__lead">ワークショップ</p>
-                            <p class="walk-line__main">0000年0月00日(曜)</p>
-                            <p class="walk-line__sub">00:00~00:00 <span class="walk-line__teacher">（講師：AAAAA, AAAAA, AAAAA）</span></p>
-                        </dd>
+            {{!-- 申込期間の終了日（2月x日(xx)）は PSD のダミー。内容が届いたら差し替える --}}
+            <article class="walk__item">
+                <h3 class="walk__item-ttl">GENIC</h3>
+                <p class="walk__item-txt">GENIC meets Nikon vol.39『Nikon Creatorsワークショップ＆フォトウォーク』<br class="u-pc">Nikon Zシリーズを愛用するクリエイターと、Z5IIまたはZfで撮影を楽しむイベントです。</p>
+                <div class="walk__item-body">
+                    <div class="walk-sche">
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">WORKSHOP</span></p>
+                        <ul class="walk-sche__list">
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>12:15〜13:00</span></p>
+                                <p class="walk-sche__teacher">講師：AYANCE、AYUMI</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>14:05〜14:50</span></p>
+                                <p class="walk-sche__teacher">講師：AYANCE、AYUMI</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="walk-sche">
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">PHOTO WALK</span></p>
+                        <ul class="walk-sche__list">
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>15:15〜16:00</span></p>
+                                <p class="walk-sche__teacher">講師：藤沢 一</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月28日(日)</span> <span>10:15〜11:00</span></p>
+                                <p class="walk-sche__teacher">講師：古性 のち</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <dl class="walk-period">
+                        <dt class="walk-period__label">参加申込期間</dt>
+                        <dd class="walk-period__date"><span>2027年1月20日(水)</span> <span>〜2月x日(xx)</span></dd>
                     </dl>
-                    <dl class="walk-line">
-                        <dt class="walk-line__label">申込期間</dt>
-                        <dd class="walk-line__body">
-                            <p class="walk-line__period"><span>0000年0月00日(曜) 00:00 ~</span> <span>0月00日(日)00:00</span></p>
-                        </dd>
-                    </dl>
+                    {{!-- リンク先は昨年の申込フォームのまま。今年の URL が届いたら差し替える --}}
+                    <a href="https://forms.gle/G4AQprzu5gDt89kFA" target="_blank" rel="noopener noreferrer" class="cp-btn walk__btn">参加申込はこちら</a>
                 </div>
-                <a href="https://forms.gle/G4AQprzu5gDt89kFA" target="_blank" rel="noopener noreferrer" class="cp-btn walk__btn">参加申込はこちら</a>
-                <p class="walk__txt">ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。</p>
+                <div class="walk__item-images">
+                    <figure class="walk__image">
+                        <img src="/{{ ASSETS_DIR.MAIN }}img/walk-1.webp" width="1084" height="976" loading="lazy" alt="様々なシーンの人物写真のコラージュ">
+                    </figure>
+                </div>
+            </article>
+
+            <article class="walk__item walk__item--plaza">
+                <h3 class="walk__item-ttl">ニコンプラザ &amp;<br class="u-sp"> ニコン カレッジ</h3>
+                {{!-- 説明文は PSD のダミー。内容が届いたら差し替える --}}
+                <p class="walk__item-txt">説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。<br class="u-pc">説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
+                <div class="walk__item-body">
+                    <div class="walk-sche">
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">First STEPS -CP+2027出張版-</span><span class="walk-sche__tag walk-sche__tag--sub">初心者向け</span></p>
+                        <ul class="walk-sche__list">
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月25日(木)</span> <span>14:30〜15:15</span></p>
+                                <p class="walk-sche__teacher">講師：小春ハルカ</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>15:00〜15:45</span></p>
+                                <p class="walk-sche__teacher">講師：Yuri</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>12:35〜13:20</span></p>
+                                <p class="walk-sche__teacher">講師：もなみん</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月28日(日)</span> <span>15:35〜16:20</span></p>
+                                <p class="walk-sche__teacher">講師：鎌田風花</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="walk-sche">
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">WORKSHOP</span></p>
+                        <ul class="walk-sche__list">
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月25日(木)</span> <span>12:45〜13:30</span></p>
+                                <p class="walk-sche__teacher">講師：コムロ ミホ</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>16:45〜17:30</span></p>
+                                <p class="walk-sche__teacher">講師：コムロ ミホ</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <dl class="walk-period">
+                        <dt class="walk-period__label">参加申込期間</dt>
+                        <dd class="walk-period__date"><span>2027年1月20日(水)</span> <span>〜2月x日(xx)</span></dd>
+                    </dl>
+                    {{!-- リンク先が未定。URL が届いたら差し替える --}}
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="cp-btn walk__btn">参加申込はこちら</a>
+                </div>
+                <div class="walk__item-images">
+                    <figure class="walk__image">
+                        <img src="/{{ ASSETS_DIR.MAIN }}img/walk-steps.webp" width="1006" height="906" loading="lazy" alt="First STEPS workshop by Nikon Plaza">
+                    </figure>
+                    <figure class="walk__image">
+                        {{!-- 仮画像（placehold.jp・表示サイズの等倍）。本番の画像（2倍の 1006×906）が届いたら差し替える --}}
+                        <img src="https://placehold.jp/503x453.png" width="503" height="453" loading="lazy" alt="仮画像">
+                    </figure>
+                </div>
             </article>
 
             <article class="walk__item walk__item--nico">
-                <figure class="walk__image">
-                    {{!-- 仮画像（placehold.jp・表示サイズの等倍）。本番の画像（2倍の 1090×984）が届いたら差し替える --}}
-                    <img src="https://placehold.jp/545x492.png" width="545" height="492" loading="lazy" alt="仮画像">
-                </figure>
-                <p class="walk__item-tag">NICO STOP</p>
-                <h3 class="walk__item-ttl">PHOTO WALK</h3>
-                <div class="walk-lines">
-                    <dl class="walk-line">
-                        <dt class="walk-line__label">日 時</dt>
-                        <dd class="walk-line__body">
-                            <p class="walk-line__main">0000年0月00日(曜)</p>
-                            <p class="walk-line__sub">00:00~00:00</p>
-                            <p class="walk-line__main">0000年0月00日(曜)</p>
-                            <p class="walk-line__sub">00:00~00:00</p>
-                        </dd>
+                <h3 class="walk__item-ttl">NICO STOP</h3>
+                <p class="walk__item-txt">NICO STOPギャラリーでも展示する6人のフォトグラファーとゆるっと楽しく横浜をフォトウォーク！<br>Zシリーズのカメラやレンズを無料で貸し出しいたします。<br>機材の扱い方から、ポートレートやスナップ撮影のコツなど直接聞けるチャンスです！</p>
+                <div class="walk__item-body">
+                    <div class="walk-sche">
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">PHOTO WALK</span></p>
+                        <ul class="walk-sche__list">
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>12:00〜14:30(仮)</span></p>
+                                <p class="walk-sche__teacher">講師：甘夏 蜜柑、Kimura Hinami、たいせい</p>
+                            </li>
+                            <li>
+                                <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>12:00〜14:30(仮)</span></p>
+                                <p class="walk-sche__teacher">講師：小春ハルカ、tomosaki、Fujikawa Hinano</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <dl class="walk-period">
+                        <dt class="walk-period__label">参加申込期間</dt>
+                        <dd class="walk-period__date"><span>2027年1月20日(水)</span> <span>〜2月x日(xx)</span></dd>
                     </dl>
-                    <dl class="walk-line">
-                        <dt class="walk-line__label">申込期間</dt>
-                        <dd class="walk-line__body">
-                            <p class="walk-line__period"><span>0000年0月00日(曜) -</span> <span>0月00日(曜)</span></p>
-                        </dd>
-                    </dl>
+                    {{!-- リンク先は昨年の申込ページのまま。今年の URL が届いたら差し替える --}}
+                    <a href="/nicostop/entry/event/cpphotowalk/2026/01/22/1" target="_blank" class="cp-btn walk__btn">参加申込はこちら</a>
                 </div>
-                <a href="/nicostop/entry/event/cpphotowalk/2026/01/22/1" target="_blank" class="cp-btn walk__btn">参加申込はこちら</a>
-                <p class="walk__txt">ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。ここにコピーを入れる。</p>
-            </article>
+                <div class="walk__item-images">
+                    <figure class="walk__image">
+                        {{!-- 昨年（CP+2026）の画像のまま。今年の画像が届いたら差し替える --}}
+                        <img src="/{{ ASSETS_DIR.MAIN }}img/walk-2.webp" width="1084" height="976" loading="lazy" alt="海辺でカメラを構える参加者たちの様子">
+                    </figure>
+                </div>
 
-            <section class="nico">
-                <div class="nico__details">
-                    <h3 class="nico__ttl"><img src="/{{ ASSETS_DIR.MAIN }}img/nico-ttl.webp" width="800" height="88" loading="lazy" alt="NICO STOP"></h3>
-                    <p class="nico__desc">NICO STOPは「写真がもたらす豊かさ」をテーマに情報をお届けする、フォトライフスタイルWEBメディアです。<br>撮り方のコツや、フォトグラファーの鞄の中身、カメラのある暮らしの紹介など写真や映像、カメラを楽しむためのコンテンツを記事やYouTubeで発信しています。</p>
-                </div>
-                <div class="nico__actions">
-                    <a href="https://www.youtube.com/channel/UCzhrvUJPcb7WKGPOK7YQlww?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="cp-btn nico__btn">NICO STOP YouTubeチャンネル</a>
-                    <div class="cp-social-links nico__social-links">
-                        <a href="/nicostop/" target="_blank" class="cp-social-link cp-social-link--home"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-home-line-b.svg" width="30" height="30" alt="NICO STOP WEBサイト"></a>
-                        <a href="https://www.instagram.com/nicostop_official/" target="_blank" rel="noopener noreferrer" class="cp-social-link cp-social-link--insta"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-insta-b.svg" alt="instagram"></a>
-                        <a href="https://line.me/R/ti/p/%40729aduwv" target="_blank" rel="noopener noreferrer" class="cp-social-link cp-social-link--line"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-line-b.svg" alt="line"></a>
-                        <a href="https://x.com/nicostop_editor" target="_blank" rel="noopener noreferrer" class="cp-social-link cp-social-link--x"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-x-b.svg" alt="x"></a>
+                <div class="nico">
+                    <div class="nico__details">
+                        <p class="nico__ttl"><img src="/{{ ASSETS_DIR.MAIN }}img/nico-ttl.webp" width="800" height="88" loading="lazy" alt="NICO STOP"></p>
+                        <p class="nico__desc">NICO STOPは「写真がもたらす豊かさ」をテーマに情報をお届けする、フォトライフスタイルWEBメディアです。<br>撮り方のコツや、フォトグラファーの鞄の中身、カメラのある暮らしの紹介など写真や映像、カメラを楽しむためのコンテンツを記事やYouTubeで発信しています。</p>
+                    </div>
+                    <div class="nico__actions">
+                        <a href="https://www.youtube.com/channel/UCzhrvUJPcb7WKGPOK7YQlww?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="cp-btn nico__btn">NICO STOP YouTubeチャンネル</a>
+                        <div class="cp-social-links nico__social-links">
+                            <a href="/nicostop/" target="_blank" class="cp-social-link cp-social-link--home"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-home-line-b.svg" width="30" height="30" alt="NICO STOP WEBサイト"></a>
+                            <a href="https://www.instagram.com/nicostop_official/" target="_blank" rel="noopener noreferrer" class="cp-social-link cp-social-link--insta"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-insta-b.svg" alt="instagram"></a>
+                            <a href="https://line.me/R/ti/p/%40729aduwv" target="_blank" rel="noopener noreferrer" class="cp-social-link cp-social-link--line"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-line-b.svg" alt="line"></a>
+                            <a href="https://x.com/nicostop_editor" target="_blank" rel="noopener noreferrer" class="cp-social-link cp-social-link--x"><img src="/{{ ASSETS_DIR.MAIN }}img/icon/ico-x-b.svg" alt="x"></a>
+                        </div>
                     </div>
                 </div>
-            </section>
+            </article>
         </div>
     </section>
 

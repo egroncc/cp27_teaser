@@ -451,22 +451,24 @@
 
 
   // -----------------------------------------------------------
-  //  PHOTO WALK（walk）＋ NICO STOP（nico）
-  //  PC：PSD 1600px 基準。要素は s_*()、文字は rem() で固定。
-  //      カードのタイトル（白抜き＋黒フチの英字）は画像に近いあしらいなので、要素と一緒に拡大縮小（例外）。
-  //      写真はカードの右に回り込ませる（float）。日付・期間の行は改行させない。
-  //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。写真はカードの一番下に並べ替える。
+  //  PHOTO WALK & WORKSHOP（walk）：白いカード3枚（GENIC／ニコンプラザ & ニコン カレッジ／NICO STOP）
+  //  PC：PSD 1600px 基準。要素・余白は s_*() で拡大縮小、文字と文字を包む部品（タグ・ラベル・ボタン）は固定サイズ。
+  //      カードの中は2列（左に日時、右に写真）。狭い PC 幅（pc_narrow）では、写真と列の間を一段小さくする。
+  //      日付と時間はそれぞれ改行させず、その間でだけ改行する。講師名は自由改行。
+  //      背景は PSD の光の模様を1枚にまとめた画像（ぼかしなので1倍）。画像より下は、画像の下端の色で埋める。
+  //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。1列（写真はボタンの下）。背景は単色。
   // -----------------------------------------------------------
   .walk {
     position: relative;
     width: 100%;
-    background-color: #f2f4f5;
+    background: #f5f5f5 url('../img/walk-bg-pc.webp') center top / 100% auto no-repeat;
     @include s_padding_top(118);
-    @include s_padding_bottom(124);
+    @include s_padding_bottom(78);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(89);
-      padding-bottom: element_get_vw(94);
+      padding-top: element_get_vw(85);
+      padding-bottom: element_get_vw(156);
+      background: #f2f4f5;
     }
   }
 
@@ -480,6 +482,7 @@
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       font-size: rem_sp(70);
+      line-height: math.div(80, 70);
     }
   }
 
@@ -493,7 +496,7 @@
     text-align: center;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(20);
+      margin-top: element_get_vw(13);
       font-size: rem_sp(30);
     }
   }
@@ -506,259 +509,294 @@
     }
   }
 
-  // カード
+  // カード（タイトル・説明文は2列にまたがる。日時は左、写真は右）
   .walk__item {
-    display: flow-root; // 写真の float を囲む
-    @include s_width(1503);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    @include s_column_gap(136);
+    @include s_width(1504);
     margin-left: auto;
     margin-right: auto;
-    @include s_padding_top(70);
-    @include s_padding_left(150);
-    @include s_padding_right(80);
-    @include s_padding_bottom(66);
-    background-color: #dcd8cf;
+    @include s_padding_top(67);
+    @include s_padding_left(81);
+    @include s_padding_right(81);
+    @include s_padding_bottom(80);
+    background-color: #fff;
 
     & + .walk__item {
-      @include s_margin_top(39);
+      @include s_margin_top(37);
     }
-    &.walk__item--nico {
-      background-color: #caebcc;
+    @include pc_narrow {
+      @include s_column_gap(80);
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch; // 中身をカードの幅に広げる（320px では固定幅のボタンがカードの幅まで縮む）
       width: element_get_vw(713);
-      padding: element_get_vw(79) element_get_vw(61) element_get_vw(81);
+      padding: element_get_vw(67) element_get_vw(62) element_get_vw(82);
 
       & + .walk__item {
-        margin-top: element_get_vw(50);
+        margin-top: element_get_vw(36);
       }
     }
   }
 
-  .walk__image {
-    float: right;
-    @include s_width(545);
-    @include s_margin_top(6);
-    @include s_margin_left(40);
+  // タイトル（下線は文字幅＋左右に少しはみ出す）
+  .walk__item-ttl {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 0 8px 8px;
+    border-bottom: solid 6px #000;
+    @include fontInterSemiBold;
+    font-size: rem(50);
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    text-align: center;
 
-    // 狭い PC 幅では、左の日時の行が写真の横に収まるよう、写真を一段小さくする
-    @include pc_narrow {
-      @include s_width(420);
-    }
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 545 / 492;
-      object-fit: cover;
-    }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      float: none;
-      order: 1;
-      width: 100%;
-      margin: element_get_vw(43) 0 0;
+      align-self: center;
+      padding: 0 4px 4px;
+      border-bottom-width: 3px;
+      font-size: rem_sp(60);
+      line-height: math.div(70, 60);
     }
   }
 
-  .walk__item-tag {
-    display: inline-flex;
-    align-items: center;
-    height: 41px;
-    padding: 0 30px;
-    background-color: #000;
-    color: #fff;
-    @include fontInterBold;
-    font-size: rem(20);
-    line-height: 1;
-    letter-spacing: 0.03em;
+  // 和文は英字より文字の上下の余白が大きいので、PSD の文字と下線の位置に合わせて余白を足す
+  .walk__item--plaza .walk__item-ttl {
+    padding-top: 6px;
+    padding-bottom: 13px;
+    @include fontNotoBold;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
+      padding-top: 0;
+      padding-bottom: 4px;
+    }
+  }
+
+  .walk__item-txt {
+    grid-column: 1 / -1;
+    @include s_margin_top(45);
+    @include fontNotoMedium;
+    font-size: rem(18);
+    line-height: math.div(32, 18);
+    letter-spacing: 0.05em;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(42);
+      font-size: rem_sp(28);
+      line-height: math.div(58, 28);
+    }
+  }
+
+  // 左の列（日時・申込期間・ボタン）
+  .walk__item-body {
+    @include s_margin_top(40);
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(32);
+    }
+  }
+
+  // 右の列（写真）。写真はタグの下の日付の高さから始める（写真が2枚のカードはタグの高さから）
+  .walk__item-images {
+    display: flex;
+    flex-direction: column;
+    @include s_width(503);
+    @include s_margin_top(77);
+    @include s_gap(29);
+
+    @include pc_narrow {
+      @include s_width(400);
+    }
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: 100%;
+      margin-top: element_get_vw(79);
+      gap: element_get_vw(29);
+    }
+  }
+
+  .walk__item--plaza .walk__item-images {
+    @include s_margin_top(40);
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(79);
+    }
+  }
+
+  .walk__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 503 / 453;
+    object-fit: cover;
+  }
+
+  // 日時のまとまり（タグ ＋ 日付・講師の一覧）
+  .walk-sche + .walk-sche {
+    @include s_margin_top(32);
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(42);
+    }
+  }
+
+  .walk-sche__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+    }
+  }
+
+  // タグ（黄色のグラデーション）。固定サイズ
+  .walk-sche__tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 204px;
+    max-width: 100%;
+    height: 37px;
+    padding: 0 32px;
+    background: linear-gradient(90deg, #ffe100, #f2c900);
+    @include fontInterSemiBold;
+    font-size: rem(18);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      min-width: 151.5px;
       height: 26px;
       padding: 0 20px;
+      @include fontInterBold;
       font-size: rem_sp(26);
     }
   }
 
-  // 白抜き＋黒フチの英字。フチは外側だけに見せる（paint-order でフチを文字の下に描く）
-  .walk__item-ttl {
-    @include s_margin_top(14);
-    @include fontInterBold;
-    @include s_font_size(70);
-    line-height: 1.07;
-    letter-spacing: 0.03em;
-    color: #fff;
-    -webkit-text-stroke: 4px #000;
-    paint-order: stroke fill;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(19);
-      font-size: element_get_vw(70);
-      -webkit-text-stroke-width: 2px;
-    }
-  }
-
-  .walk__item--nico .walk__item-ttl {
-    @include s_font_size(85);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(15);
-      font-size: element_get_vw(80);
-    }
-  }
-
-  // ※ grid にすると全体が写真の横の幅に狭められるので、普通のブロックにする
-  //   （1行ずつ、写真の横にある行だけが狭くなる）
-  .walk-lines {
-    @include s_margin_top(38);
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 100%;
-      margin-top: element_get_vw(48);
-    }
-  }
-
-  // 1行分（左に黄色のラベル、右に内容）
-  .walk-line {
-    & + .walk-line {
-      @include s_margin_top(36);
-
-      @include RESPONSIVE('SP', $MIN_WIDTH) {
-        margin-top: element_get_vw(48);
-      }
-    }
-    display: grid;
-    grid-template-columns: 122px 1fr;
-    column-gap: 29px;
-    align-items: start;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      grid-template-columns: 1fr;
-      row-gap: element_get_vw(26);
-    }
-  }
-
-  .walk-line__label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 43px;
-    background-color: #ffe100;
-    @include fontNotoBold;
-    font-size: rem(20);
-    line-height: 1;
-    letter-spacing: 0.1em;
-    white-space: nowrap;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 91px;
-      height: 26px;
-      font-size: rem_sp(26);
-    }
-  }
-
-  // ※ p 要素は共通 CSS で font-weight: normal になるので、太さは各 p に指定する
-  .walk-line__body {
-    letter-spacing: 0.05em;
-  }
-
-  // フォトウォーク／ワークショップの枠
-  .walk-line__lead {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 179px;
-    height: 33px;
-    padding: 0 20px;
+  // 補足のタグ（初心者向け）
+  .walk-sche__tag--sub {
+    min-width: 0;
+    padding: 0 22px;
     border: solid 1px #000;
-    border-radius: 100px;
+    background: #fff;
     @include fontNotoBold;
-    font-size: rem(18);
-    line-height: 1;
 
-    &:not(:first-child) {
-      @include s_margin_top(34);
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      min-width: 0;
+      padding: 0 35px;
+      @include fontNotoBold;
+    }
+  }
+
+  .walk-sche__list {
+    @include s_margin_top(13);
+
+    li + li {
+      @include s_margin_top(10);
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      min-width: 127px;
-      height: 24px;
-      font-size: rem_sp(28);
+      margin-top: element_get_vw(24);
 
-      &:not(:first-child) {
-        margin-top: element_get_vw(47);
+      li + li {
+        margin-top: element_get_vw(26);
       }
     }
   }
 
-  // 日付
-  .walk-line__main {
+  // 日付と時間は、それぞれ改行させない（その間でだけ改行する）
+  .walk-sche__date {
     @include fontNotoBold;
-    font-size: rem(30);
+    font-size: rem(26);
     line-height: 1.3;
-    white-space: nowrap;
-
-    &:not(:first-child) {
-      @include s_margin_top(12);
-    }
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      font-size: rem_sp(34);
-
-      &:not(:first-child) {
-        margin-top: element_get_vw(41);
-      }
-    }
-  }
-
-  .walk-line__lead + .walk-line__main {
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(16);
-    }
-  }
-
-  // 時間・講師（講師名は長くなる可能性があるので、自由改行）
-  .walk-line__sub {
-    @include s_margin_top(6);
-    @include fontNotoBold;
-    font-size: rem(18);
-    line-height: 1.5;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(13);
-      font-size: rem_sp(28);
-      line-height: 1.39;
-    }
-  }
-
-  .walk-line__teacher {
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      display: block;
-    }
-  }
-
-  // 申込期間（ラベルと上下中央をそろえる）。開始・終了のまとまり（span）の間でだけ改行する
-  .walk-line__period {
-    @include fontNotoBold;
-    padding: 5px 0; // 1行のときにラベル（高さ 43px）と上下中央がそろう
-    font-size: rem(24);
-    line-height: 33px;
+    letter-spacing: 0.05em;
 
     span {
       white-space: nowrap;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding: 0;
+      font-size: rem_sp(32);
+    }
+  }
+
+  // 講師（名前が長くなる可能性があるので自由改行）
+  .walk-sche__teacher {
+    @include s_margin_top(5);
+    @include fontNotoBold;
+    font-size: rem(18);
+    line-height: math.div(30, 18);
+    letter-spacing: 0.05em;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(11);
+      font-size: rem_sp(28);
+      line-height: math.div(38.8, 28);
+    }
+  }
+
+  // 参加申込期間（上に区切り線）
+  .walk-period {
+    @include s_margin_top(33);
+    @include s_padding_top(39);
+    border-top: solid 3px #000;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(56);
+      padding-top: element_get_vw(58);
+      border-top-width: 2px;
+    }
+  }
+
+  .walk-period__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 196px;
+    height: 33px;
+    background-color: #f2f4f5;
+    @include fontNotoBold;
+    font-size: rem(18);
+    line-height: 1;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: 151px;
+      height: 26px;
+      font-size: rem_sp(26);
+    }
+  }
+
+  .walk-period__date {
+    @include s_margin_top(14);
+    @include fontNotoBold;
+    font-size: rem(26);
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+
+    span {
+      white-space: nowrap;
+    }
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-top: element_get_vw(15);
       font-size: rem_sp(28);
       line-height: 1.5;
     }
   }
 
   // ボタンは固定サイズ（PC：PSD の値、SP：PSD の半分）
+  // 上の余白は、PSD では3枚のカードでばらばら（53／34／28）だったので 34 にそろえる
   .walk__btn {
     display: flex;
-    width: 362px;
+    width: 363px;
     height: 83px;
-    @include s_margin_top(36);
+    @include s_margin_top(34);
     padding: 0 45px;
     font-size: rem(22);
     letter-spacing: 0.05em;
@@ -772,7 +810,7 @@
       width: 267px;
       min-width: 0;
       height: 60px;
-      margin: element_get_vw(60) auto 0;
+      margin: element_get_vw(96) auto 0;
       padding: 0 40px;
       font-size: rem_sp(32);
 
@@ -784,47 +822,28 @@
     }
   }
 
-  .walk__txt {
-    clear: both;
-    @include s_margin_top(42);
-    @include s_padding_right(80);
-    @include fontNotoMedium;
-    font-size: rem(18);
-    line-height: 1.78;
-    letter-spacing: 0.05em;
-
-    @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(45);
-      padding-right: 0;
-      font-size: rem_sp(28);
-      line-height: 2.07;
-    }
-  }
-
-  // NICO STOP
+  // NICO STOP の紹介（NICO STOP のカードの一番下。上に区切り線）
   .nico {
+    grid-column: 1 / -1;
     display: flex;
-    @include s_width(1201);
-    @include s_margin_top(71);
-    margin-left: auto;
-    margin-right: auto;
-    @include s_padding_top(61);
-    @include s_padding_left(99);
-    @include s_padding_bottom(51);
-    background-color: #fff;
-    border: solid 1px #000;
+    justify-content: space-between;
+    @include s_column_gap(40);
+    @include s_margin_top(46);
+    @include s_padding_top(80);
+    border-top: solid 3px #000;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       flex-direction: column;
-      width: element_get_vw(712);
-      margin-top: element_get_vw(94);
-      padding: element_get_vw(62) element_get_vw(63) element_get_vw(61);
+      margin-top: element_get_vw(87);
+      padding-top: element_get_vw(61);
+      border-top-width: 2px;
     }
   }
 
   .nico__details {
-    flex-shrink: 0;
-    @include s_width(489);
+    flex: 0 1 auto;
+    min-width: 0;
+    @include s_width(740);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: 100%;
@@ -833,8 +852,6 @@
 
   .nico__ttl {
     @include s_width(424);
-    margin-left: auto;
-    margin-right: auto;
 
     img {
       display: block;
@@ -843,6 +860,8 @@
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(503);
+      margin-left: auto;
+      margin-right: auto;
     }
   }
 
@@ -850,31 +869,33 @@
     @include s_margin_top(37);
     @include fontNotoMedium;
     font-size: rem(18);
-    line-height: 2.22;
+    line-height: math.div(40, 18);
     letter-spacing: 0.05em;
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      margin-top: element_get_vw(41);
+      margin-top: element_get_vw(40);
       font-size: rem_sp(28);
-      line-height: 2.07;
+      line-height: math.div(58, 28);
     }
   }
 
   .nico__actions {
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     flex-direction: column;
     align-items: center;
-    @include s_padding_top(96);
+    @include s_margin_right(68);
+    @include s_padding_top(37);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: element_get_vw(47);
+      margin-right: 0;
+      padding-top: element_get_vw(44);
     }
   }
 
   .nico__btn {
     width: 404px;
-    height: 82px;
+    height: 83px;
     padding: 0 67px 0 20px; // 右はアイコンの分（文字とアイコンの間を空ける）
     font-size: rem(18);
     letter-spacing: 0.1em;
@@ -885,7 +906,7 @@
       height: 20px;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: 297px;
+      width: 100%;
       min-width: 0;
       height: 60px;
       padding: 0 40px 0 10px;
