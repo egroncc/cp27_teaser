@@ -5,6 +5,70 @@
 .page-index {
 
   // -----------------------------------------------------------
+  //  木漏れ日の背景（.komorebi）：KV と PHOTO WALK の背景。上下がつながる光の模様（1920×3840）を縦に並べ、
+  //  CSS のアニメーション（transform のみ。JS なし）で下へ流し続ける。1周（画像1枚分）流れたら最初の位置に戻る。
+  //  速さ・周辺減光は、参考のプレビュー（komorebi/imgver。1周 160 秒）に合わせている。
+  //  画像1枚分の高さ（--tile-h）は、枠の幅の 2 倍（画像の比率 1:2）。枠を container にして cqw で指定する
+  //  （vw だとスクロールバーの分だけ画像とずれて、1周したときに跳ねるため）。
+  //  タッチ端末（スマホ・タブレット）では、1/3 の大きさで描いて scale(3) で拡大する。
+  //  iOS Safari は大きな層を見えている部分のまわりしか描かないため、1周して最初に戻る瞬間に一瞬白く点滅する。
+  //  小さく描くと層全体を最初から描いておけるので、点滅しない（2026年12月、iPhone の実機で確認）。
+  //  ぼかした模様なので、拡大しても見た目はほとんど変わらない。PC は点滅しないので、等倍のまま。
+  // -----------------------------------------------------------
+  $KOMOREBI_DURATION: 160s; // 1周（画像1枚分）の秒数
+  $KOMOREBI_SCALE: 3;       // タッチ端末で縮小して描く倍率
+
+  .komorebi {
+    overflow: hidden;
+    container-type: inline-size;
+    background-color: #fff;
+
+    // 周辺減光
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.027) 60%, rgba(0, 0, 0, 0.067) 75%, rgba(0, 0, 0, 0.145) 100%);
+    }
+  }
+
+  .komorebi__tex {
+    --tile-h: 200cqw;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% + var(--tile-h));
+    background: url('../img/top/komorebi-loop.webp') center top / 100% auto repeat-y;
+    animation: komorebi-loop $KOMOREBI_DURATION linear infinite;
+    will-change: transform;
+
+    // タッチ端末：1/3 の大きさで描いて、左上を基準に3倍にする（動かす量も 1/3 にして、拡大後に画像1枚分になる）
+    @media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+      width: calc(100% / #{$KOMOREBI_SCALE});
+      height: calc((100% + var(--tile-h)) / #{$KOMOREBI_SCALE});
+      transform-origin: 0 0;
+      animation-name: komorebi-loop-scaled;
+    }
+
+    // 動きを減らす設定の端末では止める
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  @keyframes komorebi-loop {
+    from { transform: translate3d(0, calc(var(--tile-h) * -1), 0); }
+    to   { transform: translate3d(0, 0, 0); }
+  }
+
+  @keyframes komorebi-loop-scaled {
+    from { transform: scale($KOMOREBI_SCALE) translate3d(0, calc(var(--tile-h) * -1 / #{$KOMOREBI_SCALE}), 0); }
+    to   { transform: scale($KOMOREBI_SCALE) translate3d(0, 0, 0); }
+  }
+
+  // -----------------------------------------------------------
   //  KV：AI のパーツ（背景・写真9枚・文字5つ）を、アートボード 1920×1080 の位置どおりに重ねる。
   //  全体を横幅いっぱいの 16:9 の枠にして、位置・大きさはその枠に対する % で指定する
   //  （1枚画像だったときと同じく、画面幅に合わせて全体が拡大縮小する）。
@@ -34,10 +98,10 @@
     overflow: hidden;
   }
 
+  // 背景：木漏れ日のループ（.komorebi）
   .kv__bg {
     position: absolute;
     inset: 0;
-    width: 100%;
   }
 
   // 写真：3列（幅 400・列の間 10）。写真は元の写真の全体を幅 400 で縦に並べ、間は 10（1920 基準）。
@@ -88,6 +152,13 @@
   .kv__track,
   .kv__set {
     display: flow-root;
+  }
+
+  // KV の画像（写真・文字の SVG）は、幅だけ指定して高さは画像の比率に任せる
+  // （height: auto が無いと、HTML の height 属性の値がそのまま高さになり、縦に引き伸ばされる）
+  .kv__stage img {
+    display: block;
+    height: auto;
   }
 
   .kv__set img {
@@ -565,11 +636,10 @@
   //  PC：PSD 1600px 基準。要素・余白は s_*() で拡大縮小、文字と文字を包む部品（タグ・ラベル・ボタン）は固定サイズ。
   //      カードの中は2列（左に日時、右に写真）。狭い PC 幅（pc_narrow）では、写真と列の間を一段小さくする。
   //      日付と時間はそれぞれ改行させず、その間でだけ改行する。講師名は自由改行。
-  //      背景は PSD の光の模様を1枚にまとめた画像（ぼかしなので1倍）。パララックス（お客さんの要望）として、
-  //      画面1枚分の背景（.walk__bg）を position: sticky で貼り付け、セクションの下端まで来たら一緒に流す。
-  //      画面1枚分の背景はまだ無いので、今は縦長の画像の上の部分を画面いっぱいに見せている（試作）。
+  //      背景は KV と同じ木漏れ日のループ（.komorebi）。パララックス（お客さんの要望）として、
+  //      画面1枚分の背景（.walk__bg-view）を position: sticky で貼り付け、セクションの下端まで来たら一緒に流す。
   //  SP：PSD 750px 基準。文字は rem_sp()、要素は vw。1列（写真はボタンの下）。
-  //      背景は PSD では単色だが、PC と同じ光の模様の画像を同じ sticky で敷いている（2026年12月18日、ユーザー）。
+  //      背景は PSD では単色だが、PC と同じ光の模様を同じ sticky で敷いている（2026年12月18日、ユーザー）。
   // -----------------------------------------------------------
   .walk {
     position: relative;
@@ -585,20 +655,17 @@
     }
   }
 
-  // 背景：枠（.walk__bg）は padding も含めたセクション全体に敷く。中の画面1枚分（::before）を sticky にして、
+  // 背景：枠（.walk__bg）は padding も含めたセクション全体に敷く。中の画面1枚分（.walk__bg-view）を sticky にして、
   // 画面の上に来たら貼り付き、枠の下端（＝セクションの下端）まで来たら一緒に流れていく
   .walk__bg {
     position: absolute;
     inset: 0;
+  }
 
-    &::before {
-      content: "";
-      position: sticky;
-      top: 0;
-      display: block;
-      height: 100vh;
-      background: url('../img/top/walk-bg-pc.webp') center top / cover no-repeat;
-    }
+  .walk__bg-view {
+    position: sticky;
+    top: 0;
+    height: 100vh;
   }
 
   // 背景（sticky で位置が指定された要素）より手前に出す

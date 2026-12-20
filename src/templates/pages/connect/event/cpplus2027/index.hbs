@@ -48,10 +48,11 @@ META_PWA_MODE: false
 <main id="section-contents">
     <section class="kv">
         {{!-- KV：AI（261218_KV/NIKON_KV_2校_ol.ai）から書き出したパーツを、1920×1080 の位置どおりに重ねる。文字はアウトライン済みの SVG --}}
-        {{!-- 写真は3列で、上下に互い違いの自動スクロール（Figma の仕様）。並びは Figma「A案」の右側の列。JS で .kv__set を複製してつなげる。背景の光の動きはまだ --}}
+        {{!-- 写真は3列で、上下に互い違いの自動スクロール（Figma の仕様）。並びは Figma「A案」の右側の列。JS で .kv__set を複製してつなげる --}}
+        {{!-- 背景は木漏れ日の光の模様のループ（.komorebi。CSS のアニメーションのみ） --}}
         {{!-- SP の KV はまだデザインが無いため、PC の構成をそのまま縮小して表示している --}}
         <div class="kv__stage">
-            <img class="kv__bg" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/bg.webp" width="3840" height="2160" alt="">
+            <div class="kv__bg komorebi"><div class="komorebi__tex"></div></div>
             <div class="kv__photos">
                 <div class="kv__col kv__col--1">
                     <div class="kv__track">
@@ -193,8 +194,8 @@ META_PWA_MODE: false
 
 
     <section class="walk" id="cp-topic">
-        {{!-- 背景の光の模様（PC のみ）。画面の上に来たら貼り付き、セクションの下端で一緒に流れていく（position: sticky） --}}
-        <div class="walk__bg"></div>
+        {{!-- 背景の光の模様（KV と同じ木漏れ日のループ）。画面の上に来たら貼り付き、セクションの下端で一緒に流れていく（position: sticky） --}}
+        <div class="walk__bg"><div class="walk__bg-view komorebi"><div class="komorebi__tex"></div></div></div>
         <h2 class="walk__ttl">
             <span class="walk__ttl-en">PHOTO WALK &amp;<br class="u-sp"> WORKSHOP</span>
             <span class="walk__ttl-jp">フォトウォーク&amp;ワークショップ</span>
