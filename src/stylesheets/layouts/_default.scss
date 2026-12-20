@@ -957,7 +957,7 @@ p {
     width: 20px;
     height: 20px;
     margin: auto 0;
-    background-image: url('../img/icon/ico-blank-w.webp');
+    background-image: url('../img/common/icon/ico-blank-w.webp');
     background-repeat: no-repeat;
     background-size: contain;
   }
@@ -1314,7 +1314,7 @@ p {
     @include s_width(17);
     @include s_height(17);
     content: '';
-    background-image: url('../img/icon/ico-blank.webp');
+    background-image: url('../img/common/icon/ico-blank.webp');
     background-repeat: no-repeat;
     background-size: contain;
 
@@ -1338,7 +1338,7 @@ p {
     @include s_width(17);
     @include s_height(17);
     content: '';
-    background-image: url('../img/icon/ico-blank-w.webp');
+    background-image: url('../img/common/icon/ico-blank-w.webp');
     background-repeat: no-repeat;
     background-size: contain;
 

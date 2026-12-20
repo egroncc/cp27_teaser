@@ -32,12 +32,6 @@
     width: 100%;
     aspect-ratio: #{$KV_W} / #{$KV_H};
     overflow: hidden;
-
-    // 幅は各パーツで指定する（ここで width を指定すると、詳細度で各パーツの幅に勝ってしまう）
-    img {
-      display: block;
-      height: auto;
-    }
   }
 
   .kv__bg {
@@ -603,7 +597,7 @@
       top: 0;
       display: block;
       height: 100vh;
-      background: url('../img/walk-bg-pc.webp') center top / cover no-repeat;
+      background: url('../img/top/walk-bg-pc.webp') center top / cover no-repeat;
     }
   }
 
@@ -1174,11 +1168,11 @@
   }
 
   .sns-gallery__btn--x::before {
-    background-image: url('../img/icon/ico-x-w.svg');
+    background-image: url('../img/common/icon/ico-x-w.svg');
   }
 
   .sns-gallery__btn--insta::before {
-    background-image: url('../img/icon/ico-insta-w.svg');
+    background-image: url('../img/common/icon/ico-insta-w.svg');
   }
 
 

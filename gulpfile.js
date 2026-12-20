@@ -601,10 +601,12 @@ const watchAPI = () => watch(paths.modules.api.watch, apiDirectory)
 
 // task setting
 let buildTask, setupTask, taskDefault
+// ビルドの最初に出力先（htdocs）を空にする。src に無いファイル（作業用の HTML、消した画像、昔のディレクトリなど）が
+// 出力先に残って、そのまま納品されないようにするため（2026年12月）。.htaccess も importData で毎回作りなおされる
 if(webConfig.PURGE_CSS) {
-  buildTask = series(importData, libraryCopy, templates, stylesheets, javascripts, images, purgeCSSMain)
+  buildTask = series(removeDirectory, importData, libraryCopy, templates, stylesheets, javascripts, images, purgeCSSMain)
 } else {
-  buildTask = series(importData, libraryCopy, templates, stylesheets, javascripts, images)
+  buildTask = series(removeDirectory, importData, libraryCopy, templates, stylesheets, javascripts, images)
 }
 const watchTask = parallel(browserSyncInit, watchTemplates, watchStylesheets, watchJavascripts, watchImages)
 
