@@ -2,6 +2,9 @@
 @use "../../common/stylesheets/_config" as *;
 @use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin を参照
 
+$HEADER_HEIGHT_SP: 70px;
+$HAMBURGER_SIZE: 44px;
+
 .header {
   width: 100%;
   // &.is-fixed {
@@ -12,7 +15,7 @@
 
 // PC：PSD（1600px）の数値を px で固定（昨年同様、ヘッダーは拡大しない）。
 //     1081〜1299px（mq('sm')）だけ、横幅が足りなくなるので余白とタイトル画像を縮める。
-// SP：PSD（750px）の半分の px で固定。
+// SP：40px のロゴの上下に 15px ずつ余白を確保する。
 .header__content {
   display: flex;
   justify-content: flex-start;
@@ -29,7 +32,7 @@
     padding-right: 30px;
   }
   @include RESPONSIVE('SP', $MIN_WIDTH) {
-    height: 60px;
+    height: $HEADER_HEIGHT_SP;
     padding-left: 20px;
     padding-right: 0;
     border-bottom: none;
@@ -39,8 +42,8 @@
 .header__logo {
   flex-shrink: 0;
   display: block;
-  width: 70px;
-  height: 70px;
+  width: 68px;
+  height: 68px;
   transition: opacity 200ms 0s ease-out;
 
   img {
@@ -166,11 +169,12 @@
     justify-content: flex-end;
     align-items: center;
   }
+  // 項目は5つ（12/21〜）。1600px で間隔 50px。狭い画面では入りきらないので、間隔を画面幅に合わせて縮める
   li + li {
-    margin-left: 50px;
+    margin-left: clamp(30px, calc((100vw - 1200px) / 4), 50px);
 
     @include mq('sm') {
-      margin-left: 30px;
+      margin-left: 20px;
     }
   }
   a {
@@ -179,6 +183,8 @@
     font-size: rem(14);
     line-height: 1.5;
     letter-spacing: 0.2em;
+    text-align: center; // 「フォトウォーク&ワークショップ」は & で改行して2段
+    white-space: nowrap;
     text-decoration: none;
     transition: opacity 200ms 0s ease-out;
 
@@ -212,9 +218,9 @@
   // 三本線は PSD どおり幅 24px・間隔 6px。押しやすいようにボタンは 44px 角にする
   @include RESPONSIVE('SP', $MIN_WIDTH) {
     display: block;
-    width: 44px;
-    height: 44px;
-    top: 8px;
+    width: $HAMBURGER_SIZE;
+    height: $HAMBURGER_SIZE;
+    top: math.div($HEADER_HEIGHT_SP - $HAMBURGER_SIZE, 2);
     right: 10px;
   }
 }

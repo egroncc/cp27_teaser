@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "sass:map";
 @use "../../common/stylesheets/_config" as *;
 @use "../layouts/default" as *; // fontNoto* / fontInter* などの mixin を参照
 
@@ -128,20 +129,20 @@
 
     @each $no, $col in $KV_COLS {
       $set: 0;
-      @each $h in map-get($col, heights) {
+      @each $h in map.get($col, heights) {
         $set: $set + $h + $KV_PHOTO_GAP;
       }
 
       &--#{$no} {
-        left: math.percentage(math.div(map-get($col, x), $KV_W));
+        left: math.percentage(math.div(map.get($col, x), $KV_W));
 
         .kv__track {
           // margin の % は幅（400）が基準
-          margin-top: math.percentage(math.div(map-get($col, start), 400));
+          margin-top: math.percentage(math.div(map.get($col, start), 400));
         }
 
         &.is-loop .kv__track {
-          animation: kv-scroll-#{map-get($col, dir)} #{math.div(math.round(math.div($set, $KV_SPEED) * 10), 10)}s linear infinite;
+          animation: kv-scroll-#{map.get($col, dir)} #{math.div(math.round(math.div($set, $KV_SPEED) * 10), 10)}s linear infinite;
         }
       }
     }
@@ -649,7 +650,8 @@
     @include s_padding_bottom(78);
 
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      padding-top: sp_space(85);
+      // 固定メニューボタンの下端（57px）から見出しまで、背景内で8px空ける。
+      padding-top: 65px;
       padding-bottom: sp_space(156);
       background: #f2f4f5;
     }
@@ -1163,14 +1165,14 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 1504 / 701;
+      aspect-ratio: 3000 / 1400;
       object-fit: cover;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(712);
 
       img {
-        aspect-ratio: 712 / 1098;
+        aspect-ratio: 1420 / 2200;
       }
     }
   }
@@ -1381,18 +1383,20 @@
       height: auto;
     }
 
-    // 別窓アイコンの大きさと位置（PSD に合わせて共通クラスの値を上書き）
+    // 別窓アイコンの大きさと位置（共通クラスの値を上書き）
+    // ニコン カレッジのバナーの右下にある黄色い枠（角の線）に重ならないように、線の内側に置く。
+    // 2つのバナーとも同じ位置（2026年12月、ユーザー）。PSD は右 10・下 9 で、線に重なっていた
     &::after {
       @include s_width(20);
       @include s_height(20);
-      @include s_right(10);
-      @include s_bottom(9);
+      @include s_right(20);
+      @include s_bottom(20);
 
       @include RESPONSIVE('SP', $MIN_WIDTH) {
         width: element_get_vw(21);
         height: element_get_vw(21);
-        right: element_get_vw(6);
-        bottom: element_get_vw(9);
+        right: element_get_vw(24);
+        bottom: element_get_vw(24);
       }
     }
   }
@@ -1732,7 +1736,7 @@
       height: auto;
     }
     @include RESPONSIVE('SP', $MIN_WIDTH) {
-      width: element_get_vw(529);
+      width: element_get_vw(530);
       margin-top: sp_space(30);
       pointer-events: auto;
     }

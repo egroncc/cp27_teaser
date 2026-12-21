@@ -88,6 +88,7 @@ class Index {
 
     // キーは遷移先の id（href="#cp-xxx"）
     const offsetsPC = {
+      'cp-theme': 50,
       'cp-topic': 50,
       'cp-stage': 50,
       'cp-news': 50,
@@ -95,7 +96,7 @@ class Index {
     };
 
     const offsetsSP = {
-      'cp-topic': 80,
+      'cp-theme': 80,
       'cp-stage': 80,
       'cp-news': 80,
       'cp-summary': 30,
@@ -132,16 +133,13 @@ class Index {
           endOffset = (curOffset / 750) * window.innerWidth;
         }
 
-        const paddingTop = parseInt(
-          getComputedStyle(targetEl).paddingTop || '0',
-          10
-        );
-
-        // jQueryの offset().top 相当（ドキュメント上の位置）
-        let offset =
-          targetEl.getBoundingClientRect().top + window.pageYOffset + paddingTop;
-
-        offset = offset - endOffset;
+        // SPのPHOTO WALKは背景の先頭に合わせ、見出しの余白はCSSに任せる。
+        let offset = targetEl.getBoundingClientRect().top + window.pageYOffset;
+        if (!(this.getSmallSize() && target === 'cp-topic')) {
+          offset += parseInt(getComputedStyle(targetEl).paddingTop || '0', 10) - endOffset;
+        }
+        // 「トップ」はページの一番上へ
+        if (target === 'cp-top') offset = 0;
 
         const docHeight =
           document.documentElement.scrollHeight || document.body.scrollHeight;

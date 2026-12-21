@@ -15,19 +15,21 @@ NAMESPACE: article
 META_CHARSET: UTF-8
 META_ROBOTS: index,follow
 META_VIEWPORT: width=device-width,initial-scale=1,minimum-scale=1,shrink-to-fit=no,viewport-fit=cover
-META_TITLE: CP+2026ニコンイベントのご案内 | ニコン
+# NIJ確認中の仮原稿（12/25確定予定）
+META_TITLE: "CP+2027 ニコンブースのご案内 | イベント | ニコン"
 META_SHARE_TITLE:
 META_KEYWORDS:
-META_DESCRIPTION: "ZRやZ5IIをはじめNIKKOR Zレンズなど、さまざまな撮影体験ができるニコンブースをお楽しみください！"
+META_DESCRIPTION: "Z70やZ5IICをはじめNIKKOR Zレンズなど、さまざまな撮影体験ができるニコンブースをお楽しみください！"
 META_SHARE_DESCRIPTION:
-META_TWITTER_DESCRIPTION:
+META_TWITTER_HASHTAGS: "#ニコンCPプラス2027 #ニコンイベント"
 META_AUTHOR:
 META_COPYRIGHT:
 META_APPLE_ICON: favicon.png
 META_ICON: favicon.png
 META_XHTML_ICON: favicon.ico
 META_FACEBOOK: true
-META_FACEBOOK_IMAGE: ogp_image.png
+# 2027年版の画像支給後に img/common/ 配下のファイル名を指定（1200×630 PNG）
+META_FACEBOOK_IMAGE:
 META_FACEBOOK_LOCALE: ja_JP
 META_FACEBOOK_ID:
 META_TWITTER: true
@@ -46,7 +48,7 @@ META_PWA_MODE: false
 
 
 <main id="section-contents">
-    <section class="kv">
+    <section class="kv" id="cp-top">
         {{!-- KV：AI（261218_KV/NIKON_KV_2校_ol.ai）から書き出したパーツを、1920×1080 の位置どおりに重ねる。文字はアウトライン済みの SVG --}}
         {{!-- 写真は3列で、上下に互い違いの自動スクロール（Figma の仕様）。並びは Figma「A案」の右側の列。JS で .kv__set を複製してつなげる --}}
         {{!-- 背景は木漏れ日の光の模様のループ（.komorebi。CSS のアニメーションのみ） --}}
@@ -100,12 +102,12 @@ META_PWA_MODE: false
                 </div>
             </div>
             <h1 class="kv__ttl">
-                <img class="kv__logo" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/logo.svg" width="452" height="377" alt="NIKON MEETUP">
-                <img class="kv__cp" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/cp2027.svg" width="452" height="91" alt="at CP+2027">
+                <img class="kv__logo" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/logo.webp" width="452" height="377" alt="NIKON MEETUP">
+                <img class="kv__cp" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/cp2027.webp" width="452" height="91" alt="at CP+2027">
             </h1>
-            <p class="kv__date"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/date.svg" width="448" height="43" alt="2027.2.25 - 2.28"></p>
-            <p class="kv__catch"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/catch.svg" width="1178" height="78" alt="出会いを楽しむ。世界が広がる。"></p>
-            <p class="kv__badge"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/badge.svg" width="620" height="94" alt="CAMERA &amp; IMAGING SHOW 2027 NIKON BOOTH"></p>
+            <p class="kv__date"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/date.webp" width="448" height="43" alt="2027.2.25 - 2.28"></p>
+            <p class="kv__catch"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/catch.webp" width="1178" height="78" alt="出会いを楽しむ。世界が広がる。"></p>
+            <p class="kv__badge"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/badge.webp" width="620" height="94" alt="CAMERA &amp; IMAGING SHOW 2027 NIKON BOOTH"></p>
         </div>
     </section>
 
@@ -131,7 +133,7 @@ META_PWA_MODE: false
                     </div>
                 </div>
                 <div class="pickup__main-heading">
-                    <div class="pickup__gallery">
+                    <div class="pickup__gallery" id="cp-theme">
                         <h3 class="pickup__gallery-ttl">
                             <span class="pickup__gallery-theme">Theme</span>
                             <img class="pickup__gallery-logo" src="/{{ ASSETS_DIR.MAIN }}img/top/statement-logo.svg" width="626" height="50" loading="lazy" alt="NIKON MEETUP">
@@ -166,24 +168,8 @@ META_PWA_MODE: false
                     <li class="pickup__slide">
                         <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-6.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
                     </li>
-
                     <li class="pickup__slide">
-                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-1.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
-                    </li>
-                    <li class="pickup__slide">
-                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-2.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
-                    </li>
-                    <li class="pickup__slide">
-                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-3.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
-                    </li>
-                    <li class="pickup__slide">
-                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-4.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
-                    </li>
-                    <li class="pickup__slide">
-                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-5.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
-                    </li>
-                    <li class="pickup__slide">
-                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-6.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
+                        <figure><img src="/{{ ASSETS_DIR.MAIN }}img/top/slide-7.webp" loading="lazy" alt="昨年の会場内の様子"></figure>
                     </li>
                 </ul>
             </div>
@@ -202,7 +188,6 @@ META_PWA_MODE: false
         </h2>
 
         <div class="walk__list">
-            {{!-- 申込期間の終了日（2月x日(xx)）は PSD のダミー。内容が届いたら差し替える --}}
             <article class="walk__item">
                 <h3 class="walk__item-ttl">GENIC</h3>
                 <p class="walk__item-txt">GENIC meets Nikon vol.39『Nikon Creatorsワークショップ＆フォトウォーク』<br class="u-pc">Nikon Zシリーズを愛用するクリエイターと、Z5IIまたはZfで撮影を楽しむイベントです。</p>
@@ -225,17 +210,17 @@ META_PWA_MODE: false
                         <ul class="walk-sche__list">
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>15:15〜16:00</span></p>
-                                <p class="walk-sche__teacher">講師：藤沢 一</p>
+                                <p class="walk-sche__teacher">講師：藤澤一</p>
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月28日(日)</span> <span>10:15〜11:00</span></p>
-                                <p class="walk-sche__teacher">講師：古性 のち</p>
+                                <p class="walk-sche__teacher">講師：古性のち</p>
                             </li>
                         </ul>
                     </div>
                     <dl class="walk-period">
                         <dt class="walk-period__label">参加申込期間</dt>
-                        <dd class="walk-period__date"><span>2027年1月20日(水)</span> <span>〜2月x日(xx)</span></dd>
+                        <dd class="walk-period__date"><span>2027年1月20日(水)</span><span>17:00～1月31日(日)</span></dd>
                     </dl>
                     {{!-- リンク先は昨年の申込フォームのまま。今年の URL が届いたら差し替える --}}
                     <a href="https://forms.gle/G4AQprzu5gDt89kFA" target="_blank" rel="noopener noreferrer" class="cp-btn walk__btn">参加申込はこちら</a>
@@ -249,11 +234,10 @@ META_PWA_MODE: false
 
             <article class="walk__item walk__item--plaza">
                 <h3 class="walk__item-ttl">ニコンプラザ &amp;<br class="u-sp"> ニコン カレッジ</h3>
-                {{!-- 説明文は PSD のダミー。内容が届いたら差し替える --}}
-                <p class="walk__item-txt">説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。<br class="u-pc">説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
+                <p class="walk__item-txt">ニコンプラザ東京・大阪で開催しているミラーレスカメラを体験したい方向けのワークショップ「First STEPS」と、全国7都市で開催している写真に関するさまざまなお悩みや目的に寄り添った写真講座「ニコン カレッジ」がCP+会場に登場！</p>
                 <div class="walk__item-body">
                     <div class="walk-sche">
-                        <p class="walk-sche__tags"><span class="walk-sche__tag">First STEPS -CP+2027出張版-</span><span class="walk-sche__tag walk-sche__tag--sub">初心者向け</span></p>
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">First STEPS -CP+2027 出張版-</span><span class="walk-sche__tag walk-sche__tag--sub">初心者向け</span></p>
                         <ul class="walk-sche__list">
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月25日(木)</span> <span>14:30〜15:15</span></p>
@@ -261,7 +245,7 @@ META_PWA_MODE: false
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>15:00〜15:45</span></p>
-                                <p class="walk-sche__teacher">講師：Yuri</p>
+                                <p class="walk-sche__teacher">講師：鎌田風花</p>
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>12:35〜13:20</span></p>
@@ -269,26 +253,26 @@ META_PWA_MODE: false
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月28日(日)</span> <span>15:35〜16:20</span></p>
-                                <p class="walk-sche__teacher">講師：鎌田風花</p>
+                                <p class="walk-sche__teacher">講師：Yuri</p>
                             </li>
                         </ul>
                     </div>
                     <div class="walk-sche">
-                        <p class="walk-sche__tags"><span class="walk-sche__tag">WORKSHOP</span></p>
+                        <p class="walk-sche__tags"><span class="walk-sche__tag">ニコン カレッジ -CP+2027 出張版-</span></p>
                         <ul class="walk-sche__list">
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月25日(木)</span> <span>12:45〜13:30</span></p>
-                                <p class="walk-sche__teacher">講師：コムロ ミホ</p>
+                                <p class="walk-sche__teacher">講師：コムロミホ</p>
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>16:45〜17:30</span></p>
-                                <p class="walk-sche__teacher">講師：コムロ ミホ</p>
+                                <p class="walk-sche__teacher">講師：コムロミホ</p>
                             </li>
                         </ul>
                     </div>
                     <dl class="walk-period">
                         <dt class="walk-period__label">参加申込期間</dt>
-                        <dd class="walk-period__date"><span>2027年1月20日(水)</span> <span>〜2月x日(xx)</span></dd>
+                        <dd class="walk-period__date"><span>2027年1月20日(水)</span><span>～2月14日(日)</span></dd>
                     </dl>
                     {{!-- リンク先が未定。URL が届いたら差し替える --}}
                     <a href="#" target="_blank" rel="noopener noreferrer" class="cp-btn walk__btn">参加申込はこちら</a>
@@ -299,7 +283,7 @@ META_PWA_MODE: false
                     </figure>
                     <figure class="walk__image">
                         {{!-- 仮画像（placehold.jp・表示サイズの等倍）。本番の画像（2倍の 1006×906）が届いたら差し替える --}}
-                        <img src="https://placehold.jp/503x453.png" width="503" height="453" loading="lazy" alt="仮画像">
+                        <img src="https://placehold.jp/503x453.png" width="503" height="453" loading="lazy" alt="ニコン カレッジ -CP+2027 出張版-">
                     </figure>
                 </div>
             </article>
@@ -313,17 +297,17 @@ META_PWA_MODE: false
                         <ul class="walk-sche__list">
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>12:00〜14:30(仮)</span></p>
-                                <p class="walk-sche__teacher">講師：甘夏 蜜柑、Kimura Hinami、たいせい</p>
+                                <p class="walk-sche__teacher">講師：甘夏蜜柑、KimuraHinami、たいせい</p>
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>12:00〜14:30(仮)</span></p>
-                                <p class="walk-sche__teacher">講師：小春ハルカ、tomosaki、Fujikawa Hinano</p>
+                                <p class="walk-sche__teacher">講師：小春ハルカ、tomosaki、FujikawaHinano</p>
                             </li>
                         </ul>
                     </div>
                     <dl class="walk-period">
                         <dt class="walk-period__label">参加申込期間</dt>
-                        <dd class="walk-period__date"><span>2027年1月20日(水)</span> <span>〜2月x日(xx)</span></dd>
+                        <dd class="walk-period__date"><span>2027年1月20日(水)</span><span>～2月1日(月)</span></dd>
                     </dl>
                     {{!-- リンク先は昨年の申込ページのまま。今年の URL が届いたら差し替える --}}
                     <a href="/nicostop/entry/event/cpphotowalk/2026/01/22/1" target="_blank" class="cp-btn walk__btn">参加申込はこちら</a>
@@ -357,9 +341,9 @@ META_PWA_MODE: false
     <div class="sns-gallery">
         {{!-- バナーは昨年（2026）の画像のまま。今年の画像が届いたら差し替える --}}
         <picture class="sns-gallery__image">
-            <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-sp.webp" width="1065" height="1643">
-            <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="2998" height="1396">
-            <img src="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="2998" height="1396" loading="lazy" alt="SNS GALLERY 2026 『Color of my life』">
+            <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-sp.webp" width="1420" height="2200">
+            <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="3000" height="1400">
+            <img src="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="3000" height="1400" loading="lazy" alt="SNS GALLERY 2027 『One Frame, One Story』">
         </picture>
         <div class="sns-gallery__btns">
             <a href="https://x.com/nikon_chan" target="_blank" rel="noopener noreferrer" class="cp-btn sns-gallery__btn sns-gallery__btn--x">Xでご応募の方はこちら</a>
@@ -441,18 +425,17 @@ META_PWA_MODE: false
     </section>
 
     <section class="bnrs" id="cp-news">
-        <a href="https://nij.nikon.com/shop/" target="_blank" rel="noopener noreferrer" class="bnrs__direct ico-blank--black"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-direct.webp" width="1920" height="720" loading="lazy" alt="公式オンラインショップ ニコンダイレクト"></a>
-        {{!-- 中身（画像・見出し・説明文）は昨年のティザーのまま。PSD は昨年の開催前の情報なので使わない。今年の内容が届いたら差し替える --}}
+        <a href="/shop/" target="_blank" class="bnrs__direct ico-blank--black"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-direct.webp" width="1920" height="720" loading="lazy" alt="公式オンラインショップ ニコンダイレクト"></a>
         <ul class="bnrs__list">
             <li class="bnrs__item">
                 <h3 class="bnrs__ttl">ニッコールクラブ会員募集中</h3>
-                <a href="https://nij.nikon.com/activity/nikkor/" target="_blank" rel="noopener noreferrer" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-club-member.webp" width="1280" height="720" loading="lazy" alt="ニッコールクラブ"></a>
-                <p class="bnrs__desc">ニコンのカメラおよびニッコールレンズをご愛用の方なら、<br class="u-pc">どなたでもご入会いただくことができます。</p>
+                <a href="/activity/nikkor/" target="_blank" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-club-member.webp" width="1164" height="656" loading="lazy" alt="ニッコールクラブ"></a>
+                <p class="bnrs__desc">ニッコールクラブは、撮る楽しさと成長の喜びを広げながら、あなたの「撮りたい」に寄り添い続けるコミュニティです。</p>
             </li>
             <li class="bnrs__item">
-                <h3 class="bnrs__ttl">-Nikon Presents-<br>Vertical Movie Award 2026</h3>
-                <a href="https://site.vook.vc/nikon-vertical-movie-award/2026" target="_blank" rel="noopener noreferrer" class="bnrs__pic ico-blank--white bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-award-2026.webp" width="1274" height="718" loading="lazy" alt="縦型動画アワードのイメージカット"></a>
-                <p class="bnrs__desc">5年目となる縦型動画アワードのテーマは<br class="u-sp"><span>「PULSE ―心動く瞬間―」</span><br>3月1日 会場で受賞者を発表！</p>
+                <h3 class="bnrs__ttl">写真教室「ニコン カレッジ」申込受付中</h3>
+                <a href="/learn/nikoncollege/" target="_blank" class="bnrs__pic ico-blank--white bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-college.webp" width="1166" height="656" loading="lazy" alt="ニコン カレッジ"></a>
+                <p class="bnrs__desc">写真に関するさまざまなお悩みや目的に寄り添った多彩な講座を、全国7都市で開講しています。</p>
             </li>
         </ul>
     </section>
@@ -491,11 +474,11 @@ META_PWA_MODE: false
 
             <div class="booth">
                 <h3 class="booth__ttl">ブース位置</h3>
-                {{!-- PC は PSD の新しいマップ。SP 用のマップはまだ無いので仮画像（placehold.jp・表示サイズの等倍）。届いたら booth-2027-sp.webp（2倍の 1058×676）に差し替える --}}
+                {{!-- PC・SP とも PSD の新しいマップ（SP は SP の PSD のスマートオブジェクトから幅 530 の2倍で書き出し） --}}
                 {{!-- SP はタップで拡大できるように、PC 用のマップを別窓で開く --}}
-                <a href="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" target="_blank" rel="noopener noreferrer" class="booth__map">
+                <a href="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" target="_blank" class="booth__map">
                     <picture>
-                        <source media="(max-width: 1080px)" srcset="https://placehold.jp/265x169.png" width="265" height="169">
+                        <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-sp.webp" width="1060" height="716">
                         <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" width="2400" height="1132">
                         <img src="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" width="2400" height="1132" loading="lazy" alt="ニコンブースの場所を示した会場マップ">
                     </picture>

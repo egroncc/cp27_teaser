@@ -4,24 +4,21 @@
 <meta charset="{{ META_CHARSET }}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-{{!--
-  ▼ meta 情報は CMS（UNITE）側で設定するため出力しない（CMS 登録時の参考用に残しておく）
+{{!-- テスト確認用。CMS登録時はhead内の情報をUNITE側で設定する --}}
 <title>{{ META_TITLE }}</title>
 <meta name="description" content="{{ META_DESCRIPTION }}">
-<meta name="format-detection" content="email=no">
-<meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ META_TITLE }}">
 <meta property="og:description" content="{{ META_DESCRIPTION }}">
 <meta property="og:url" content="{{ WEB_SITE_URL }}">
 <meta property="og:site_name" content="ニコンイメージングジャパン">
-<meta property="og:image" content="https://nij.nikon.com/{{ ASSETS_DIR.MAIN }}img/common/ogp.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="{{ META_TWITTER_CARD }}">
 <meta name="twitter:title" content="{{ META_TITLE }}">
-<meta name="twitter:description" content="{{ META_DESCRIPTION }} #ニコンCPプラス2026 #ニコンイベント">
-<link rel="icon" href="https://nij.nikon.com/favicon.ico">
-<meta name='robots' content='max-image-preview:large'>
---}}
+<meta name="twitter:description" content="{{ META_DESCRIPTION }} {{ META_TWITTER_HASHTAGS }}">
+{{#if META_FACEBOOK_IMAGE}}
+<meta property="og:image" content="{{ WEB_BASE_URL }}{{ ASSETS_DIR.MAIN }}img/common/{{ META_FACEBOOK_IMAGE }}?v={{ CACHE_VERSION }}">
+<meta name="twitter:image" content="{{ WEB_BASE_URL }}{{ ASSETS_DIR.MAIN }}img/common/{{ META_FACEBOOK_IMAGE }}?v={{ CACHE_VERSION }}">
+{{/if}}
 
 <!-- ▼ ページ固有の CSS / JS ここから -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
