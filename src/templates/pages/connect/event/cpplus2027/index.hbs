@@ -15,8 +15,8 @@ NAMESPACE: article
 META_CHARSET: UTF-8
 META_ROBOTS: index,follow
 META_VIEWPORT: width=device-width,initial-scale=1,minimum-scale=1,shrink-to-fit=no,viewport-fit=cover
-# NIJ確認中の仮原稿（12/25確定予定）
-META_TITLE: "CP+2027 ニコンブースのご案内 | イベント | ニコン"
+# NIJ確認中の仮原稿（12/25確定予定）。末尾の「 | ニコン」は CMS が自動で付けるので書かない
+META_TITLE: "CP+2027 ニコンブースのご案内 | イベント"
 META_SHARE_TITLE:
 META_KEYWORDS:
 META_DESCRIPTION: "Z70やZ5IICをはじめNIKKOR Zレンズなど、さまざまな撮影体験ができるニコンブースをお楽しみください！"
@@ -49,65 +49,63 @@ META_PWA_MODE: false
 
 <main id="section-contents">
     <section class="kv" id="cp-top">
-        {{!-- KV：AI（261218_KV/NIKON_KV_2校_ol.ai）から書き出したパーツを、1920×1080 の位置どおりに重ねる。文字はアウトライン済みの SVG --}}
-        {{!-- 写真は3列で、上下に互い違いの自動スクロール（Figma の仕様）。並びは Figma「A案」の右側の列。JS で .kv__set を複製してつなげる --}}
+        {{!-- KV：AI（261222_KV/NIKON_KV_2校_ol.ai）から書き出したパーツを、1920×1080 の位置どおりに重ねる。文字は 2.5倍の WebP --}}
+        {{!-- 写真は3列で、上下に互い違いの自動スクロール（Figma の仕様）。並びは 261222 版の AI の PC のアートボード（枠の外の写真も含めて3列×8枚）。JS で .kv__set を複製してつなげる --}}
         {{!-- 背景は木漏れ日の光の模様のループ（.komorebi。CSS のアニメーションのみ） --}}
-        {{!-- SP の KV はまだデザインが無いため、PC の構成をそのまま縮小して表示している --}}
+        {{!-- SP は 750×1000 の専用レイアウト（写真が上・文字が下）。写真の並びも PC と違うので、同じ場所の画像を picture で出し分ける --}}
         <div class="kv__stage">
             <div class="kv__bg komorebi"><div class="komorebi__tex"></div></div>
             <div class="kv__photos">
                 <div class="kv__col kv__col--1">
                     <div class="kv__track">
                         <div class="kv__set">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-01.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-02.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-03.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-04.webp" width="800" height="450" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-05.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-06.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-07.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-08.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-09.webp" width="800" height="533" alt="">
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-01.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-01.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-02.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-02.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-03.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-03.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-04.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-04.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-05.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-05.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-06.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-06.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-07.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-07.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-1-08.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-1-08.webp" width="800" height="533" alt=""></picture>
                         </div>
                     </div>
                 </div>
                 <div class="kv__col kv__col--2">
                     <div class="kv__track">
                         <div class="kv__set">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-01.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-02.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-03.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-04.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-05.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-06.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-07.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-08.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-09.webp" width="800" height="533" alt="">
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-01.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-01.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-02.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-02.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-03.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-03.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-04.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-04.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-05.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-05.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-06.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-06.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-07.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-07.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-2-08.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-2-08.webp" width="800" height="533" alt=""></picture>
                         </div>
                     </div>
                 </div>
                 <div class="kv__col kv__col--3">
                     <div class="kv__track">
                         <div class="kv__set">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-01.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-02.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-03.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-04.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-05.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-06.webp" width="800" height="1200" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-07.webp" width="800" height="533" alt="">
-                            <img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-08.webp" width="800" height="533" alt="">
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-01.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-01.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-02.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-02.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-03.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-03.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-04.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-04.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-05.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-05.webp" width="800" height="1200" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-06.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-06.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-07.webp" width="494" height="329"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-07.webp" width="800" height="533" alt=""></picture>
+                            <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-sp-3-08.webp" width="494" height="741"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/photo-3-08.webp" width="800" height="1200" alt=""></picture>
                         </div>
                     </div>
                 </div>
             </div>
             <h1 class="kv__ttl">
-                <img class="kv__logo" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/logo.webp" width="452" height="377" alt="NIKON MEETUP">
-                <img class="kv__cp" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/cp2027.webp" width="452" height="91" alt="at CP+2027">
+                <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/logo-sp.webp" width="1308" height="105"><img class="kv__logo" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/logo.webp" width="452" height="377" alt="NIKON MEETUP"></picture>
+                <picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/cp2027-sp.webp" width="1308" height="119"><img class="kv__cp" src="/{{ ASSETS_DIR.MAIN }}img/top/kv/cp2027.webp" width="452" height="91" alt="at CP+2027"></picture>
             </h1>
-            <p class="kv__date"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/date.webp" width="448" height="43" alt="2027.2.25 - 2.28"></p>
-            <p class="kv__catch"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/catch.webp" width="1178" height="78" alt="出会いを楽しむ。世界が広がる。"></p>
-            <p class="kv__badge"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/badge.webp" width="620" height="94" alt="CAMERA &amp; IMAGING SHOW 2027 NIKON BOOTH"></p>
+            <p class="kv__date"><picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/date-sp.webp" width="469" height="47"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/date.webp" width="448" height="43" alt="2027.2.25 - 2.28"></picture></p>
+            <p class="kv__catch"><picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/catch-sp.webp" width="793" height="53"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/catch.webp" width="1178" height="78" alt="出会いを楽しむ。世界が広がる。"></picture></p>
+            <p class="kv__badge"><picture><source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/kv/badge-sp.webp" width="643" height="77"><img src="/{{ ASSETS_DIR.MAIN }}img/top/kv/badge.webp" width="620" height="94" alt="CAMERA &amp; IMAGING SHOW 2027 NIKON BOOTH"></picture></p>
         </div>
     </section>
 
@@ -297,11 +295,11 @@ META_PWA_MODE: false
                         <ul class="walk-sche__list">
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月26日(金)</span> <span>12:00〜14:30(仮)</span></p>
-                                <p class="walk-sche__teacher">講師：甘夏蜜柑、KimuraHinami、たいせい</p>
+                                <p class="walk-sche__teacher">講師：甘夏蜜柑、<span class="walk-sche__name">Kimura Hinami</span>、たいせい</p>
                             </li>
                             <li>
                                 <p class="walk-sche__date"><span>2027年2月27日(土)</span> <span>12:00〜14:30(仮)</span></p>
-                                <p class="walk-sche__teacher">講師：小春ハルカ、tomosaki、FujikawaHinano</p>
+                                <p class="walk-sche__teacher">講師：小春ハルカ、tomosaki、<span class="walk-sche__name">Fujikawa hinano</span></p>
                             </li>
                         </ul>
                     </div>

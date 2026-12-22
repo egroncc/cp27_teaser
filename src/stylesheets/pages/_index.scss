@@ -73,11 +73,14 @@
   //  KV：AI のパーツ（背景・写真9枚・文字5つ）を、アートボード 1920×1080 の位置どおりに重ねる。
   //  全体を横幅いっぱいの 16:9 の枠にして、位置・大きさはその枠に対する % で指定する
   //  （1枚画像だったときと同じく、画面幅に合わせて全体が拡大縮小する）。
-  //  SP はデザインがまだ無いので、PC の構成をそのまま縮小している。
+  //  SP は 750×1000 の専用レイアウト（写真が上・文字が下。12/22 にお客さんが決定）。考え方は PC と同じで、
+  //  750×1000 の枠に対する % で置く。写真の画像と並びは HTML の picture で出し分ける。
   // -----------------------------------------------------------
 
   $KV_W: 1920;
   $KV_H: 1080;
+  $KV_SP_W: 750;
+  $KV_SP_H: 1000;
 
   // KV のパーツを、アートボード上の位置（x, y）と幅（w）で置く。高さは画像の比率に任せる
   @mixin kv_place($x, $y, $w) {
@@ -85,6 +88,13 @@
     top: math.percentage(math.div($y, $KV_H));
     left: math.percentage(math.div($x, $KV_W));
     width: math.percentage(math.div($w, $KV_W));
+  }
+
+  // SP のアートボード（750×1000）での位置と幅
+  @mixin kv_place_sp($x, $y, $w) {
+    top: math.percentage(math.div($y, $KV_SP_H));
+    left: math.percentage(math.div($x, $KV_SP_W));
+    width: math.percentage(math.div($w, $KV_SP_W));
   }
 
   .kv {
@@ -97,6 +107,10 @@
     width: 100%;
     aspect-ratio: #{$KV_W} / #{$KV_H};
     overflow: hidden;
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      aspect-ratio: #{$KV_SP_W} / #{$KV_SP_H};
+    }
   }
 
   // 背景：木漏れ日のループ（.komorebi）
@@ -110,13 +124,15 @@
   // JS で .kv__set を複製して .kv__track に2つ並べ、track を 0 → -50%（下へは -50% → 0）動かしてつなげる。
   // 最初の位置（margin-top）は、AI の KV の見た目に合わせている。
   $KV_PHOTO_GAP: 10;
+  $KV_SP_PHOTO_W: 246.667;
+  $KV_SP_PHOTO_GAP: 5;
   $KV_SPEED: 40; // 1秒に動く量（1920 基準の px）。3列とも同じ速さ
 
   // 列：x 位置、最初の位置（AI での1枚目の上端）、向き、写真の高さ（幅 400 のとき）
   $KV_COLS: (
-    1: (x: 700,  start: -251, dir: up,   heights: (600, 266.67, 600, 225, 266.67, 266.67, 600, 266.67, 266.67)),
-    2: (x: 1110, start: 0,    dir: down, heights: (266.67, 266.67, 600, 266.67, 600, 266.67, 266.67, 600, 266.67)),
-    3: (x: 1520, start: -120, dir: up,   heights: (600, 266.67, 266.67, 600, 266.67, 600, 266.67, 266.67)),
+    1: (x: 700,  start: 0, dir: up,   heights: (600, 266.67, 600, 266.67, 266.67, 600, 266.67, 266.67)),
+    2: (x: 1110, start: 0, dir: down, heights: (266.67, 600, 266.67, 600, 266.67, 266.67, 600, 266.67)),
+    3: (x: 1520, start: 0, dir: up,   heights: (600, 266.67, 266.67, 266.67, 600, 266.67, 266.67, 600)),
   );
 
   .kv__col {
@@ -127,6 +143,12 @@
     height: math.percentage(math.div(880, $KV_H));
     overflow: hidden;
 
+    // SP：写真の幅 246.67・間隔 5。写真のエリアは y 0〜709（その下は文字）
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      width: math.percentage(math.div($KV_SP_PHOTO_W, $KV_SP_W));
+      height: math.percentage(math.div(709, $KV_SP_H));
+    }
+
     @each $no, $col in $KV_COLS {
       $set: 0;
       @each $h in map.get($col, heights) {
@@ -135,6 +157,10 @@
 
       &--#{$no} {
         left: math.percentage(math.div(map.get($col, x), $KV_W));
+
+        @include RESPONSIVE('SP', $MIN_WIDTH) {
+          left: math.percentage(math.div(($no - 1) * ($KV_SP_PHOTO_W + $KV_SP_PHOTO_GAP), $KV_SP_W));
+        }
 
         .kv__track {
           // margin の % は幅（400）が基準
@@ -165,6 +191,10 @@
   .kv__set img {
     width: 100%;
     margin-bottom: math.percentage(math.div($KV_PHOTO_GAP, 400));
+
+    @include RESPONSIVE('SP', $MIN_WIDTH) {
+      margin-bottom: math.percentage(math.div($KV_SP_PHOTO_GAP, $KV_SP_PHOTO_W));
+    }
   }
 
   @keyframes kv-scroll-up {
@@ -200,6 +230,15 @@
     img {
       width: 100%;
     }
+  }
+
+  // SP：黄色い帯は .kv__cp（帯＋「at CP+2027」）の上に .kv__badge（線と右側の文字。透過）を重ねる
+  @include RESPONSIVE('SP', $MIN_WIDTH) {
+    .kv__logo  { @include kv_place_sp(46.3, 754.8, 654); }
+    .kv__cp    { @include kv_place_sp(48, 837.7, 654); }
+    .kv__badge { @include kv_place_sp(355.3, 848.2, 321.2); }
+    .kv__date  { @include kv_place_sp(47, 920.2, 234.5); }
+    .kv__catch { @include kv_place_sp(305.3, 918.8, 396.1); }
   }
 
 
@@ -942,6 +981,11 @@
       font-size: rem_sp(28);
       line-height: math.div(38.8, 28);
     }
+  }
+
+  // 英字の名前（姓と名の間に半角スペース）が、名前の途中で改行されないようにする
+  .walk-sche__name {
+    white-space: nowrap;
   }
 
   // 参加申込期間（上に区切り線）
