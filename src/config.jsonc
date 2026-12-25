@@ -23,7 +23,7 @@
   // SP / PC の境目（この値以下が SP）。JS は DefinePlugin の BREAKPOINT で参照する。SCSS は vars/_variable.scss の $MIN_WIDTH も合わせて変更すること
   "BREAKPOINT": 1080,
   // app.css / app.js に ?v=値 を付与（同名で上書き更新する際は値を更新する。例：260417）
-  "CACHE_VERSION": "20261221-2",
+  "CACHE_VERSION": "20261223-1",
   "HTTPS_SERVER": false,
   "WEBPACK_ENTRIES": false,
   "PURGE_CSS": false

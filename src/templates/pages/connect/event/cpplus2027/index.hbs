@@ -337,11 +337,11 @@ META_PWA_MODE: false
     </section>
 
     <div class="sns-gallery">
-        {{!-- バナーは昨年（2026）の画像のまま。今年の画像が届いたら差し替える --}}
+        {{!-- 画像の中の募集内容・締切は alt にも書く。締切が変わったら alt も直す --}}
         <picture class="sns-gallery__image">
             <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-sp.webp" width="1420" height="2200">
             <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="3000" height="1400">
-            <img src="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="3000" height="1400" loading="lazy" alt="SNS GALLERY 2027 『One Frame, One Story』">
+            <img src="/{{ ASSETS_DIR.MAIN }}img/top/sns-gallery-bnr-pc.webp" width="3000" height="1400" loading="lazy" alt="SNS GALLERY 2027 『One Frame, One Story』 ニコンのカメラとレンズで撮影したお気に入りの写真を募集中！ 作品応募締切 2027.1.26（火）">
         </picture>
         <div class="sns-gallery__btns">
             <a href="https://x.com/nikon_chan" target="_blank" rel="noopener noreferrer" class="cp-btn sns-gallery__btn sns-gallery__btn--x">Xでご応募の方はこちら</a>
@@ -427,12 +427,12 @@ META_PWA_MODE: false
         <ul class="bnrs__list">
             <li class="bnrs__item">
                 <h3 class="bnrs__ttl">ニッコールクラブ会員募集中</h3>
-                <a href="/activity/nikkor/" target="_blank" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-club-member.webp" width="1164" height="656" loading="lazy" alt="ニッコールクラブ"></a>
+                <a href="/activity/nikkor/" target="_blank" class="bnrs__pic ico-blank--black bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-club-member.webp" width="1280" height="720" loading="lazy" alt="ニッコールクラブ"></a>
                 <p class="bnrs__desc">ニッコールクラブは、撮る楽しさと成長の喜びを広げながら、あなたの「撮りたい」に寄り添い続けるコミュニティです。</p>
             </li>
             <li class="bnrs__item">
                 <h3 class="bnrs__ttl">写真教室「ニコン カレッジ」申込受付中</h3>
-                <a href="/learn/nikoncollege/" target="_blank" class="bnrs__pic ico-blank--white bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-college.webp" width="1166" height="656" loading="lazy" alt="ニコン カレッジ"></a>
+                <a href="/learn/nikoncollege/" target="_blank" class="bnrs__pic ico-blank--white bnr-line"><img src="/{{ ASSETS_DIR.MAIN }}img/top/bnr-college.webp" width="1280" height="720" loading="lazy" alt="ニコン カレッジ"></a>
                 <p class="bnrs__desc">写真に関するさまざまなお悩みや目的に寄り添った多彩な講座を、全国7都市で開講しています。</p>
             </li>
         </ul>
@@ -473,14 +473,13 @@ META_PWA_MODE: false
             <div class="booth">
                 <h3 class="booth__ttl">ブース位置</h3>
                 {{!-- PC・SP とも PSD の新しいマップ（SP は SP の PSD のスマートオブジェクトから幅 530 の2倍で書き出し） --}}
-                {{!-- SP はタップで拡大できるように、PC 用のマップを別窓で開く --}}
-                <a href="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" target="_blank" class="booth__map">
+                <div class="booth__map">
                     <picture>
                         <source type="image/webp" media="(max-width: 1080px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-sp.webp" width="1060" height="716">
                         <source type="image/webp" media="(min-width: 1081px)" srcset="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" width="2400" height="1132">
                         <img src="/{{ ASSETS_DIR.MAIN }}img/top/booth-2027-pc.webp" width="2400" height="1132" loading="lazy" alt="ニコンブースの場所を示した会場マップ">
                     </picture>
-                </a>
+                </div>
             </div>
         </div>
     </section>

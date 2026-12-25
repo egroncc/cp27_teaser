@@ -269,6 +269,14 @@ const htmlBeautify = () => through2.obj((file, enc, cb) => {
   cb(null, file)
 })
 
+// 改行コードを CR+LF にそろえる（NIJ の納品ルール。HTML・CSS・JS）
+const toCRLF = () => through2.obj((file, enc, cb) => {
+  if (file.isBuffer()) {
+    file.contents = Buffer.from(file.contents.toString().replace(/\r\n|\r|\n/g, '\r\n'))
+  }
+  cb(null, file)
+})
+
 //------------------------------------------------------
 // Stylesheets Settings
 // Stylesheets 設定
@@ -285,6 +293,31 @@ const assetConfig = {
   }
 }
 
+// CSS を独自の囲み（.cpplus）の中だけに効かせる PostCSS プラグイン（2026年12月）
+// CMS（UNITE）のテンプレートの共通 CSS と干渉しないように、囲みの指定が無いセレクタの前に :where(.cpplus) を付ける。
+// :where() は詳細度が 0 なので、CSS の優先順位（見た目）は変わらない。SCSS は今までどおり書けばよい。
+// - html / body / :root → 囲みそのもの（:where(.cpplus)）に付け替える
+// - .cpplus / .page-〇〇 が入っているセレクタは、そのまま
+const SCOPE = ':where(.cpplus)'
+const scopeSelector = selector => {
+  if (/\.cpplus(?![\w-])|\.page-[\w-]+|^:host/.test(selector)) return selector
+  if (/^(html|body|:root)$/.test(selector)) return SCOPE
+  return `${SCOPE} ${selector}`
+}
+const scopeCss = {
+  postcssPlugin: 'scope-cpplus',
+  OnceExit(root) {
+    root.walkRules(rule => {
+      // @keyframes の from / to / 50% はセレクタではない
+      if (rule.parent.type === 'atrule' && /keyframes$/i.test(rule.parent.name)) return
+      rule.selectors = [...new Set(rule.selectors.map(scopeSelector))]
+    })
+    // ブラウザ標準の body の余白だけは、囲みの外なので body で消す（ほかの指定は body に付けない）
+    root.prepend({ selector: 'body', nodes: [] })
+    root.first.append({ prop: 'margin', value: '0' })
+  }
+}
+
 //------------------------------------------------------
 // PostCSS Plugin Settings
 // PostCSS プラグイン設定
@@ -298,6 +331,7 @@ const postcssConfig = isProduction ? [
     keepOverrides: true
   }),
   mqpacker,
+  scopeCss,
   cssNano
 ] : [
   sass({ functions: sassFunctions(assetConfig), indentWidth: 2, importer: [sassGlob] }),
@@ -306,7 +340,8 @@ const postcssConfig = isProduction ? [
     order: 'smacss',
     keepOverrides: true
   }),
-  mqpacker
+  mqpacker,
+  scopeCss
 ]
 
 const postcssOptions = {
@@ -476,6 +511,7 @@ const libraryCopy = () => {
   return src(paths.common.libraryCopy.lib)
   .pipe(plumber(plumberConfig))
   .pipe(changed(paths.common.libraryCopy.dest))
+  .pipe(toCRLF())
   .pipe(dest(paths.common.libraryCopy.dest))
 }
 
@@ -490,6 +526,7 @@ const templates = () => {
   .pipe(plumber(plumberConfig))
   .pipe(handlebars(handlebarsConfig))
   .pipe(gulpIf(isProduction, htmlBeautify()))
+  .pipe(toCRLF())
   .pipe(dest(paths.templates.dest))
   .pipe(bs.stream())
 }
@@ -501,6 +538,7 @@ const stylesheets = () => {
   .pipe(postcss(postcssConfig, postcssOptions))
   .pipe(concat(paths.stylesheets.concat))
   .pipe(gulpIf(isProduction, header(commentsCss, { pkg: webConfig, filename: paths.stylesheets.concat })))
+  .pipe(toCRLF())
   .pipe(dest(paths.stylesheets.main.dest, isProduction ? undefined : { sourcemaps: true }))
   .pipe(bs.stream())
 }
@@ -510,6 +548,7 @@ const javascripts = () => {
   return src(paths.javascripts.main.src)
   .pipe(plumber(plumberConfig))
   .pipe(webpackStream(webpackDefault, webpack))
+  .pipe(toCRLF())
   .pipe(dest(paths.javascripts.main.dest))
   .pipe(bs.stream())
 }

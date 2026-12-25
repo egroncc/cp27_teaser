@@ -1765,14 +1765,12 @@
     }
   }
 
-  // PC はリンクとして使わない（SP だけタップで拡大）
   .booth__map {
     display: block;
     @include s_width(1200);
     @include s_margin_top(41);
     margin-left: auto;
     margin-right: auto;
-    pointer-events: none;
 
     img {
       display: block;
@@ -1782,7 +1780,6 @@
     @include RESPONSIVE('SP', $MIN_WIDTH) {
       width: element_get_vw(530);
       margin-top: sp_space(30);
-      pointer-events: auto;
     }
   }
 
